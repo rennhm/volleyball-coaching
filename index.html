@@ -17,7 +17,7 @@
 /* VOICE: sachlich, schnell, am Spielfeldrand mit einer Hand bedienbar
    IDEA: Anzeigetafel + Trainermappe in der Halle – Dashboard aus Kacheln, darunter Werkzeuge
    PICTURE: die Tafel selbst: riesige Ziffern, tippen = Punkt
-   COLOUR/TYPE: angelehnt an usp-volleyball.eu: Anthrazit #1e2123, Cyan #03a9f4 (Akzent, Team A), Koralle #ee6059 (Team B/Fehler);
+   COLOUR/TYPE: Anthrazit #1e2123, Cyan #03a9f4 (Akzent, Team A), Koralle #ee6059 (Team B/Fehler);
    Montserrat falls lokal installiert, sonst Systemschrift (keine externen Fonts, DSGVO)
    LAYOUT: eine Spalte, max 720px, Daumenzone unten */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#141618);--ink:light-dark(#1e2123,#eef2f4);--mut:light-dark(#5f6870,#9aa3ab);--card:light-dark(#f1f4f6,#1f2326);--line:light-dark(#dde3e8,#30363b);--hall:#1e2123;--a:light-dark(#0288d1,#29b6f6);--b:light-dark(#d9443d,#ff7a72);--acc:#03a9f4;--acc-ink:#04202e;--ok:light-dark(#11865a,#3fd08f);--fd:Montserrat,"Segoe UI Variable Display","Segoe UI",Roboto,system-ui,sans-serif}
@@ -88,7 +88,7 @@ input,select{font-size:16px;min-height:44px;padding:0 12px;border:1px solid var(
 .setsel button{min-width:44px;padding:0;font:800 17px var(--fd);border:2px solid transparent}.setsel button.on{border-color:var(--acc);color:var(--ink);background:color-mix(in srgb,var(--acc) 14%,transparent)}
 .mx{display:grid;gap:4px}
 .mxh,.mxr{display:grid;grid-template-columns:50px repeat(5,minmax(0,1fr));gap:4px;align-items:stretch}
-.mxh{position:sticky;top:0;z-index:2;background:var(--bg);padding:6px 0;font-size:12px;font-weight:600;color:var(--mut);text-align:center;border-bottom:1px solid var(--line)}
+.mxh{position:sticky;top:var(--hh,67px);z-index:3;box-shadow:0 6px 6px -6px rgba(0,0,0,.25);background:var(--bg);padding:6px 0;font-size:12px;font-weight:600;color:var(--mut);text-align:center;border-bottom:1px solid var(--line)}
 .mxp{display:flex;flex-direction:column;justify-content:center;align-items:center;background:var(--card);border-radius:10px;line-height:1.1}
 .mxp b{font:800 20px var(--fd)}.mxp small{font-size:10px;color:var(--mut);max-width:48px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .mxc{display:grid;grid-template-rows:1fr 1fr;gap:2px;border-radius:10px}
@@ -96,12 +96,14 @@ input,select{font-size:16px;min-height:44px;padding:0 12px;border:1px solid var(
 .mxc .p{background:color-mix(in srgb,var(--ok) 20%,var(--card));color:var(--ok)}
 .mxc .m{background:color-mix(in srgb,var(--b) 18%,var(--card));color:var(--b)}
 .mxc .z{opacity:.55;font-weight:500}
+.kmbar{display:flex;align-items:center;gap:10px;margin:0 0 8px}.kmbar span{font-size:13px;color:var(--mut)}.kmbar button{flex:none;border:2px solid var(--line)}.kmbar.on button{background:var(--b);color:#fff;border-color:var(--b)}.kmbar.on span{color:var(--b);font-weight:600}
+.mx.km .mxc button,.km~.oppr button{outline:2px dashed var(--b);outline-offset:-3px}
 .mxc.hit{animation:hit .4s ease-out}@keyframes hit{from{box-shadow:0 0 0 3px var(--acc)}to{box-shadow:0 0 0 0 transparent}}
 .oppr{display:grid;grid-template-columns:50px minmax(0,1fr) minmax(0,1fr);gap:4px;margin-top:8px;align-items:center}
 .oppr span{font-size:11px;font-weight:600;text-align:center;color:var(--mut)}.oppr button{min-height:48px;font-size:14px}
 .ev{margin-top:12px}
 .evh,.evr{display:grid;grid-template-columns:minmax(0,1fr) 44px 56px 64px;gap:6px;align-items:center}
-.evh{font-size:12px;color:var(--mut);font-weight:600;text-align:right;border-bottom:1px solid var(--line);padding-bottom:4px}
+.evh{position:sticky;top:var(--hh,67px);z-index:3;background:var(--bg);padding-top:6px;box-shadow:0 6px 6px -6px rgba(0,0,0,.25);font-size:12px;color:var(--mut);font-weight:600;text-align:right;border-bottom:1px solid var(--line);padding-bottom:4px}
 .evh button{min-height:36px;padding:0 6px;background:transparent;color:var(--mut);font-size:12px;text-align:inherit}.evh button:first-child{text-align:left}.evh button.on{color:var(--ink);text-decoration:underline}
 .evr{padding:8px 0;border-bottom:1px solid var(--line)}
 .evn{line-height:1.3}.evn small{display:block;font-size:12px;color:var(--mut);margin-top:2px}.evn i{font-style:normal}
@@ -207,7 +209,7 @@ input,select{font-size:16px;min-height:44px;padding:0 12px;border:1px solid var(
 
 <script>
 {
-const VERSION='2.6 · Dez 2026';
+const VERSION='2.8 · Dez 2026';
 const app=document.getElementById('app'),bar=document.getElementById('bar');
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
@@ -248,7 +250,7 @@ function viewOld(){const m=RO,e=HIST.find(x=>x.id===m.hid)||{};
   if(m.players.length)h+='<div class="sec"><h2>Spielerstatistik</h2></div>'+vbSum(m);
   return h+'</div>'}
 
-let teamsFrom='home';
+let teamsFrom='home',KM=false;
 let view='home', tab='rec', fil='all', vt='score', srt='no', TE=null, otab='zeit';
 const save=()=>LS.set('pz.state',{M,H:H.slice(-60)});
 const snap=()=>{H.push(JSON.stringify(M));if(H.length>200)H.shift();M.rev=(M.rev||0)+1};
@@ -350,11 +352,12 @@ function vbStat(m){
   if(!m.players.length)return h+`<p class="hint" style="margin-top:14px">Noch keine Spieler. Rückennummer eintragen:</p>`+addForm();
   if(tab==='rec'){const s=m.ss,op=m.op[s]||{ap:0,ef:0};
     h+=`<div class="setsel"><span>Satz</span>${Array.from({length:vbMaxSets(m)},(_,i)=>`<button class="${i===s?'on':''}" data-a="ss" data-v="${i}">${i+1}</button>`).join('')}</div>
-    <div class="mx"><div class="mxh"><span>Nr.</span>${CATS.map(([,,sh])=>`<span>${sh}</span>`).join('')}</div>
+    <div class="kmbar ${KM?'on':''}"><button data-a="km" aria-pressed="${KM}">${KM?'✓ Korrektur beenden':'✎ Korrigieren'}</button><span>${KM?'Korrekturmodus: Tippen zieht 1 ab':'Falsch getippt? Werte einzeln korrigieren'}</span></div>
+    <div class="mx${KM?' km':''}"><div class="mxh"><span>Nr.</span>${CATS.map(([,,sh])=>`<span>${sh}</span>`).join('')}</div>
     ${pOrder(m).map(pi=>{const p=m.players[pi],r=(m.st[s]&&m.st[s][pi])||Z();return `<div class="mxr"><div class="mxp"><b>${esc(p.no)}</b><small>${esc(p.name)}</small></div>${CATS.map(([k])=>`<div class="mxc" id="c${pi}${k}"><button class="p${r[k][0]?'':' z'}" data-a="st" data-i="${pi}" data-k="${k}" data-v="0" aria-label="${esc(pName(p))} ${k} plus">+${r[k][0]}</button><button class="m${r[k][1]?'':' z'}" data-a="st" data-i="${pi}" data-k="${k}" data-v="1" aria-label="${esc(pName(p))} ${k} minus">−${r[k][1]}</button></div>`).join('')}</div>`}).join('')}
     </div>
     <div class="oppr"><span>Gegner</span><button data-a="op" data-k="ap">Angriffspunkt <b>${op.ap}</b></button><button data-a="op" data-k="ef">Eigenfehler <b>${op.ef}</b></button></div>
-    <p class="hint">Oben = plus, unten = minus. Korrigieren mit „Rückgängig“.</p>`+addForm();
+    <p class="hint">Oben = plus, unten = minus. Letzte Eingabe zurücknehmen: „Rückgängig“. Ältere Fehler: „Korrigieren“ antippen, dann den falschen Wert antippen (−1).</p>`+addForm();
     return h}
   return h+vbSum(m)}
 function vbSum(m){
@@ -616,7 +619,7 @@ app.addEventListener('pointerup',cbEnd);app.addEventListener('pointercancel',cbE
 
 /* ---------- Trainingsplanung: Übungsbibliothek (in eigenen Worten zusammengefasst; Quelle je Übung) ----------
    [id, Kategorie, Titel, Alter (K/M/J/E), Niveau (1–3), Minuten, Spieler, Material, Ziel, Ablauf, [Varianten], Quelle] */
-const EXSRC={mob:'nach mobilepraxis „Volleyball“ (BASPO/mobile, 1/10)',pb:'nach Swiss Volley Praxisbeilage 2/2011 (S. Beck)',dm:'nach „Volleyball Skills & Drills“ (OHSVCA Coaches’ Clinic)',vk:'nach Koordinationsleiter-Drills (volleyballkompass.de)',kf:'nach Kleinfeldspiele (M. Plessl, ÜL-Kurs)',mr:'nach M. Rennhofer, ÜL Ausdauertrainingsspiele',ei:'allgemeine Trainingspraxis'};
+const EXSRC={mob:'nach mobilepraxis „Volleyball“ (BASPO/mobile, 1/10)',pb:'nach Swiss Volley Praxisbeilage 2/2011 (S. Beck)',dm:'nach „Volleyball Skills & Drills“ (OHSVCA Coaches’ Clinic)',vk:'nach Koordinationsleiter-Drills (volleyballkompass.de)',kf:'nach Kleinfeldspiele (M. Plessl, ÜL-Kurs)',mr:'nach ÜL-Unterlagen Volleyball (Ausdauertrainingsspiele)',ei:'allgemeine Trainingspraxis'};
 const EXRAW=[
  ['b01','auf','Ball über die Schnur','KMJ','12',10,'6–8','Netz oder Schnur, 1 Ball, 4 Kegel','Kreislauf anregen, Ball gezielt übers Netz bringen, als Team agieren.','Zwei 3er-Teams werfen den Ball so übers Netz, dass ihn der Gegner nicht fangen kann. Wer geworfen hat, läuft um einen Kegel an der Feldecke, bevor er wieder mitspielt. Zuspielen im Team und Laufen mit Ball sind nicht erlaubt.',['Fehlerverursacher läuft um das gegnerische Feld','Wurf von hinter 3 m: Netzpfosten berühren statt Kegel','1. Ball per Manchette zu einem Mitspieler, der fängt und wirft'],'mob'],
  ['b02','auf','Turbine','KMJ','12',10,'6–8','Netz, 1 Ball','Schnelle, spezifische Verschiebungen und Orientierung im Feld.','Wie „Ball über die Schnur“, aber sobald der Ball beim Gegner ist, rotiert das ganze Team im Uhrzeigersinn um eine Position. Zuerst miteinander, dann gegeneinander spielen.',['Mit Volleyballtechnik statt Werfen/Fangen','Eine Position bleibt fix, die anderen rotieren','Punkte von Spielern mit Leibchen zählen doppelt'],'mob'],
@@ -881,7 +884,7 @@ function viewInfo(){return `<div class="info"><div class="exbox"><div class="exh
   <h3>Datenschutz</h3><p>Alle Daten (Spiele, Kader, Taktikboard, Anpfiffzeit, Trainingspläne, eigene Übungen) bleiben ausschließlich auf diesem Gerät. Keine Anmeldung, kein Tracking, keine Werbung, keine externen Schriften. Geteilt wird nur, was du selbst über „Teilen“ oder WhatsApp versendest.</p>
   <h3>Quellen</h3><p>Regelkunde: Kurzfassung in eigenen Worten nach den FIVB-Volleyballregeln 2025–2028 und den NÖVV-Bestimmungen 2026.</p>
   <p>Offizielle & Spielvorbereitung: zusammengefasst und bearbeitet nach <a href="https://disk.eduloop.de/loop/DiSK_-_Digitaler_Schiedsrichterkurs" target="_blank" rel="noopener noreferrer">DiSK – Digitaler Schiedsrichterkurs</a> von Gernot Schirmbacher, lizenziert unter <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.de" target="_blank" rel="noopener noreferrer">CC BY-NC-SA 4.0</a>. Dieser Abschnitt der App wird unter derselben Lizenz weitergegeben und nicht kommerziell genutzt. Kein offizielles Angebot von DiSK, ÖVV oder NÖVV.</p>
-  <p>Trainingsplanung: Übungen in eigenen Worten zusammengefasst nach mobilepraxis „Volleyball“ (BASPO), Swiss-Volley-Praxisbeilage 2/2011, Koordinationsleiter-Drills (volleyballkompass.de), „Volleyball Skills &amp; Drills“ (OHSVCA), ÜL-Unterlagen (M. Plessl, M. Rennhofer) und allgemeiner Trainingspraxis; keine Abbildungen übernommen. Taktikboard-Formationen 5-1 neu gezeichnet nach Swiss Volley, „Volleyball für Kinder“.</p>
+  <p>Trainingsplanung: Übungen in eigenen Worten zusammengefasst nach mobilepraxis „Volleyball“ (BASPO), Swiss-Volley-Praxisbeilage 2/2011, Koordinationsleiter-Drills (volleyballkompass.de), „Volleyball Skills &amp; Drills“ (OHSVCA), ÜL-Unterlagen Volleyball (u. a. M. Plessl) und allgemeiner Trainingspraxis; keine Abbildungen übernommen. Taktikboard-Formationen 5-1 neu gezeichnet nach Swiss Volley, „Volleyball für Kinder“.</p>
   <h3>Haftung</h3><p>Angaben ohne Gewähr. Verbindlich sind Regelwerk, Ausschreibung und Vorgaben des jeweiligen Verbands.</p></div>`}
 
 /* ---------- Dashboard ---------- */
@@ -938,6 +941,7 @@ function render(){let h='';
   else if(view==='off')h=viewOff();else if(view==='info')h=viewInfo();else if(view==='old'&&RO)h=viewOld();
   else if(M)h=viewVB();else{view='home';h=viewHome()}
   app.innerHTML=h;app.classList.toggle('wide',view==='coach');header();
+  {const tb=document.querySelector('.top');if(tb)document.documentElement.style.setProperty('--hh',tb.offsetHeight+'px')}
   if(view==='play'&&M&&M.ann){const n=M.ann;app.insertAdjacentHTML('beforeend',`<div class="ov" role="dialog" aria-modal="true"><div class="${n.t?'B':'A'}"><h2>${esc(n.h)}</h2><div class="sc">${esc(n.sc)}</div><p>${esc(n.p)}</p><button data-a="ack">${esc(n.b)}</button></div></div>`)}
   if(hit){const el=document.getElementById(hit);if(el){el.classList.remove('hit');void el.offsetWidth;el.classList.add('hit')}hit=null}
   bar.hidden=view!=='play';
@@ -996,7 +1000,7 @@ function startGame(){const k=sv.kind,ps=k==='score'?[]:sv.players.map(p=>({no:p.
     const vm=VBM[sv.mode],custom=!vm||vm.stw!==sv.stw||vm.pts!==sv.pts||vm.dec!==sv.dec;
     M={sport:'vb',kind:k,stw:sv.stw,pts:sv.pts,dec:sv.dec,beach:sv.mode==='beach',names:[sv.names[0]||'Heim',sv.names[1]||'Gast'],sets:[],cur:[0,0],done:false,players:ps,st:{},op:{},ss:0,teamId:sv.teamId,
       mlabel:k==='stat'?`${vm&&!custom?vm.l:'Eigener Modus'} · bis ${vbMaxSets({stw:sv.stw})} Sätze`:`${custom?'Eigener Modus':vm.l} · ${sv.stw} Gewinns. · ${sv.pts}/${sv.dec}`};
-    H=[];tab='rec';fil='all';vt='score';EXS='all';view='play';window.scrollTo(0,0);wake()}
+    H=[];tab='rec';fil='all';vt='score';EXS='all';KM=false;view='play';window.scrollTo(0,0);wake()}
 /* Aktionen im laufenden bzw. gespeicherten Spiel */
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const a=b.dataset.a,v=b.dataset.v,t=+b.dataset.t;
   if(view==='old'?!['fil','srt','ex'].includes(a):view!=='play'||!M)return;
@@ -1006,8 +1010,10 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
   case'tab':tab=v==='sum'?'sum':'rec';break;case'fil':fil=v;break;
   case'vt':vt=v==='stat'?'stat':'score';window.scrollTo(0,0);break;
   case'ss':M.ss=clampInt(v,0,4,0);break;case'srt':srt=v==='bil'?'bil':'no';break;
-  case'st':{const pi=+b.dataset.i,k=b.dataset.k;if(!M.players[pi]||!CATS.some(c=>c[0]===k))return;snap();stObj(M,M.ss,pi)[k][v==='1'?1:0]++;hit='c'+pi+k;break}
-  case'op':{const k=b.dataset.k;if(k!=='ap'&&k!=='ef')return;snap();M.op[M.ss]=M.op[M.ss]||{ap:0,ef:0};M.op[M.ss][k]++;break}
+  case'km':KM=!KM;break;
+  case'st':{const pi=+b.dataset.i,k=b.dataset.k,j=v==='1'?1:0;if(!M.players[pi]||!CATS.some(c=>c[0]===k))return;const r=stObj(M,M.ss,pi)[k];
+    if(KM){if(r[j]<1){toast('Wert ist bereits 0');return}snap();r[j]--;toast('Korrigiert: '+pName(M.players[pi])+' '+CATS.find(c=>c[0]===k)[1]+(j?' −':' +')+' jetzt '+r[j])}else{snap();r[j]++}hit='c'+pi+k;break}
+  case'op':{const k=b.dataset.k;if(k!=='ap'&&k!=='ef')return;const o=M.op[M.ss]||{ap:0,ef:0};if(KM&&o[k]<1){toast('Wert ist bereits 0');return}snap();M.op[M.ss]=o;o[k]+=KM?-1:1;break}
   case'sadd':{const tmp=[...M.players];if(!addPlayer(tmp,document.getElementById('sno'),document.getElementById('snm'),30,{pos:''}))return;const np=tmp.find(p=>!M.players.includes(p));snap();M.players.push(np);break}
   case'ex':if(['txt','png','pdf','csv'].includes(v))exportAs(v,CM);return;
   case'ack':if(M)M.ann=null;break;
