@@ -10,7 +10,7 @@ Volleyball-App für Trainer: Punkte zählen, Spielerstatistik, Kader, Regelkunde
 | Bereich | Funktionen |
 |---|---|
 | **Neues Spiel** | Nur Scoren, Scoren + Statistik oder nur Statistik · Best of 3/5, Beach, 1 Satz oder eigener Modus · Satzball-Hinweis, Rückgängig |
-| **Statistik** | Pro Spieler und Satz: Angriff, Block, Service, Annahme, Sonstiges (+/−) · Gegner-Angriffspunkte und Eigenfehler · Auswertung je Satz oder gesamt, sortierbar nach Bilanz |
+| **Statistik** | Pro Spieler und Satz: Angriff, Block, Service, Annahme, Sonstiges (+/−) · Gegner-Angriffspunkte und Eigenfehler · Korrekturmodus für ältere Fehleingaben · Auswertung je Satz oder gesamt, sortierbar nach Bilanz |
 | **Export** | Ganzes Spiel oder einzelner Spieler als WhatsApp-Text, Teilen-Menü, Bild (PNG), PDF (A4) oder CSV (Excel) |
 | **Kader** | Mehrere Teams mit Rückennummer, Name und Position · Team beim Spielstart wählen, Spieler pro Spiel ergänzen oder entfernen |
 | **Verlauf** | Bis zu 30 gespeicherte Spiele mit Statistik |
