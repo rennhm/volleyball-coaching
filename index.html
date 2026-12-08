@@ -1,0 +1,1042 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#1e2123">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Volleyball Coaching">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>Volleyball Coaching</title>
+<meta name="claude:search" content="Volleyball-App für Trainer: Punkte zählen, Spielerstatistik je Satz erfassen, Regelkunde, Aufgaben der Offiziellen mit Zeitplan vor dem Spiel und ein Taktikboard mit Standardsituationen. Startet mit einem Dashboard aus großen Kacheln in Anthrazit, Cyan und Koralle. Auch Scoreboard, Scouting-Bogen, Schiedsrichter-Checkliste.">
+<style>
+/* VOICE: sachlich, schnell, am Spielfeldrand mit einer Hand bedienbar
+   IDEA: Anzeigetafel + Trainermappe in der Halle – Dashboard aus Kacheln, darunter Werkzeuge
+   PICTURE: die Tafel selbst: riesige Ziffern, tippen = Punkt
+   COLOUR/TYPE: angelehnt an usp-volleyball.eu: Anthrazit #1e2123, Cyan #03a9f4 (Akzent, Team A), Koralle #ee6059 (Team B/Fehler);
+   Montserrat falls lokal installiert, sonst Systemschrift (keine externen Fonts, DSGVO)
+   LAYOUT: eine Spalte, max 720px, Daumenzone unten */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141618);--ink:light-dark(#1e2123,#eef2f4);--mut:light-dark(#5f6870,#9aa3ab);--card:light-dark(#f1f4f6,#1f2326);--line:light-dark(#dde3e8,#30363b);--hall:#1e2123;--a:light-dark(#0288d1,#29b6f6);--b:light-dark(#d9443d,#ff7a72);--acc:#03a9f4;--acc-ink:#04202e;--ok:light-dark(#11865a,#3fd08f);--fd:Montserrat,"Segoe UI Variable Display","Segoe UI",Roboto,system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,.num{font-family:var(--fd);margin:0;line-height:1.1}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;border-radius:12px;min-height:44px;padding:0 14px;background:var(--card);font-weight:600}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button:disabled{opacity:.4;cursor:default}
+input,select{font-size:16px;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);width:100%}
+.wrap{max-width:720px;margin:0 auto;padding:0 14px 110px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{position:sticky;top:0;z-index:6;background:var(--hall);color:#fff;padding:10px max(4vw,12px);display:flex;align-items:center;gap:8px;border-bottom:3px solid var(--acc);min-height:64px}
+.top h1{font-size:19px;flex:1;font-weight:800;text-transform:uppercase;letter-spacing:.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top h1 small{display:block;font:600 11px/1.3 var(--fd);letter-spacing:.12em;color:var(--acc)}
+.top button{background:rgba(255,255,255,.12);color:#fff;min-height:44px;min-width:44px;padding:0 12px;display:inline-flex;align-items:center;gap:4px}
+.top button svg{width:22px;height:22px}#backBtn{padding:0 12px 0 6px}
+.sec{margin-top:20px}.sec>h2{font-size:15px;color:var(--mut);font-weight:600;margin-bottom:8px;font-family:inherit}
+.dash{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+.tile{min-height:150px;border-radius:18px;color:#fff;text-align:left;padding:16px;display:flex;flex-direction:column;justify-content:flex-end;position:relative;overflow:hidden;font-weight:500;font-size:14px;line-height:1.3}
+.tile b{font:800 17px/1.2 var(--fd);margin-bottom:4px;text-transform:uppercase;letter-spacing:.02em}
+.tile svg{position:absolute;top:12px;right:12px;width:46px;height:46px}
+.t1{background:linear-gradient(150deg,#03a9f4,#0270a8)}.t2{background:linear-gradient(150deg,#ee6059,#a9302a)}.t3{background:linear-gradient(150deg,#0b7fae,#0a3f58)}
+.t4{background:linear-gradient(150deg,#41474d,#1e2123)}.t5{background:linear-gradient(150deg,#2c3034,#0f1112)}.t6{background:linear-gradient(150deg,#1e2123,#0a5f86)}
+.t4,.t5,.t6{box-shadow:inset 4px 0 0 var(--acc)}
+.foot{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}.foot button{min-height:64px;display:flex;flex-direction:column;justify-content:center;line-height:1.2;font-size:15px}.foot small{font-weight:400;color:var(--mut);font-size:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:2px solid var(--line);background:transparent;text-align:left;padding:8px 12px;line-height:1.25}
+.chip small{display:block;font-weight:400;color:var(--mut);font-size:13px}
+.chip.on{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 12%,transparent)}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row>*{flex:1}
+.lbl{font-size:13px;color:var(--mut);display:block;margin-bottom:4px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.plist{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.pl{display:inline-flex;align-items:center;gap:4px;background:var(--card);border-radius:999px;padding:2px 2px 2px 12px;font-size:15px}
+.pl em{font-style:normal;font-size:12px;color:var(--mut)}
+.pl button{min-height:34px;width:34px;padding:0;border-radius:50%;background:transparent;color:var(--mut)}
+.cta{width:100%;background:var(--acc);color:var(--acc-ink);font-size:18px;min-height:56px;margin-top:22px;font-family:var(--fd);font-weight:800}
+.hint{font-size:13px;color:var(--mut);margin:6px 0 0}
+.resume{margin-top:16px;padding:14px;border-radius:14px;background:var(--card);display:flex;gap:10px;align-items:center;border-left:5px solid var(--acc)}.resume div{flex:1}
+</style>
+<style>
+.board{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.team{border-radius:18px;color:#fff;padding:12px;display:flex;flex-direction:column;align-items:center;gap:4px;position:relative}
+.team.A{background:var(--a)}.team.B{background:var(--b)}
+.team .nm{font-weight:600;font-size:15px;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+.big{background:transparent;color:#fff;width:100%;min-height:clamp(120px,30vw,200px);font:800 clamp(72px,22vw,140px)/1 var(--fd);font-variant-numeric:tabular-nums;border-radius:14px}
+.big:active{background:rgba(255,255,255,.15)}
+.team .sw{display:flex;gap:6px;align-items:center;font-size:14px;width:100%;justify-content:space-between}
+.team .sw button{background:rgba(0,0,0,.18);color:#fff;min-height:40px;min-width:52px}
+.pips{display:flex;gap:4px}.pips i{width:12px;height:12px;border-radius:50%;border:2px solid #fff}.pips i.f{background:#fff}
+.meta{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:10px;font-size:14px;color:var(--mut)}
+.meta b{color:var(--ink)}
+.win{margin-top:12px;padding:16px;border-radius:16px;background:var(--ok);color:#fff;text-align:center;font:800 22px var(--fd)}
+.tabs{display:flex;gap:6px;margin-top:18px;border-bottom:1px solid var(--line)}
+.tabs button{background:transparent;border-radius:10px 10px 0 0;border-bottom:3px solid transparent;color:var(--mut)}
+.tabs button.on{border-color:var(--acc);color:var(--ink)}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:12px;padding:4px;background:var(--card);border-radius:14px}
+.seg button{background:transparent;min-height:42px}.seg button.on{background:var(--bg);box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.setsel{display:flex;gap:6px;align-items:center;margin:12px 0 8px;font-size:14px;color:var(--mut)}
+.setsel button{min-width:44px;padding:0;font:800 17px var(--fd);border:2px solid transparent}.setsel button.on{border-color:var(--acc);color:var(--ink);background:color-mix(in srgb,var(--acc) 14%,transparent)}
+.mx{display:grid;gap:4px}
+.mxh,.mxr{display:grid;grid-template-columns:50px repeat(5,minmax(0,1fr));gap:4px;align-items:stretch}
+.mxh{position:sticky;top:0;z-index:2;background:var(--bg);padding:6px 0;font-size:12px;font-weight:600;color:var(--mut);text-align:center;border-bottom:1px solid var(--line)}
+.mxp{display:flex;flex-direction:column;justify-content:center;align-items:center;background:var(--card);border-radius:10px;line-height:1.1}
+.mxp b{font:800 20px var(--fd)}.mxp small{font-size:10px;color:var(--mut);max-width:48px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mxc{display:grid;grid-template-rows:1fr 1fr;gap:2px;border-radius:10px}
+.mxc button{min-height:34px;padding:0;border-radius:8px;font:800 16px var(--fd);font-variant-numeric:tabular-nums}
+.mxc .p{background:color-mix(in srgb,var(--ok) 20%,var(--card));color:var(--ok)}
+.mxc .m{background:color-mix(in srgb,var(--b) 18%,var(--card));color:var(--b)}
+.mxc .z{opacity:.55;font-weight:500}
+.mxc.hit{animation:hit .4s ease-out}@keyframes hit{from{box-shadow:0 0 0 3px var(--acc)}to{box-shadow:0 0 0 0 transparent}}
+.oppr{display:grid;grid-template-columns:50px minmax(0,1fr) minmax(0,1fr);gap:4px;margin-top:8px;align-items:center}
+.oppr span{font-size:11px;font-weight:600;text-align:center;color:var(--mut)}.oppr button{min-height:48px;font-size:14px}
+.ev{margin-top:12px}
+.evh,.evr{display:grid;grid-template-columns:minmax(0,1fr) 44px 56px 64px;gap:6px;align-items:center}
+.evh{font-size:12px;color:var(--mut);font-weight:600;text-align:right;border-bottom:1px solid var(--line);padding-bottom:4px}
+.evh button{min-height:36px;padding:0 6px;background:transparent;color:var(--mut);font-size:12px;text-align:inherit}.evh button:first-child{text-align:left}.evh button.on{color:var(--ink);text-decoration:underline}
+.evr{padding:8px 0;border-bottom:1px solid var(--line)}
+.evn{line-height:1.3}.evn small{display:block;font-size:12px;color:var(--mut);margin-top:2px}.evn i{font-style:normal}
+.evr .num{text-align:right;font:800 20px var(--fd)}
+.evr .bil{font-size:24px}.pos,.g{color:var(--ok)}.neg,.r{color:var(--b)}
+.opp{margin-top:14px;padding:12px;border-radius:14px;background:var(--card)}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:10px max(14px,calc(50vw - 346px)) calc(10px + env(safe-area-inset-bottom));display:flex;gap:8px;z-index:5}
+.bar button{flex:1}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-weight:600;z-index:9;opacity:0;transition:opacity .25s;pointer-events:none;max-width:90vw;text-align:center}
+.toast.on{opacity:1}
+.ov{position:fixed;inset:0;z-index:8;display:grid;place-items:center;padding:24px;background:rgba(5,12,24,.6)}
+.ov>div{width:100%;max-width:420px;border-radius:22px;color:#fff;padding:26px 20px;text-align:center;animation:pop .25s ease-out}
+.ov .A{background:var(--a)}.ov .B{background:var(--b)}
+.ov h2{font:800 30px/1.1 var(--fd)}.ov .sc{font:800 64px/1 var(--fd);margin:14px 0 4px;font-variant-numeric:tabular-nums}.ov p{margin:0 0 18px;opacity:.9}
+.ov button{width:100%;min-height:56px;background:#fff;color:#10223a;font:800 18px var(--fd)}
+@keyframes pop{from{transform:scale(.9);opacity:0}}
+.hist{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;align-items:center;font-size:14px;color:var(--mut)}
+.hist span.h{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;color:#fff;font:800 15px var(--fd)}
+.hist .A{background:var(--a)}.hist .B{background:var(--b)}
+.hrow{display:flex;gap:6px;margin-top:8px}.hopen{flex:1;text-align:left;padding:10px 14px;display:flex;flex-direction:column;gap:2px;min-height:64px}
+.hopen small{font-weight:400;color:var(--mut);font-size:12px}.hopen span{font-weight:400;font-size:14px}.hdel{flex:0 0 48px;padding:0;font-size:22px;color:var(--mut)}
+.ro .board{display:none}
+[hidden]{display:none!important}
+.exbox{margin-top:14px;padding:12px;border-radius:14px;background:var(--card);border-left:5px solid var(--acc)}.exhd{display:flex;gap:10px;align-items:center}.exhd b{font:800 16px var(--fd);text-transform:uppercase;letter-spacing:.03em}.exhd select{flex:1;background:var(--bg)}
+.exbt{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:10px}.exbt>*{padding:0 4px;font-size:14px;background:var(--bg)}.exbt a.wa{display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:12px;background:#25d366;color:#06301a;font-weight:700;text-decoration:none}
+@media (max-width:420px){.exbt{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.share{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}.share a.wa{display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:12px;background:#25d366;color:#06301a;font-weight:700;text-decoration:none}
+.dlg{position:fixed;inset:0;background:rgba(5,12,24,.55);display:grid;place-items:center;z-index:10;padding:20px}
+.dlg>div{background:var(--bg);border-radius:16px;padding:18px;max-width:380px;width:100%}
+.dlg p{margin:0 0 14px}.dlg .row{flex-wrap:wrap}.imgbox{max-height:60vh;overflow:auto;margin-bottom:12px;border:1px solid var(--line);border-radius:8px}.imgbox img{width:100%;display:block}
+.dlg textarea{width:100%;height:180px;font:13px monospace;margin-bottom:10px;background:var(--card);color:var(--ink);border:0;border-radius:8px;padding:8px}
+</style>
+<style>
+.prow{display:grid;grid-template-columns:56px minmax(0,1fr) 112px 44px;gap:6px;align-items:center;margin-top:6px}
+.prow b{font:800 20px var(--fd);text-align:center;background:var(--card);border-radius:10px;min-height:44px;display:grid;place-items:center}
+.prow button{padding:0;font-size:20px;color:var(--mut)}
+.tcard{width:100%;text-align:left;margin-top:8px;padding:12px 14px;display:flex;flex-direction:column;gap:2px;min-height:60px}.tcard span{font-weight:400;font-size:14px;color:var(--mut)}
+.danger{background:color-mix(in srgb,var(--b) 16%,var(--card));color:var(--b)}
+.cbbar{display:grid;gap:8px;margin-top:12px}
+.seg3{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;background:var(--card);border-radius:14px}.seg3 button{background:transparent;min-height:42px;font-family:var(--fd);font-size:17px}.seg3 button.on{background:var(--bg);box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.cbwrap{margin-top:10px;border-radius:14px;overflow:hidden;max-width:min(100%,calc((100vh - 190px)*12/21));max-width:min(100%,calc((100dvh - 190px)*12/21));margin-inline:auto}
+.cbmain .step{max-width:min(100%,calc((100dvh - 190px)*12/21 + 40px));margin-inline:auto}
+@media (min-width:900px){.wrap.wide{max-width:1100px}.cbl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}.cbmain{position:sticky;top:76px}.cbside .cbbar{margin-top:10px}}
+.cbsvg{display:block;width:100%;height:auto;}#cb{touch-action:none;user-select:none;-webkit-user-select:none}
+.cbsvg .free{fill:#2d6a9f}.cbsvg .court{fill:#e8c59a}.cbsvg .cl *{stroke:#fff;stroke-width:.07}.cbsvg .net{stroke:#10223a;stroke-width:.14}.cbsvg .post{fill:#10223a}
+.cbsvg .side{fill:rgba(255,255,255,.85);font:600 .5px system-ui,sans-serif;text-anchor:middle}
+.cbsvg .lines polyline{fill:none;stroke-width:.13;stroke-linecap:round;stroke-linejoin:round}
+.cbsvg .tok{cursor:grab}.cbsvg .tok.grab{cursor:grabbing}.cbsvg .hit{fill:transparent}
+.cbsvg .tok .body{stroke:#fff;stroke-width:.08}.cbsvg .own .body{fill:#0288d1}.cbsvg .opp .body{fill:#e0504a}
+.cbsvg .tok.grab .body{stroke:#ffd23f;stroke-width:.12}
+.cbsvg .tok text{fill:#fff;font:800 .5px system-ui,sans-serif;text-anchor:middle;dominant-baseline:central;pointer-events:none}.cbsvg .tok text.sm{font-size:.34px}
+.cbsvg .ball .body{fill:#ffd23f;stroke:#10223a;stroke-width:.05}.cbsvg .ball path{fill:none;stroke:#10223a;stroke-width:.04;pointer-events:none}
+.drawing .cbsvg .tok{cursor:crosshair}
+.chips.hs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;flex:1;padding-bottom:4px}.chips.hs .chip{flex:none;white-space:nowrap}
+.pre{margin-top:12px;padding:10px;border-radius:14px;background:var(--card)}
+.pre .lbl{margin:0 0 6px}.rot6{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-bottom:10px}
+.def4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-bottom:10px}.def4 button{min-height:44px;font-size:14px;line-height:1.2;padding:4px 8px;background:var(--bg);border:2px solid var(--line)}.def4 .on{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 16%,var(--bg))}
+.rot6 button{padding:0;min-height:48px;font:800 16px var(--fd);background:var(--bg);border:2px solid var(--line);line-height:1.1}.rot6 button small{display:block;font:500 10px system-ui;color:var(--mut)}
+.pre .chip{background:var(--bg)}.pre .on,.rot6 .on{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 16%,var(--bg))}
+.step{display:grid;grid-template-columns:52px minmax(0,1fr) 52px;gap:6px;align-items:center;margin-top:8px}.step b{text-align:center;font:700 15px var(--fd)}.step b small{display:block;font:500 12px system-ui;color:var(--mut)}.step button{font-size:22px;padding:0}
+.cbrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}.cbrow .lbl{margin:0 4px 0 0}
+.pen{width:44px;min-width:44px;padding:0;border-radius:50%;background:var(--pc);border:3px solid transparent}.pen.on{border-color:var(--ink);box-shadow:inset 0 0 0 3px var(--bg)}
+.hub{display:grid;gap:12px;margin-top:16px}.hub .tile{min-height:120px}.tile .soon{position:absolute;top:14px;left:16px;font:700 11px system-ui;background:rgba(255,255,255,.22);border-radius:6px;padding:2px 7px}
+.rules{margin-top:12px;display:grid;gap:8px}
+.rules details{border:1px solid var(--line);border-radius:14px;background:var(--bg)}
+.rules summary{cursor:pointer;padding:12px 14px;font:800 17px var(--fd);list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:48px}
+.rules summary::-webkit-details-marker{display:none}.rules summary::after{content:'+';font-size:22px;color:var(--mut)}.rules details[open] summary::after{content:'−'}
+.rules ul{margin:0;padding:0 14px 12px 32px}.rules li{margin:6px 0;line-height:1.45}
+.rules li.new{list-style:none;margin-left:-18px;padding:6px 10px;border-radius:10px;background:color-mix(in srgb,var(--acc) 14%,transparent)}
+.rules li.new::before{content:'Neu';font:700 11px system-ui;background:var(--acc);color:var(--acc-ink);border-radius:6px;padding:1px 6px;margin-right:6px}
+.rules p{margin:0;padding:0 14px 12px;line-height:1.45}
+.newtag{font:700 11px system-ui;background:var(--acc);color:var(--acc-ink);border-radius:6px;padding:1px 6px}
+.ck{list-style:none;padding:0 10px 10px!important}.ck li{margin:2px 0}
+.ck label{display:flex;gap:10px;align-items:flex-start;padding:8px 6px;border-radius:10px;cursor:pointer;line-height:1.4}
+.ck input{width:22px;min-height:22px;height:22px;flex:none;margin-top:1px;accent-color:var(--acc)}
+.ck input:checked+span{color:var(--mut);text-decoration:line-through}
+.tl{margin-top:12px;display:grid;gap:2px}
+.tli{display:grid;grid-template-columns:62px minmax(0,1fr);gap:12px;align-items:start;padding:10px 8px;border-radius:12px;border-bottom:1px solid var(--line)}
+.tli .clk sup{font-size:10px}.tli .clk{font:800 20px/1.1 var(--fd);font-variant-numeric:tabular-nums;text-align:right}.tli .clk small{display:block;font:500 11px system-ui;color:var(--mut)}
+.tli input{width:22px;height:22px;min-height:22px;accent-color:var(--acc);margin-top:2px}
+.tli .tx{line-height:1.4}.tli .tx b{display:block}.tli .who{font-size:12px;color:var(--mut)}
+.tli.now{background:color-mix(in srgb,var(--acc) 16%,transparent);box-shadow:inset 3px 0 0 var(--acc)}
+.tli.done .tx{color:var(--mut);text-decoration:line-through}
+.bl{font:700 10px system-ui;background:var(--card);border:1px solid var(--line);border-radius:5px;padding:0 5px;margin-left:4px;color:var(--mut);text-decoration:none;display:inline-block}
+.exc{border:1px solid var(--line);border-radius:14px;margin-top:8px;background:var(--bg)}.exc summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:10px 14px;min-height:56px}.exc summary::-webkit-details-marker{display:none}
+.exh{flex:1;display:flex;flex-direction:column;line-height:1.3}.exh small{color:var(--mut);font-size:13px}.exc .plus{font:800 22px var(--fd);color:var(--acc)}.exc[open]{border-color:var(--acc)}
+.exb{padding:0 14px 12px}.exb p{margin:6px 0;line-height:1.45}.exb ul{margin:0;padding-left:20px}.exb .row{margin-top:8px}.sk{max-width:200px;margin:4px auto 8px;border-radius:10px;overflow:hidden}
+.tsum{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:16px;padding:12px 14px;border-radius:14px;background:color-mix(in srgb,var(--acc) 14%,var(--card));border-left:5px solid var(--acc)}.tsum b{font:800 22px var(--fd)}.tsum span{color:var(--mut);font-size:14px}.tsum.over{background:color-mix(in srgb,var(--b) 14%,var(--card));border-color:var(--b)}.tsum.over span{color:var(--b)}
+.ph{margin-top:14px;padding:10px;border-radius:14px;background:var(--card)}.phh{display:flex;justify-content:space-between;align-items:baseline;margin:0 4px 6px}.phh b{font:800 16px var(--fd);text-transform:uppercase;letter-spacing:.03em}.phh span{color:var(--mut);font-size:14px}
+.it{display:grid;grid-template-columns:minmax(0,1fr) 62px auto;gap:6px;align-items:center;padding:8px;border-radius:10px;background:var(--bg);margin-bottom:6px}.itt b{display:block;line-height:1.25;font-size:15px}.itt input{min-height:36px;font-size:14px;margin-top:4px}
+.it>input{padding:0 6px;text-align:center}.itb{display:flex;gap:2px}.itb button{min-width:36px;min-height:40px;padding:0;background:transparent;color:var(--mut);font-size:18px}
+.addx{width:100%;background:transparent;border:2px dashed var(--line);color:var(--mut)}.ug{margin-top:10px}.ug summary{cursor:pointer;color:var(--mut);font-size:14px;padding:6px 0}
+.ta{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);resize:vertical}
+@media (max-width:420px){.it{grid-template-columns:minmax(0,1fr) 56px}.itb{grid-column:1/-1;justify-content:flex-end}}
+.src{font-size:12px;color:var(--mut);margin-top:16px;line-height:1.5}.src a{color:inherit}
+.info p{line-height:1.55}.info h3{font-size:18px;margin:22px 0 6px}
+</style>
+<header class="top"><button id="backBtn" data-a="back" hidden aria-label="Zurück"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg><span id="backLbl">Zurück</span></button><h1 id="ttl">Volleyball Coaching</h1><button id="homeBtn" data-a="home" hidden aria-label="Dashboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></button></header>
+<main class="wrap" id="app"></main>
+<nav class="bar" id="bar" hidden></nav>
+<div class="toast" id="toast" role="status"></div>
+<div id="dlg"></div>
+
+<script>
+{
+const VERSION='2.6 · Dez 2026';
+const app=document.getElementById('app'),bar=document.getElementById('bar');
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const clampInt=(v,lo,hi,d)=>{v=parseInt(v,10);return Number.isFinite(v)?Math.min(hi,Math.max(lo,v)):d};
+
+/* ---------- Laden + Migration vom alten „Punktezähler“ (Padel-Daten werden verworfen) ---------- */
+const saved=LS.get('pz.state',null);
+let M=saved&&saved.M||null, H=saved&&Array.isArray(saved.H)?saved.H:[];
+if(M&&M.sport!=='vb'){M=null;H=[]}
+if(M&&!M.kind)M.kind='both';
+let hit=null, RO=null;
+const HMAX=30;
+let HIST=LS.get('pz.hist',[]);if(!Array.isArray(HIST))HIST=[];
+{const n=HIST.length;HIST=HIST.filter(e=>e&&e.m&&e.m.sport==='vb');HIST.forEach(e=>{if(!e.m.kind)e.m.kind='both'});if(HIST.length!==n)LS.set('pz.hist',HIST)}
+/* Kader: mehrere Teams, dauerhaft lokal gespeichert */
+let TEAMS=LS.get('vbc.teams',null);
+if(!Array.isArray(TEAMS)){TEAMS=[];const old=LS.get('pz.vbpl',[]);if(Array.isArray(old)&&old.length)TEAMS.push({id:String(Date.now()),name:'Mein Team',players:old.map(p=>({no:clampInt(p.no,0,99,0),name:String(p.name||'').slice(0,20),pos:''}))});LS.set('vbc.teams',TEAMS)}
+const saveTeams=()=>LS.set('vbc.teams',TEAMS);
+const teamById=id=>TEAMS.find(t=>t.id===id);
+const POS={'':'–',Z:'Zuspiel',A:'Außen',M:'Mitte',D:'Diagonal',L:'Libero'};
+
+const isSaved=m=>!!m&&m.savedRev!=null&&m.savedRev===(m.rev||0);
+const KL={score:'Nur Scoren',both:'Scoren + Statistik',stat:'Nur Statistik'};
+function histMeta(m){const w=m.sets.reduce((a,x)=>(a[x[0]>x[1]?0:1]++,a),[0,0]);
+  if(m.kind==='stat')return{sp:KL.stat,ti:m.names[0]+' – '+m.names[1],re:m.players.length+' Spieler erfasst'};
+  return{sp:KL[m.kind]||'Volleyball',ti:m.names[0]+' – '+m.names[1],re:w[0]+':'+w[1]+(m.sets.length?' ('+m.sets.map(x=>x.join(':')).join(', ')+')':'')+(m.done?'':' · abgebrochen')}}
+function archive(){if(!M)return;const c=JSON.parse(JSON.stringify(M));delete c.ann;
+  const id=M.hid||Date.now();M.hid=id;c.hid=id;const e={id,ts:Date.now(),...histMeta(c),m:c};
+  HIST=[e,...HIST.filter(x=>x.id!==id)];let drop=false;if(HIST.length>HMAX){HIST=HIST.slice(0,HMAX);drop=true}
+  LS.set('pz.hist',HIST);M.savedRev=M.rev||0;toast(drop?'Gespeichert – ältestes Spiel entfernt (max. '+HMAX+')':'Im Verlauf gespeichert')}
+const fmtD=ts=>new Date(ts).toLocaleString('de-AT',{dateStyle:'short',timeStyle:'short'});
+function viewHist(){
+  return `<div class="sec"><h2>Gespeicherte Spiele (${HIST.length}/${HMAX})</h2></div>`+(HIST.length?HIST.map(e=>`<div class="hrow"><button class="hopen" data-a="hopen" data-v="${esc(e.id)}"><small>${esc(fmtD(e.ts))} · ${esc(e.sp)}</small><b>${esc(e.ti)}</b><span>${esc(e.re)}</span></button><button class="hdel" data-a="hdel" data-v="${esc(e.id)}" aria-label="Löschen">×</button></div>`).join('')
+   :'<p class="hint">Noch keine Spiele gespeichert. Am Spielende oder bei „Neues Spiel“ auf „Speichern“ tippen.</p>')}
+function viewOld(){const m=RO,e=HIST.find(x=>x.id===m.hid)||{};
+  let h=`<div class="meta"><span>${esc(fmtD(e.ts||Date.now()))}</span><span>${esc(e.sp||'')}</span></div><div class="ro">`;
+  if(m.kind!=='stat')h+=vbScore(m);
+  if(m.players.length)h+='<div class="sec"><h2>Spielerstatistik</h2></div>'+vbSum(m);
+  return h+'</div>'}
+
+let teamsFrom='home';
+let view='home', tab='rec', fil='all', vt='score', srt='no', TE=null, otab='zeit';
+const save=()=>LS.set('pz.state',{M,H:H.slice(-60)});
+const snap=()=>{H.push(JSON.stringify(M));if(H.length>200)H.shift();M.rev=(M.rev||0)+1};
+
+const VBM={bo3:{l:'Best of 3',d:'2 Gewinnsätze · 25 / 15',stw:2,pts:25,dec:15},bo5:{l:'Best of 5',d:'3 Gewinnsätze · 25 / 15',stw:3,pts:25,dec:15},beach:{l:'Beach',d:'2 Gewinnsätze · 21 / 15',stw:2,pts:21,dec:15},one:{l:'1 Satz',d:'Training · bis 25',stw:1,pts:25,dec:25}};
+const sv={kind:'both',mode:'bo5',stw:3,pts:25,dec:15,names:['Heim','Gast'],teamId:null,players:[]};
+
+/* ---------- Helfer UI ---------- */
+let tt;function toast(t){const e=document.getElementById('toast');e.textContent=t;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),2200)}
+function dlg(html,btns){const d=document.getElementById('dlg');d.innerHTML=`<div class="dlg"><div>${html}<div class="row">${btns.map((b,i)=>`<button data-dlg="${i}" ${b.p?'style="background:var(--acc);color:var(--acc-ink)"':''}>${esc(b.t)}</button>`).join('')}</div></div></div>`;d.onclick=e=>{const b=e.target.closest('[data-dlg]');if(!b)return;d.innerHTML='';const f=btns[+b.dataset.dlg].f;f&&f()}}
+const NATIVE=typeof window.Android==='object'&&window.Android!==null;
+function copyText(txt){if(NATIVE){try{Android.copy(txt);return}catch(_){}}const show=()=>dlg(`<p>Text markieren und kopieren:</p><textarea readonly>${esc(txt)}</textarea>`,[{t:'Schließen'}]);try{navigator.clipboard.writeText(txt).then(()=>toast('Kopiert'),show)}catch(e){show()}}
+let wl=null;function wake(){try{if(navigator.wakeLock&&!wl)navigator.wakeLock.request('screen').then(l=>{wl=l;l.addEventListener('release',()=>wl=null)}).catch(()=>{})}catch(e){}}
+const pip=(n,max)=>`<span class="pips">${Array.from({length:max},(_,i)=>`<i class="${i<n?'f':''}"></i>`).join('')}</span>`;
+
+/* ---------- Volleyball: Spielstand ---------- */
+const CATS=[['ang','Angriff','Ang'],['blk','Block','Blk'],['srv','Service','Srv'],['ann','Annahme','Ann'],['son','Sonstiges','Son']];
+const Z=()=>({ang:[0,0],blk:[0,0],srv:[0,0],ann:[0,0],son:[0,0]});
+const vbWins=m=>m.sets.reduce((w,s)=>(w[s[0]>s[1]?0:1]++,w),[0,0]);
+const vbDecisive=m=>m.stw>1&&m.sets.length===2*m.stw-2;
+const vbTarget=m=>vbDecisive(m)?m.dec:m.pts;
+const vbMaxSets=m=>2*m.stw-1;
+function vbPoint(t){const m=M;if(m.done||m.kind==='stat')return;snap();m.cur[t]++;const o=1-t,tg=vbTarget(m),c=m.cur;
+  if(c[t]>=tg&&c[t]-c[o]>=2){m.sets.push([...c]);m.cur=[0,0];const w=vbWins(m),last=c;
+    if(w[t]>=m.stw){m.done=true;m.winner=t;m.ann={t,h:m.names[t]+' gewinnt das Spiel',sc:w[0]+':'+w[1]+' Sätze',p:'Letzter Satz '+last[0]+':'+last[1],b:'Ergebnis ansehen'}}
+    else{m.ann={t,h:'Satz '+m.sets.length+' an '+m.names[t],sc:last[0]+':'+last[1],p:'Satzstand '+w[0]+':'+w[1],b:'Weiter zu Satz '+(m.sets.length+1)};
+      if(m.ss===m.sets.length-1)m.ss=m.sets.length}return}
+  if(!m.beach&&!vbDecisive(m)&&c[t]===tg-1&&c[o]<tg-1)toast('Satzball '+m.names[t])}
+function vbMinus(t){if(M.done||M.cur[t]<1)return;snap();M.cur[t]--}
+function vbScore(m){const w=vbWins(m),si=m.sets.length;
+  let h=`<div class="meta"><span>${m.done?'Spiel beendet':'Satz <b>'+(si+1)+'</b> · bis '+vbTarget(m)}</span><span>${esc(m.mlabel)}</span></div>
+  <div class="board">${[0,1].map(t=>`<div class="team ${t?'B':'A'}"><div class="nm">${esc(m.names[t])}</div>
+   <button class="big num" data-a="vbp" data-t="${t}" aria-label="Punkt für ${esc(m.names[t])}" ${m.done?'disabled':''}>${m.cur[t]}</button>
+   <div class="sw">${pip(w[t],m.stw)}<button data-a="vbm" data-t="${t}" aria-label="Punkt abziehen">−1</button></div></div>`).join('')}</div>`;
+  if(m.sets.length)h+=`<div class="hist">Sätze:${m.sets.map((s,i)=>{const t=s[0]>s[1]?0:1;return `<span class="h ${t?'B':'A'}">S${i+1} ${s[0]}:${s[1]} ✓ ${esc(m.names[t])}</span>`}).join('')}</div>`;
+  if(m.done)h+=`<div class="win">${esc(m.names[m.winner])} gewinnt ${w[m.winner]}:${w[1-m.winner]}</div>`+saveBtn(m);
+  return h}
+
+/* ---------- Volleyball: Statistik (Setup unverändert: Ang/Blk/Srv/Ann/Son je +/−) ---------- */
+function stObj(m,s,pi){m.st[s]=m.st[s]||{};return m.st[s][pi]=m.st[s][pi]||Z()}
+const pOrder=m=>m.players.map((p,i)=>i).sort((a,b)=>m.players[a].no-m.players[b].no);
+const pName=p=>'#'+p.no+(p.name?' '+p.name:'');
+function vbAgg(m,f){return pOrder(m).map(pi=>{const p=m.players[pi],r=Z();
+  Object.keys(m.st).forEach(s=>{if(f!=='all'&&+s!==+f)return;const x=m.st[s][pi];if(x)CATS.forEach(([k])=>{r[k][0]+=x[k][0];r[k][1]+=x[k][1]})});
+  const plus=CATS.reduce((a,[k])=>a+r[k][0],0),minus=CATS.reduce((a,[k])=>a+r[k][1],0);
+  return{p,pi,r,plus,minus,pts:r.ang[0]+r.blk[0]+r.srv[0],bil:plus-minus}})}
+function vbOpp(m,f){const o={ap:0,ef:0};Object.keys(m.op).forEach(s=>{if(f!=='all'&&+s!==+f)return;o.ap+=m.op[s].ap;o.ef+=m.op[s].ef});return o}
+const sgn=n=>n>0?'+'+n:String(n);
+const brk=r=>CATS.map(([k,,s])=>`${s} ${r[k][0]}/${r[k][1]}`).join(' · ');
+const filLbl=f=>f==='all'?'Gesamt':'Satz '+(+f+1);
+function vbSorted(m,f){const a=vbAgg(m,f);if(srt==='bil')a.sort((x,y)=>y.bil-x.bil||y.pts-x.pts);return a}
+const setsLine=m=>{const w=vbWins(m);return `Sätze ${w[0]}:${w[1]}${m.sets.length?' ('+m.sets.map(s=>s.join(':')).join(', ')+')':''}${m.done?'':' – läuft'}`};
+function vbText(m,f){const L=[];
+  L.push(`*Volleyball ${m.names[0]} – ${m.names[1]}*`);
+  if(m.kind!=='stat')L.push(setsLine(m));
+  L.push(`Statistik ${filLbl(f)} · Pkt = Angriff/Block/Service +, Fehler = alle −`,'');
+  vbSorted(m,f).forEach(x=>{if(!x.plus&&!x.minus)return;L.push(`*${pName(x.p)}*  Bilanz ${sgn(x.bil)} | Pkt ${x.pts} | Fehler ${x.minus}`,brk(x.r))});
+  const o=vbOpp(m,f);L.push('',`*Gegner:* Angriffspunkte ${o.ap} | Eigenfehler ${o.ef}`);
+  return L.join('\n')}
+function vbCSV(m){const L=['Nr;Name;Satz;'+CATS.map(([,l])=>l+' +;'+l+' -').join(';')+';Punkte;Fehler;Bilanz'];
+  Object.keys(m.st).sort((a,b)=>a-b).forEach(s=>pOrder(m).forEach(pi=>{const r=m.st[s][pi],p=m.players[pi];if(!r)return;
+    const pl=CATS.reduce((a,[k])=>a+r[k][0],0),mi=CATS.reduce((a,[k])=>a+r[k][1],0);
+    L.push([p.no,String(p.name).replace(/[;\n]/g,','),+s+1,...CATS.flatMap(([k])=>r[k]),r.ang[0]+r.blk[0]+r.srv[0],mi,pl-mi].join(';'))}));
+  L.push('','Gegner;Satz;Angriffspunkte;Eigenfehler');Object.keys(m.op).sort((a,b)=>a-b).forEach(s=>L.push(['Gegner',+s+1,m.op[s].ap,m.op[s].ef].join(';')));
+  if(m.kind!=='stat')L.push('','Sätze;'+m.sets.map(s=>s.join(':')).join(';'));return L.join('\n')}
+function vbCanvas(m,f){const rows=vbSorted(m,f),o=vbOpp(m,f),w=vbWins(m);
+  const W=1080,X0=36,RH=58,cols=[['Spieler',250,'l'],...CATS.map(([,, s])=>[s,92,'c']),['Pkt',82,'c'],['Fehler',92,'c'],['Bilanz',110,'c']];
+  const H=260+RH*rows.length+130;const cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');
+  const F=(wg,sz)=>`${wg} ${sz}px system-ui, sans-serif`;c.textBaseline='middle';
+  c.fillStyle='#fff';c.fillRect(0,0,W,H);c.fillStyle='#1e2123';c.fillRect(0,0,W,150);c.fillStyle='#03a9f4';c.fillRect(0,150,W,6);
+  c.fillStyle='#fff';c.font=F(800,44);c.fillText(`${m.names[0]} – ${m.names[1]}`.slice(0,40),X0,58);
+  c.font=F(500,27);c.fillText(m.kind==='stat'?`Statistik  ·  ${filLbl(f)}`:`Sätze ${w[0]}:${w[1]}  ${m.sets.map(s=>s.join(':')).join('  ')}${m.done?'':'  (läuft)'}  ·  ${filLbl(f)}`,X0,110);
+  let x=X0;const cx=[];cols.forEach(([,cw])=>{cx.push(x);x+=cw});
+  let y=200;c.font=F(600,24);c.fillStyle='#5b6b80';cols.forEach(([l,cw,al],i)=>{c.textAlign=al==='l'?'left':'center';c.fillText(l,al==='l'?cx[i]+10:cx[i]+cw/2,y)});y+=34;
+  rows.forEach((r,ri)=>{if(ri%2===0){c.fillStyle='#f2f6fb';c.fillRect(X0,y,W-2*X0,RH)}const cy=y+RH/2;
+    c.textAlign='left';c.fillStyle='#10223a';c.font=F(700,28);c.fillText(pName(r.p).slice(0,15),cx[0]+10,cy);
+    CATS.forEach(([k],i)=>{const mx=cx[i+1]+cols[i+1][1]/2;c.font=F(600,25);c.textAlign='right';c.fillStyle='#11865a';c.fillText(r.r[k][0],mx-7,cy);c.textAlign='center';c.fillStyle='#9aa7b8';c.fillText('/',mx,cy);c.textAlign='left';c.fillStyle='#d9443d';c.fillText(r.r[k][1],mx+7,cy)});
+    c.textAlign='center';c.font=F(700,28);c.fillStyle='#10223a';c.fillText(r.pts,cx[6]+cols[6][1]/2,cy);c.fillStyle='#d9443d';c.fillText(r.minus,cx[7]+cols[7][1]/2,cy);
+    c.fillStyle=r.bil>0?'#11865a':r.bil<0?'#d9443d':'#5b6b80';c.font=F(800,32);c.fillText(sgn(r.bil),cx[8]+cols[8][1]/2,cy);y+=RH});
+  y+=30;c.textAlign='left';c.fillStyle='#10223a';c.font=F(700,28);c.fillText(`Gegner: Angriffspunkte ${o.ap}  ·  Eigenfehler ${o.ef}`,X0,y);
+  c.fillStyle='#9aa7b8';c.font=F(500,21);c.fillText('Pkt = Angriff+, Block+, Service+  ·  Fehler = alle −  ·  Bilanz = alle + minus alle −',X0,y+44);
+  c.fillText(new Date().toLocaleString('de-AT',{dateStyle:'short',timeStyle:'short'}),X0,H-24);
+  return cv}
+function shareImg(m,f){const url=vbCanvas(m,f).toDataURL('image/png');if(NATIVE){try{Android.shareImage(url.split(',')[1]);return}catch(_){}}let file=null;
+  try{const bin=atob(url.split(',')[1]),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);file=new File([u],'volleyball-statistik.png',{type:'image/png'})}catch(_){}
+  const show=()=>dlg(`<p><b>Statistik als Bild</b><br><span class="hint">Bild lange drücken → „Bild teilen“ oder „Herunterladen“, dann in WhatsApp senden.</span></p><div class="imgbox"><img src="${url}" alt="Statistik"></div>`,[{t:'Schließen'}]);
+  try{if(file&&navigator.canShare&&navigator.canShare({files:[file]})){navigator.share({files:[file],title:'Volleyball-Statistik'}).catch(e=>{if(!e||e.name!=='AbortError')show()});return}}catch(_){}
+  show()}
+function shareTxt(txt){if(NATIVE){try{Android.shareText(txt);return}catch(_){}}try{if(navigator.share){navigator.share({text:txt}).catch(e=>{if(!e||e.name!=='AbortError')copyText(txt)});return}}catch(_){}copyText(txt)}
+const waHref=txt=>'https://wa.me/?text='+encodeURIComponent(txt);
+
+function viewVB(){const m=M;if(m.ss==null)m.ss=Math.min(m.sets.length,vbMaxSets(m)-1);
+  if(m.kind==='score')return vbScore(m);
+  if(m.kind==='stat')return `<div class="meta"><span><b>${esc(m.names[0])}</b> – ${esc(m.names[1])}</span><span>${esc(m.mlabel)}</span></div>`+vbStat(m);
+  return `<div class="seg"><button class="${vt==='score'?'on':''}" data-a="vt" data-v="score">Spielstand</button><button class="${vt==='stat'?'on':''}" data-a="vt" data-v="stat">Statistik</button></div>`+(vt==='score'?vbScore(m):vbStat(m))}
+function addForm(){return `<div class="row" style="margin-top:12px"><input id="sno" style="flex:0 0 76px" type="number" inputmode="numeric" placeholder="Nr." min="0" max="99"><input id="snm" placeholder="Name (optional)" maxlength="20"><button data-a="sadd" style="flex:0 0 auto">+ Spieler</button></div>`}
+function vbStat(m){
+  let h=`<div class="tabs"><button class="${tab==='rec'?'on':''}" data-a="tab" data-v="rec">Erfassen</button><button class="${tab==='sum'?'on':''}" data-a="tab" data-v="sum">Auswertung</button></div>`;
+  if(!m.players.length)return h+`<p class="hint" style="margin-top:14px">Noch keine Spieler. Rückennummer eintragen:</p>`+addForm();
+  if(tab==='rec'){const s=m.ss,op=m.op[s]||{ap:0,ef:0};
+    h+=`<div class="setsel"><span>Satz</span>${Array.from({length:vbMaxSets(m)},(_,i)=>`<button class="${i===s?'on':''}" data-a="ss" data-v="${i}">${i+1}</button>`).join('')}</div>
+    <div class="mx"><div class="mxh"><span>Nr.</span>${CATS.map(([,,sh])=>`<span>${sh}</span>`).join('')}</div>
+    ${pOrder(m).map(pi=>{const p=m.players[pi],r=(m.st[s]&&m.st[s][pi])||Z();return `<div class="mxr"><div class="mxp"><b>${esc(p.no)}</b><small>${esc(p.name)}</small></div>${CATS.map(([k])=>`<div class="mxc" id="c${pi}${k}"><button class="p${r[k][0]?'':' z'}" data-a="st" data-i="${pi}" data-k="${k}" data-v="0" aria-label="${esc(pName(p))} ${k} plus">+${r[k][0]}</button><button class="m${r[k][1]?'':' z'}" data-a="st" data-i="${pi}" data-k="${k}" data-v="1" aria-label="${esc(pName(p))} ${k} minus">−${r[k][1]}</button></div>`).join('')}</div>`}).join('')}
+    </div>
+    <div class="oppr"><span>Gegner</span><button data-a="op" data-k="ap">Angriffspunkt <b>${op.ap}</b></button><button data-a="op" data-k="ef">Eigenfehler <b>${op.ef}</b></button></div>
+    <p class="hint">Oben = plus, unten = minus. Korrigieren mit „Rückgängig“.</p>`+addForm();
+    return h}
+  return h+vbSum(m)}
+function vbSum(m){
+  const n=Math.max(...Object.keys(m.st).map(Number),...Object.keys(m.op).map(Number),m.ss||0,0)+1,f=fil,rows=vbSorted(m,f),o=vbOpp(m,f);
+  return `<div class="chips" style="margin-top:12px"><button class="chip ${f==='all'?'on':''}" data-a="fil" data-v="all">Gesamt</button>${Array.from({length:n},(_,i)=>`<button class="chip ${String(f)===String(i)?'on':''}" data-a="fil" data-v="${i}">Satz ${i+1}</button>`).join('')}</div>
+  <div class="ev"><div class="evh"><button data-a="srt" data-v="no" class="${srt==='no'?'on':''}">Spieler</button><span>Pkt</span><span>Fehler</span><button data-a="srt" data-v="bil" class="${srt==='bil'?'on':''}">Bilanz</button></div>
+  ${rows.map(x=>`<div class="evr"><div class="evn"><b>#${esc(x.p.no)}</b> ${esc(x.p.name)}<small>${CATS.map(([k,,sh])=>`${sh} <i class="g">${x.r[k][0]}</i>/<i class="r">${x.r[k][1]}</i>`).join(' · ')}</small></div><div class="num">${x.pts}</div><div class="num r">${x.minus}</div><div class="num bil ${x.bil>0?'pos':x.bil<0?'neg':''}">${sgn(x.bil)}</div></div>`).join('')}</div>
+  <div class="opp"><b>Gegner:</b> Angriffspunkte ${o.ap} · Eigenfehler ${o.ef}</div>
+  <p class="hint">Pkt = Angriff+, Block+, Service+ · Fehler = alle − · Bilanz = alle + minus alle −. Tipp auf „Bilanz“ sortiert.</p>
+  ${exportBox(m)}`}
+/* ---------- Export: Spiel oder einzelner Spieler als WhatsApp, Teilen, PNG, PDF, CSV ---------- */
+let EXS='all';
+const exPI=m=>EXS!=='all'&&m.players[+EXS]?+EXS:null;
+const setKeys=m=>{const n=Math.max(...Object.keys(m.st).map(Number),...Object.keys(m.op).map(Number),m.ss||0,0)+1;return Array.from({length:n},(_,i)=>i)};
+const pRow=(m,pi,f)=>vbAgg(m,f).find(x=>x.pi===pi);
+function vbPText(m,pi){const p=m.players[pi],L=[`*${pName(p)}* – ${m.names[0]} gegen ${m.names[1]}`];if(m.kind!=='stat')L.push(setsLine(m));L.push('');
+  [...setKeys(m).map(String),'all'].forEach(f=>{const x=pRow(m,pi,f);if(!x||(!x.plus&&!x.minus&&f!=='all'))return;L.push(`*${filLbl(f)}:* Bilanz ${sgn(x.bil)} | Pkt ${x.pts} | Fehler ${x.minus}`,brk(x.r))});
+  return L.join('\n')}
+function vbPCSV(m,pi){const p=m.players[pi],L=['Nr;Name;Satz;'+CATS.map(([,l])=>l+' +;'+l+' -').join(';')+';Punkte;Fehler;Bilanz'];
+  [...setKeys(m).map(String),'all'].forEach(f=>{const x=pRow(m,pi,f);if(!x)return;L.push([p.no,String(p.name).replace(/[;\n"]/g,','),f==='all'?'Gesamt':+f+1,...CATS.flatMap(([k])=>x.r[k]),x.pts,x.minus,x.bil].join(';'))});
+  return L.join('\n')}
+function vbPCanvas(m,pi){const p=m.players[pi],rows=[...setKeys(m).map(String),'all'].map(f=>[f,pRow(m,pi,f)]).filter(([f,x])=>x&&(f==='all'||x.plus||x.minus)),w=vbWins(m);
+  const W=1080,X0=36,RH=62,H=300+RH*rows.length+90,cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d'),F=(g,s)=>`${g} ${s}px system-ui, sans-serif`;c.textBaseline='middle';
+  c.fillStyle='#fff';c.fillRect(0,0,W,H);c.fillStyle='#1e2123';c.fillRect(0,0,W,190);c.fillStyle='#03a9f4';c.fillRect(0,190,W,6);
+  c.fillStyle='#fff';c.font=F(800,50);c.fillText(pName(p).slice(0,28),X0,62);c.font=F(500,28);c.fillText(`${m.names[0]} – ${m.names[1]}`.slice(0,44),X0,116);
+  c.fillStyle='#9fdcfb';c.fillText(m.kind==='stat'?'Spielerstatistik':`Sätze ${w[0]}:${w[1]}  ${m.sets.map(s=>s.join(':')).join('  ')}`,X0,158);
+  const cols=[['Satz',170,'l'],...CATS.map(([,,s])=>[s,110,'c']),['Pkt',90,'c'],['Fehler',100,'c'],['Bilanz',150,'c']];let x=X0;const cx=cols.map(([,cw])=>{const v=x;x+=cw;return v});
+  let y=240;c.font=F(600,24);c.fillStyle='#5b6b80';cols.forEach(([l,cw,al],i)=>{c.textAlign=al==='l'?'left':'center';c.fillText(l,al==='l'?cx[i]+10:cx[i]+cw/2,y)});y+=30;
+  rows.forEach(([f,r],ri)=>{const tot=f==='all';c.fillStyle=tot?'#e1f4fd':ri%2?'#fff':'#f2f5f7';c.fillRect(X0,y,W-2*X0,RH);const cy=y+RH/2;
+    c.textAlign='left';c.fillStyle='#1e2123';c.font=F(tot?800:700,28);c.fillText(filLbl(f),cx[0]+10,cy);
+    CATS.forEach(([k],i)=>{const mx=cx[i+1]+cols[i+1][1]/2;c.font=F(600,26);c.textAlign='right';c.fillStyle='#11865a';c.fillText(r.r[k][0],mx-8,cy);c.textAlign='center';c.fillStyle='#9aa7b8';c.fillText('/',mx,cy);c.textAlign='left';c.fillStyle='#d9443d';c.fillText(r.r[k][1],mx+8,cy)});
+    c.textAlign='center';c.font=F(700,28);c.fillStyle='#1e2123';c.fillText(r.pts,cx[6]+cols[6][1]/2,cy);c.fillStyle='#d9443d';c.fillText(r.minus,cx[7]+cols[7][1]/2,cy);
+    c.fillStyle=r.bil>0?'#11865a':r.bil<0?'#d9443d':'#5b6b80';c.font=F(800,32);c.fillText(sgn(r.bil),cx[8]+cols[8][1]/2,cy);y+=RH});
+  c.textAlign='left';c.fillStyle='#9aa7b8';c.font=F(500,21);c.fillText('Pkt = Angriff+, Block+, Service+  ·  Fehler = alle −  ·  Bilanz = alle + minus alle −',X0,y+36);
+  c.fillText(new Date().toLocaleString('de-AT',{dateStyle:'short',timeStyle:'short'}),X0,H-22);return cv}
+/* Minimales PDF (A4 hoch) mit dem Statistikbild als JPEG – keine externe Bibliothek */
+function pdfBytes(cv){const jpg=atob(cv.toDataURL('image/jpeg',0.92).split(',')[1]);const PW=595.28,PH=841.89,M=28;
+  let w=PW-2*M,h=w*cv.height/cv.width;if(h>PH-2*M){h=PH-2*M;w=h*cv.width/cv.height}const x=(PW-w)/2,y=PH-M-h,f=n=>n.toFixed(2);
+  const cs=`q ${f(w)} 0 0 ${f(h)} ${f(x)} ${f(y)} cm /Im0 Do Q`;
+  const obj=['<< /Type /Catalog /Pages 2 0 R >>','<< /Type /Pages /Kids [3 0 R] /Count 1 >>',`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${f(PW)} ${f(PH)}] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>`,
+   `<< /Type /XObject /Subtype /Image /Width ${cv.width} /Height ${cv.height} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpg.length} >>\nstream\n${jpg}\nendstream`,
+   `<< /Length ${cs.length} >>\nstream\n${cs}\nendstream`];
+  let out='%PDF-1.4\n%\xE2\xE3\xCF\xD3\n';const off=[];obj.forEach((o,i)=>{off.push(out.length);out+=`${i+1} 0 obj\n${o}\nendobj\n`});
+  const xr=out.length;out+=`xref\n0 ${obj.length+1}\n0000000000 65535 f \n`+off.map(o=>String(o).padStart(10,'0')+' 00000 n \n').join('')+`trailer\n<< /Size ${obj.length+1} /Root 1 0 R >>\nstartxref\n${xr}\n%%EOF`;
+  const u=new Uint8Array(out.length);for(let i=0;i<out.length;i++)u[i]=out.charCodeAt(i)&255;return u}
+const fname=(m,pi,ext)=>{const d=new Date(),ds=d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0');
+  const base=(pi!=null?'Spieler_'+m.players[pi].no+'_':'')+m.names[0]+'_'+m.names[1];return base.normalize('NFKD').replace(/[^\w-]+/g,'_').replace(/_+/g,'_').slice(0,60)+'_'+ds+'.'+ext};
+/* In der Claude-Artefaktansicht läuft das Speichern über die downloads-Capability (sonst null) */
+let CDL=null;{let tries=0;const probe=()=>{try{if(window.claude&&typeof window.claude.use==='function'){window.claude.use('downloads').then(d=>{CDL=d||null}).catch(()=>{});return}}catch(_){}if(++tries<10)setTimeout(probe,500)};setTimeout(probe,0)}
+/* Datei ausliefern: Android-App → Claude-Ansicht → Teilen-Menü (Web Share mit Datei) → Download; sonst Hinweis */
+function deliver(data,name,type,fallback){let file=null;try{file=new File([data],name,{type})}catch(_){}
+  if(CDL&&!NATIVE){CDL.save({filename:name,data:file||new Blob([data],{type})}).then(r=>{if(r&&r.status==='saved')toast('„'+name+'“ gespeichert')}).catch(e=>{const c=e&&e.code;if(c==='declined'||c==='rate_limited')return;fallback?fallback():toast('Speichern hier nicht möglich')});return}
+  if(NATIVE&&typeof Android.shareFile==='function'){try{const u=data instanceof Uint8Array?data:new TextEncoder().encode(data);let s='';for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode.apply(null,u.subarray(i,i+8192));Android.shareFile(btoa(s),name,type);return}catch(_){}}
+  try{if(file&&navigator.canShare&&navigator.canShare({files:[file]})){navigator.share({files:[file],title:name}).catch(e=>{if(!e||e.name!=='AbortError')dl()});return}}catch(_){}
+  dl();
+  function dl(){try{const url=URL.createObjectURL(file||new Blob([data],{type}));const a=document.createElement('a');a.href=url;a.download=name;a.rel='noopener';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);toast('Datei „'+name+'“ wird gespeichert');}catch(_){fallback&&fallback()}
+}}
+function exportAs(kind,m){const pi=exPI(m),f=fil;
+  if(kind==='txt')return shareTxt(pi!=null?vbPText(m,pi):vbText(m,f));
+  if(kind==='png'){const cv=pi!=null?vbPCanvas(m,pi):vbCanvas(m,f);if(NATIVE&&typeof Android.shareFile!=='function'){try{Android.shareImage(cv.toDataURL('image/png').split(',')[1]);return}catch(_){}}
+    cv.toBlob(bl=>{if(!bl)return toast('Bild konnte nicht erstellt werden');bl.arrayBuffer().then(ab=>deliver(new Uint8Array(ab),fname(m,pi,'png'),'image/png',()=>shareImg(m,f)))},'image/png');return}
+  if(kind==='pdf'){const cv=pi!=null?vbPCanvas(m,pi):vbCanvas(m,f);return deliver(pdfBytes(cv),fname(m,pi,'pdf'),'application/pdf',()=>toast('PDF-Export hier nicht möglich'))}
+  if(kind==='csv'){const csv='﻿'+(pi!=null?vbPCSV(m,pi):vbCSV(m));return deliver(csv,fname(m,pi,'csv'),'text/csv',()=>copyText(csv))}}
+function exportBox(m){const pi=exPI(m),txt=pi!=null?vbPText(m,pi):vbText(m,fil);
+  return `<div class="exbox"><div class="exhd"><b>Exportieren</b><select data-exs aria-label="Umfang"><option value="all">Ganzes Spiel${m.kind==='stat'?'':' ('+esc(filLbl(fil))+')'}</option>${pOrder(m).map(i=>`<option value="${i}" ${pi===i?'selected':''}>${esc(pName(m.players[i]))}</option>`).join('')}</select></div>
+  <div class="exbt"><a class="wa" href="${esc(waHref(txt))}" target="_blank" rel="noopener noreferrer">WhatsApp</a><button data-a="ex" data-v="txt">Teilen …</button><button data-a="ex" data-v="png">Bild</button><button data-a="ex" data-v="pdf">PDF</button><button data-a="ex" data-v="csv">CSV</button></div>
+  <p class="hint">Spieler-Export enthält alle Sätze plus Gesamt. CSV mit Semikolon, öffnet direkt in Excel.</p></div>`}
+const saveBtn=m=>m!==M?'':isSaved(m)?'<p class="hint" style="text-align:center">✓ Im Verlauf gespeichert</p>':'<button class="cta" style="margin-top:10px" data-a="save">Im Verlauf speichern</button>';
+
+/* ---------- Kader ---------- */
+function viewTeams(){
+  return `<div class="sec"><h2>Teams (${TEAMS.length})</h2></div>`+(TEAMS.length?TEAMS.map(t=>`<button class="tcard" data-a="topen" data-v="${esc(t.id)}"><b>${esc(t.name)}</b><span>${t.players.length} Spieler${t.players.length?' · #'+t.players.map(p=>esc(p.no)).join(', #'):''}</span></button>`).join(''):'<p class="hint">Noch kein Team angelegt.</p>')+
+  `<div class="sec"><h2>Neues Team</h2><div class="row"><input id="tnm" placeholder="Teamname, z. B. Herren 1" maxlength="24"><button data-a="tnew" style="flex:0 0 auto">Anlegen</button></div>
+  <p class="hint">Teams werden nur auf diesem Gerät gespeichert. Beim Spielstart wählst du ein Team; Spieler kannst du für das Spiel weiter hinzufügen oder entfernen, ohne den Kader zu ändern.</p></div>`}
+function viewTeam(){const t=teamById(TE);if(!t)return viewTeams();
+  return `<div class="sec"><h2>Teamname</h2><input data-tf="name" value="${esc(t.name)}" maxlength="24" aria-label="Teamname"></div>
+  <div class="sec"><h2>Spieler (${t.players.length})</h2>
+  ${t.players.map((p,i)=>`<div class="prow"><b>${esc(p.no)}</b><span>${esc(p.name)||'<span class="hint">ohne Name</span>'}</span><select data-tp="${i}" aria-label="Position">${Object.entries(POS).map(([k,l])=>`<option value="${k}" ${p.pos===k?'selected':''}>${l}</option>`).join('')}</select><button data-a="tpdel" data-i="${i}" aria-label="Spieler entfernen">×</button></div>`).join('')||'<p class="hint">Noch keine Spieler.</p>'}
+  <div class="row" style="margin-top:12px"><input id="tno" style="flex:0 0 76px" type="number" inputmode="numeric" placeholder="Nr." min="0" max="99"><input id="tpn" placeholder="Name" maxlength="20"><button data-a="tpadd" style="flex:0 0 auto">+ Spieler</button></div></div>
+  <button class="danger" style="width:100%;margin-top:28px" data-a="tdel">Team löschen</button>`}
+function addPlayer(list,noEl,nmEl,max,extra){const n=clampInt(noEl.value,0,99,NaN);
+  if(!Number.isFinite(n)){toast('Rückennummer eingeben');noEl.focus();return false}
+  if(list.some(p=>+p.no===n)){toast('Nummer existiert bereits');return false}
+  if(list.length>=max){toast('Max. '+max+' Spieler');return false}
+  list.push({no:n,name:nmEl.value.trim().slice(0,20),...(extra||{})});list.sort((x,y)=>x.no-y.no);return true}
+
+/* ---------- Offizielle & Spielvorbereitung (Quelle: DiSK, CC BY-NC-SA 4.0, zusammengefasst) ---------- */
+let OFS=LS.get('vbc.off',null);if(!OFS||typeof OFS!=='object')OFS={t:'19:00',bl:false};delete OFS.chk;
+const offSave=()=>LS.set('vbc.off',OFS);
+/* [Minuten vor Beginn, nur Bundesliga, Titel, Wer/Details] */
+const TL=[[60,1,'Schiedsgericht in der Halle','Bundesliga: spätestens 60 Min. vorher, in korrekter Kleidung.'],
+ [30,0,'Eintreffen Schiedsgericht','1. SR, 2. SR und Schreiber spätestens jetzt da. Erster Netzcheck, Kontrolle von Ausweisen und Spielerlisten, ggf. Absprache mit dem Hallensprecher.'],
+ [16,0,'Ende freies Aufwärmen · Netzcheck','Teams gehen zu ihren Bänken. Beide Schiedsrichter prüfen das Netz.'],
+ [15,0,'Auslosung','Kapitäne am Schreibertisch. Analoger Spielbericht: Unterschrift von Kapitänen und Coaches (entfällt bei E-Scoring).'],
+ [14,0,'Offizielles Einspielen am Netz','1. SR pfeift an. Auf Wunsch getrennt je 5 Min., das Team mit dem Aufschlag beginnt.'],
+ [12,0,'Aufstellungszettel abgeben','Coaches geben die Aufstellung des 1. Satzes beim 2. SR ab, er reicht sie an den Schreiber weiter.'],
+ [6,0,'Hinweis an die Coaches','Netzeinspielen dauert noch 2 Minuten.'],
+ [4,0,'Ende Einspielen','Teams gehen zu ihren Bänken.'],
+ [3,0,'Aufstellung an der Grundlinie','Spielankündigung durch den Hallensprecher.'],
+ [2.5,0,'Schiedsrichter auf Position','1. SR auf den Stuhl, 2. SR an den Pfosten.'],
+ [2,0,'Teams aufs Feld','Vorstellung von Grundsechs, Libero und Coaches (falls Hallensprecher), sonst pfeift der 1. SR die Spieler aufs Feld. 2. SR prüft die Aufstellung.'],
+ [0,0,'Spielbeginn','1. SR autorisiert den ersten Aufschlag.']];
+const ROLE={
+ sr1:{t:'1. SR',ph:[
+  ['Ausrüstung',1,['Pfeife','Gelbe und rote Karte','Münze für die Auslosung','Armbanduhr (kein Handy)','Lichtbildausweis','NÖ: offizielles SR-Shirt (weißes Langarm-Polo mit NÖVV-Logo), dunkle Hose, Hallenschuhe','Optional: Regelwerk, Ausschreibung, Maßband, Manometer']],
+  ['Vor dem Spiel',1,['Netzanlage, Spielgeräte und Spielfläche prüfen (Netzhöhe, Antennen, Seitenbänder, Pfosten, Bänke, Anzeigetafel, Wischtücher)','Mängel über Hallenverantwortliche bzw. Heimverein beheben lassen','Meldelisten und Ausweise beider Teams mit dem 2. SR kontrollieren','Spieler ohne Ausweis sind nicht spielberechtigt','Österreich: Spieler, die nicht auf der Meldeliste stehen, spielen auf eigene Gefahr des Vereins (Strafe bei falscher Meldung)','Auslosung durchführen: jeder Kapitän bekommt eine Münzseite, der Gewinner wählt Aufschlag, Annahme oder Seite','Abfragen, ob mit Libero gespielt wird','Spielball festlegen','Aufgabenverteilung mit 2. SR und Schreiber absprechen','Einspielen am Netz beobachten, pünktlich anpfeifen']],
+  ['Während des Spiels',0,['Spielzüge von der Angriffsseite beobachten','Entscheidet In, Out und Touch','Prüft die Aufstellung der aufschlagenden Mannschaft','Beurteilt Fehler beim Spielen des Balles und Fehler des Liberos','Beurteilt Fehler oberhalb des Netzes (Block, Reichen über das Netz, Angriff)','Spricht Verwarnungen und Sanktionen aus','Handzeichenfolge: Richtung des nächsten Aufschlags → Art des Fehlers → ggf. Spieler','Pfeift der 2. SR, abwarten, dessen Zeichen zulassen, dann Aufschlagrichtung zeigen','Nach Wechsel oder Sanktion erst anpfeifen, wenn der 2. SR (beide Hände) signalisiert, dass der Schreiber fertig ist','Nur mit dem Spielkapitän sprechen, keine Diskussion mit Coach oder Bank','Vor dem Entscheidungssatz neu auslosen, bei 8 Punkten Seitenwechsel']],
+  ['Nach dem Spiel',1,['Spielbericht als Letzter kontrollieren: Sätze, Ergebnis und Sieger, Übertrag in „Results“, Summen','Vorkommnisse und Proteste unter „Bemerkungen“ eintragen lassen und das Feld unterschreiben','Zu Protesten keine Stellungnahme direkt nach dem Spiel','Als Letzter unterschreiben']]]},
+ sr2:{t:'2. SR',ph:[
+  ['Vor dem Spiel',1,['1. SR bei Meldelisten und Ausweisen unterstützen','Spiel- und Ersatzbälle auswählen, Balldruck prüfen','Netzhöhe gemeinsam mit dem 1. SR messen','Zuständigkeiten absprechen (Mittellinie, Netz, Antenne seiner Seite, Hinterspieler, Libero, Bänke, Aufwärmzone)','12 Min. vor Beginn die Aufstellungszettel von beiden Coaches holen und dem Schreiber geben','Aufstellungszettel sind vor dem Spiel nur für das Schiedsgericht einsehbar','Aufstellung im Spielbericht mit dem Schreiber prüfen']],
+  ['Während des Spiels',0,['Spielzüge von der Blockseite beobachten','Entscheidet Positionsfehler der annehmenden Mannschaft','Entscheidet Übertritt bzw. Behinderung unter dem Netz und Netzfehler','Entscheidet Ballberührung mit Antenne, Pfosten oder Spannseilen auf seiner Seite','Entscheidet Block- und Angriffsfehler von Hinterspielern und Libero','Hilft bei Bodenbällen, wenn der 1. SR keine Sicht hat','Genehmigt Wechsel und Time-Outs und überwacht deren Dauer','Koordiniert Mehrfachwechsel, damit der Schreiber mitkommt','Informiert den Coach über die 2. Auszeit sowie den 5. und 6. Wechsel','Satzpause 3 Min. (bis zur Freigabe des 1. Aufschlags): Teams nach ca. 2:15 zurückholen','Holt in jeder Satzpause die Aufstellungszettel, pfeift in den Sätzen 2–5 die Teams aufs Feld','Bank kontrollieren: nur im Spielbericht eingetragene Personen','Handzeichen des 1. SR spiegeln, Blickkontakt nach jedem Pfiff']],
+  ['Nach dem Spiel',1,['Spielbericht als Vorletzter prüfen: Ergebnis, Sieger, „Results“, Summen','Unterschreiben']]]},
+ schr:{t:'Schreiber',ph:[
+  ['Rollen',0,['Schreiber (Scorer): führt den Spielbericht bzw. das E-Scoring','Schreiberassistent: Anzeigetafel und ggf. Summer','Beide sitzen gegenüber dem 1. SR und gehören zum neutralen Schiedsgericht','Bei Einzelspielen stellt meist die Heimmannschaft den Schreiber']],
+  ['Vor dem Spiel',1,['Spieldaten eintragen: Bewerb, Ort, Halle, Spielnummer, Datum, angesetzte Uhrzeit (auch bei Verspätung), Teams A/B nach der Auslosung','Offizielle eintragen: Coach, bis zu 2 Co-Trainer, Therapeut, Arzt (alle auf der Meldeliste)','Schiedsgericht eintragen: 1. SR, 2. SR, Schreiber, Assistent, ggf. Linienrichter','Spielerliste: von den Teams ausgefüllt, vom Coach unterschrieben, freie Felder streichen','Startaufstellung und Libero laut Aufstellungszettel eintragen','E-Scoring: Gerät, Zugangscodes und Ersatzbericht bereithalten']],
+  ['Während des Spiels',0,['Punkte, Aufschlagfolge, Time-Outs, Wechsel und Sanktionen laufend eintragen','Nach jeder Eintragung beide Arme heben (Signal an den 2. SR)','Satzpausen und Satzdauer messen']],
+  ['Nach dem Spiel',1,['Summieren: Time-Outs, Wechsel, gewonnene Sätze, Punkte, Satzdauer','Spielbeginn und Spielende eintragen, Sieger und Ergebnis vermerken','Unterschriften einholen in dieser Reihenfolge: Kapitäne A und B → Schreiberassistent → Schreiber → 2. SR → 1. SR']]]},
+ lr:{t:'Linienrichter',ph:[
+  ['Aufgaben',0,['Zeigen In, Out und Touch an','Zeigen Berührungen externer Objekte an (Antenne, Decke, Stuhl, Pfosten, Spannseile)','Zeigen Fußfehler des Aufschlägers an','Zeigen Bälle an, die bei der 2. oder 3. Berührung außerhalb der Antenne die Netzebene überqueren','Zeigen an, wenn beim Aufwurf ein Spieler (teilweise) außerhalb des Spielfelds steht','Zeigen Berührungen der oberen 80 cm der Antenne im Spiel an']],
+  ['2 Linienrichter',0,['Stehen an zwei diagonalen Ecken, 1–2 m von der Ecke entfernt','Jeder beobachtet eine lange und eine kurze Linie sowie eine Antenne','Time-Out: an der Bande in Verlängerung der langen Linie · Satzpause: Ecke der eigenen Hälfte']],
+  ['4 Linienrichter',0,['Stehen an allen vier Ecken, 2–3 m von ihrer Linie entfernt','Jeder beobachtet eine Linie','Time-Out: an der Bande in Verlängerung der langen Linie · Satzpause: Ecke der eigenen Hälfte']]]},
+ coach:{t:'Coach & Team',ph:[
+  ['Mitbringen',1,['Aufstellungszettel (ÖVV-Vorlage) für alle Sätze','Checkliste bzw. Ausschreibung des Bewerbs','Spielbericht (falls vom Heimverein zu stellen)','Laptop und Zugangscodes für E-Scoring (VolleyStation Referee)','Schiedsrichterentgelt und Beleg dafür','Spielerpässe bzw. Lichtbildausweise aller Spieler']],
+  ['Vor dem Spiel',1,['Coach muss im Spielbericht eingetragen sein','Spielerliste eintragen bzw. im E-Scoring kontrollieren, analog unterschreiben','Kapitän benennen (auch der Libero darf Kapitän sein), Kapitänsmarkierung am Trikot','Bekanntgeben, ob mit Libero gespielt wird','12 Min. vor Beginn den unterschriebenen Aufstellungszettel beim 2. SR abgeben']],
+  ['Während des Spiels',0,['In jeder Satzpause den Aufstellungszettel rasch beim 2. SR abgeben','Time-Out nur per offiziellem Handzeichen beim 2. SR, nur wenn der Ball nicht im Spiel ist und vor Freigabe des Aufschlags (sonst Improper Request)','2 Time-Outs à 30 Sek. pro Satz, auch im Entscheidungssatz','Wechsel beantragt nicht der Coach, sondern der Wechselspieler durch Betreten der Wechselzone','Coach darf vor der Bank bis zur Seitenlinie bzw. in der Coaching-Zone stehen und als Einziger am ersten Bankplatz sitzen','Darf bei ruhendem Ball nach verbleibenden Time-Outs und Wechseln fragen (wenn keine Anzeige)','Spielertrainer verliert die Coach-Rechte, solange er spielt (außer er ist Spielkapitän)']],
+  ['Kapitän',0,['Darf das Schiedsgericht nach Auslegung oder Anwendung der Regeln fragen','Darf Protest anmelden und im Spielbericht vermerken lassen','Darf die aktuelle Aufstellung prüfen und Netz, Bälle oder Spielfläche kontrollieren lassen','Benennt beim Verlassen des Feldes einen neuen Spielkapitän (selbst oder durch den Coach)','Bestätigt das Ergebnis per Unterschrift bzw. Code im E-Scoring, verabschiedet sich bei den Schiedsrichtern']],
+  ['Mannschaft',0,['6 bis 14 Spieler, Nummern 1–99','Libero: bei 7 Spielern max. 1, bei 8–12 Spielern bis zu 2, bei 13–14 Spielern mindestens 1, max. 2','Offizielle auf der Bank: Coach, 2 Co-Trainer, Therapeut, Arzt – alle im Spielbericht','Nicht eingesetzte Spieler sitzen auf der Bank oder sind in der Aufwärmzone','Golden Set (nur in manchen Bewerben mit Hin- und Rückspiel): 3 Min. nach dem Spiel, bis 15, Seitenwechsel bei 8']]]}};
+const OTABS=[['zeit','Zeitplan'],...Object.entries(ROLE).map(([k,r])=>[k,r.t])];
+const hm=s=>{const m=/^(\d{1,2}):(\d{2})$/.exec(s||'');return m?(+m[1])*60+(+m[2]):null};
+const fmtClock=mins=>{mins=((Math.round(mins*2)/2)%1440+1440)%1440;const h=Math.floor(mins/60),mm=Math.floor(mins%60),s=mins%1?'<sup>30</sup>':'';return String(h).padStart(2,'0')+':'+String(mm).padStart(2,'0')+s};
+function viewOff(){
+  let h=`<div class="chips" style="margin-top:14px">${OTABS.map(([k,l])=>`<button class="chip ${otab===k?'on':''}" data-a="otab" data-v="${k}">${esc(l)}</button>`).join('')}</div>`;
+  if(otab==='zeit'){const st=hm(OFS.t),now=new Date(),nm=now.getHours()*60+now.getMinutes()+now.getSeconds()/60;
+    const steps=TL.filter(s=>OFS.bl||!s[1]);let nx=-1;
+    if(st!=null){let d=st-nm;if(d<-720)d+=1440;if(d>720)d-=1440;if(d>=-5&&d<=90)nx=steps.findIndex(s=>s[0]<=d+0.01)}
+    h+=`<div class="grid2" style="margin-top:14px;align-items:end"><label><span class="lbl">Spielbeginn</span><input type="time" id="offT" value="${esc(OFS.t)}"></label>
+    <div class="seg" style="margin:0;font-size:14px"><button style="padding:0 6px" class="${!OFS.bl?'on':''}" data-a="obl" data-v="0">Standard</button><button style="padding:0 6px" class="${OFS.bl?'on':''}" data-a="obl" data-v="1">Bundesliga</button></div></div>
+    <div class="tl">${steps.map((s,i)=>`<div class="tli ${i===nx?'now':''}"><span class="clk">${st!=null?fmtClock(st-s[0]):'–'}<small>${s[0]?'−'+String(s[0]).replace('.5',':30')+' min':'Anpfiff'}</small></span><span class="tx"><b>${esc(s[2])}${s[1]?'<span class="bl">BL</span>':''}</b><span class="who">${esc(s[3])}</span></span></div>`).join('')}</div>
+    <p class="hint">Der nächste fällige Schritt wird hervorgehoben (ab 90 Min. vor Spielbeginn).</p>
+    <div class="rules"><details><summary>Satzpause & Entscheidungssatz</summary><ul><li>Satzpause 3 Minuten, gemessen bis zur Freigabe des ersten Aufschlags. Der 2. SR holt die Teams nach ca. 2:15 zurück.</li><li>In jeder Satzpause geben die Coaches den Aufstellungszettel für den nächsten Satz beim 2. SR ab.</li><li>Vor dem Entscheidungssatz: Teams gehen direkt zur Bank, Kapitäne zur neuen Auslosung an den Schreibertisch.</li><li>Im Entscheidungssatz Seitenwechsel bei 8 Punkten.</li></ul></details></div>
+`}
+  else{const R=ROLE[otab];
+    h+=`<div class="rules">${R.ph.map(([t,,items],pi)=>`<details ${pi<2?'open':''}><summary>${esc(t)}</summary><ul>${items.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></details>`).join('')}</div>`}
+  return h+`<p class="src">Inhalte zusammengefasst und bearbeitet nach <a href="https://disk.eduloop.de/loop/DiSK_-_Digitaler_Schiedsrichterkurs" target="_blank" rel="noopener noreferrer">DiSK – Digitaler Schiedsrichterkurs</a> (Gernot Schirmbacher), Lizenz <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.de" target="_blank" rel="noopener noreferrer">CC BY-NC-SA 4.0</a>, ergänzt um NÖVV-Unterlagen. Dieser Abschnitt steht unter derselben Lizenz. Verbindlich sind Regelwerk, Ausschreibung und aktuelle Vorgaben des Verbands.</p>`}
+
+/* ---------- Coaching: Taktikboard ---------- */
+const VB=[-1.5,-1.5,12,21];
+const SLOT6={own:[[7.5,15.5],[7.5,10.9],[4.5,10.9],[1.5,10.9],[1.5,15.5],[4.5,15.5]],opp:[[1.5,2.5],[1.5,7.1],[4.5,7.1],[7.5,7.1],[7.5,2.5],[4.5,2.5]]};
+const SLOT4={own:[[4.5,16.6],[1.8,13.2],[4.5,10.3],[7.2,13.2]],opp:[[4.5,1.4],[7.2,4.8],[4.5,7.7],[1.8,4.8]]};
+const SLOT3={own:[[2.5,12.5],[6.5,12.5],[4.5,16]],opp:[[6.5,5.5],[2.5,5.5],[4.5,2]]};
+const ROLES={6:['Z','A1','M1','D','A2','L'],4:['Z','A','M','D'],3:['Z','A','D']};
+const slots=n=>n===6?SLOT6:n===4?SLOT4:SLOT3;
+const PENS=[['#0288d1','Blau'],['#e0504a','Rot'],['#1e2123','Schwarz']];
+const OPPS=[[1.5,-0.7],[1.5,7.1],[4.5,7.1],[7.5,7.1],[7.5,2.5],[4.5,2.5]];
+const OR6=['Z','A1','M1','D','A2','L'];/* Gegner-Grundbeschriftung je Slot (Pos. 1–6), Libero statt hinterer Mitte */
+const DEFOR=['Z/D','Z/D','M','A','L','A'];/* Gegner nach Positionswechsel (Funktion), wie Abwehr-Skizzen */
+const oppAt=(k,xy)=>SLOT6.opp.map((q,i)=>i===k?xy:q);
+const PRE={
+ vb6:[
+  /* 5:1 Dreierriegel (Annahme mit beiden Außen + Libero), Token-Reihenfolge Z,A1,M1,D,A2,M2; Libero ersetzt die hintere Mitte */
+  {t:'Annahme Z1',r:['Z','A1','L','D','A2','M2'],s:[1,2,6,4,5,3],own:[[7.7,15.7],[6.6,14.1],[5.3,16.5],[1.1,12.8],[2.7,14.4],[4.1,11.8]],opp:OPPS,ball:[2,-0.7],l:[[1,[[1.9,-0.4],[5.2,16.2]]],[0,[[1.1,12.5],[0.1,9.4]]],[0,[[4.2,11.5],[4.6,9.3]]],[0,[[6.8,13.8],[8.9,9.4]]],[2,[[7.6,15.4],[6.1,9.8]]]]},
+  {t:'Annahme Z6',r:['Z','A1','L','D','A2','M2'],s:[6,1,5,3,4,2],own:[[5.0,11.0],[6.8,14.9],[4.2,16.0],[6.5,9.9],[1.5,14.2],[7.8,12.1]],opp:OPPS,ball:[2,-0.7],l:[[1,[[1.9,-0.4],[4.2,15.7]]],[0,[[1.5,13.9],[0.1,9.4]]],[0,[[7.6,11.9],[4.6,9.3]]],[0,[[6.7,10.1],[8.9,9.3]]],[2,[[5.0,10.7],[6.0,9.7]]]]},
+  {t:'Annahme Z5',r:['Z','A1','M1','D','A2','L'],s:[5,6,4,2,3,1],own:[[3.3,12.3],[4.9,16.2],[0.7,12.3],[7.8,12.3],[2.2,14.7],[7.5,14.4]],opp:OPPS,ball:[2,-0.7],l:[[1,[[1.9,-0.4],[4.9,15.9]]],[0,[[2.2,14.4],[0.1,9.4]]],[0,[[1.0,12.0],[4.0,9.3]]],[0,[[8.1,12.1],[8.9,9.4]]],[2,[[3.4,12.0],[6.0,9.7]]]]},
+  {t:'Annahme Z4',r:['Z','A1','M1','D','A2','L'],s:[4,5,3,1,2,6],own:[[0.9,9.9],[5.4,16.1],[1.6,11.7],[8.4,16.9],[2.7,15.1],[7.3,15.1]],opp:OPPS,ball:[2,-0.7],l:[[1,[[1.9,-0.4],[5.4,15.8]]],[0,[[2.7,14.8],[0.1,9.4]]],[0,[[1.9,11.5],[4.6,9.3]]],[0,[[5.4,15.8],[5.4,12.5]]],[0,[[8.5,16.6],[8.9,12.5]]],[2,[[1.1,9.8],[6.0,9.7]]]]},
+  {t:'Annahme Z3',r:['Z','A1','M1','D','A2','L'],s:[3,4,2,6,1,5],own:[[5.4,9.6],[2.0,14.9],[7.0,11.7],[6.0,16.8],[7.4,14.9],[4.3,15.8]],opp:OPPS,ball:[2,-0.7],l:[[1,[[1.9,-0.4],[4.3,15.5]]],[0,[[2.0,14.6],[0.1,9.4]]],[0,[[6.9,11.4],[4.6,9.3]]],[0,[[7.2,14.7],[4.4,12.5]]],[2,[[5.5,9.7],[6.0,9.7]]]]},
+  {t:'Annahme Z2',r:['Z','A1','L','D','A2','M2'],s:[2,3,1,5,6,4],own:[[7.0,9.8],[1.9,14.3],[7.3,14.6],[3.2,16.9],[4.9,15.3],[1.1,12.2]],opp:OPPS,ball:[2,-0.7],l:[[1,[[1.9,-0.4],[4.9,15.0]]],[0,[[1.9,14.0],[0.1,9.4]]],[0,[[1.3,11.9],[5.2,9.3]]],[0,[[4.9,15.0],[4.9,12.4]]],[0,[[3.5,16.9],[8.7,12.6]]]]},
+  /* Abwehr, Libero verteidigt auf Pos. 5; Z/D = Zuspieler bzw. Diagonal je nach Rotation */
+  {t:'Abwehr: Außenangriff – Linie offen',r:['Z/D','A','M','Z/D','A','L'],or:DEFOR,s:[2,4,3,1,6,5],own:[[6.9,10.3],[1.7,12.3],[5.3,10.3],[6.9,12.9],[8.4,16.3],[1.6,15.1]],opp:oppAt(3,[8.0,7.9]),ball:[7.6,8.4],l:[[1,[[8.6,6.2],[7.9,8.3]]]]},
+  {t:'Abwehr: Außenangriff – Linie zu',r:['Z/D','A','M','Z/D','A','L'],or:DEFOR,s:[2,4,3,1,6,5],own:[[8.2,10.3],[2.6,12.3],[6.5,10.3],[8.3,14.4],[3.4,16.3],[2.4,14.6]],opp:oppAt(3,[8.0,7.9]),ball:[7.6,8.4],l:[[1,[[8.6,6.2],[7.9,8.3]]]]},
+  {t:'Abwehr: Angriff Mitte',r:['Z/D','A','M','Z/D','A','L'],or:DEFOR,s:[2,4,3,1,6,5],own:[[7.4,11.7],[3.3,10.1],[5.1,10.1],[7.8,14.0],[4.7,16.5],[1.2,13.1]],opp:oppAt(2,[4.0,7.9]),ball:[4.4,8.4],l:[[1,[[3.9,5.6],[4.1,8.3]]]]},
+  {t:'Abwehr: Angriff Pos. 2 (Diagonal)',r:['Z/D','A','M','Z/D','A','L'],or:DEFOR,s:[2,4,3,1,6,5],own:[[6.0,11.3],[1.0,10.1],[2.8,10.1],[6.9,13.3],[5.9,15.3],[0.9,14.7]],opp:oppAt(1,[1.0,7.9]),ball:[1.4,8.4],l:[[1,[[0.2,5.8],[0.9,8.3]]]]},
+  {k:0,t:'Angriff Außen + Sicherung',r:['Z','A1','M1','D','A2','L'],or:DEFOR,own:[[6.2,10.3],[1.4,10.7],[2.9,11.9],[6.8,13.8],[1.6,13.6],[4.3,13.1]],opp:[[1.6,2.0],[1.0,8.4],[2.0,8.4],[7.6,5.5],[7.4,1.8],[4.5,1.3]],ball:[1.6,9.6],l:[[0,[[6.1,10.0],[4.0,9.3],[1.9,9.7]]],[2,[[1.7,9.4],[6.8,3.2]]]]},
+  {t:'Eigener Aufschlag',r:['Z','A1','M1','D','A2','L'],s:[1,2,3,4,5,6],own:[[7.6,18.8],[7.5,10.9],[4.5,10.9],[1.5,10.9],[1.5,15.5],[4.5,15.5]],or:['Z','A1','L','D','A2','M2'],os:[1,2,6,4,5,3],opp:[[1.3,2.3],[2.4,3.9],[3.7,1.5],[7.9,5.2],[6.3,3.6],[4.9,6.2]],ball:[7.2,18.6],l:[[1,[[7.3,18.4],[3.8,1.9]]]]}],
+ vb4:[
+  {t:'Annahme',own:[[4.5,15.6],[2.0,14.8],[4.5,10.4],[7.0,14.8]],opp:[[6.6,-0.7],[7.2,4.8],[4.5,7.7],[1.8,4.8]],ball:[7.0,-0.7],l:[[1,[[6.9,-0.4],[4.5,15.2]]],[0,[[4.5,15.3],[4.7,10.7]]]]},
+  {t:'Abwehr gg. Angriff rechts',own:[[3.8,16.6],[1.8,13.0],[7.0,9.5],[7.6,13.8]],opp:[[4.5,1.4],[7.3,7.6],[4.5,7.4],[1.8,4.8]],ball:[7.1,8.3],l:[[1,[[7.0,8.4],[2.2,13.4]]],[1,[[7.0,8.4],[5.0,12.6]]]]}],
+ vb3:[
+  {t:'Annahme',own:[[4.5,10.6],[2.4,14.8],[6.6,14.8]],opp:[[6.6,-0.7],[2.5,5.5],[4.5,2]],ball:[7.0,-0.7],l:[[1,[[6.9,-0.4],[2.5,14.5]]],[0,[[2.5,14.6],[4.3,10.9]]]]},
+  {t:'Abwehr',own:[[6.6,9.5],[2.2,13.5],[5.0,16.4]],opp:[[6.8,7.6],[2.5,5.5],[4.5,2]],ball:[6.6,8.3],l:[[1,[[6.5,8.4],[2.3,13.2]]],[1,[[6.6,8.4],[4.9,16.1]]]]}]};
+const SYS=[['5:1-System','Ein Zuspieler, ihm diagonal gegenüber der Diagonalspieler; dazu zwei Außen- und zwei Mittelspieler, der Libero ersetzt hinten meist die Mitte. Steht der Zuspieler hinten, gibt es drei Angreifer vorne, steht er vorne, nur zwei. Standard ab der Landesliga.'],
+ ['6:2-System','Zwei Zuspieler diagonal zueinander. Zugespielt wird immer vom hinteren Zuspieler, der vordere greift an – so stehen in jeder Rotation drei Angreifer vorne. Braucht zwei angriffsstarke Zuspieler oder Wechsel.'],
+ ['4:2-System','Zwei Zuspieler diagonal, zugespielt wird vom vorderen Zuspieler (meist aus Position 3 oder 2). Immer zwei Angreifer vorne, einfache Laufwege – typisch im Nachwuchs und Hobbybereich.'],
+ ['Abwehr: Mitte hinten','Position 6 steht tief an der Grundlinie, die Hinterspieler decken die Linien. Gut gegen harte, lange Angriffe.'],
+ ['Abwehr: Mitte vorne','Position 6 rückt hinter den Block und sichert Lobs und Finten ab, die Außenspieler hinten decken die Tiefe. Häufig im Nachwuchs.']];
+function cbNew(n){const S=slots(n),R=ROLES[n];const mk=side=>S[side].map(([x,y],i)=>({x,y,s:i,r:side==='opp'&&n===6?OR6[i]:R[i]}));return{n,own:mk('own'),opp:mk('opp'),ball:{x:4.5,y:5},lines:[],lab:'role',mode:'move',pen:PENS[0][0]}}
+const cbOk=c=>c&&[3,4,6].includes(c.n)&&Array.isArray(c.own)&&Array.isArray(c.opp)&&c.ball&&Array.isArray(c.lines);
+let CB=LS.get('vbc.coach',null);
+if(!cbOk(CB)){const o=LS.get('pz.coach2',null);CB=o&&cbOk(o.vb)?o.vb:cbNew(6)}
+delete CB.sp;let CBH=[];
+const cbSave=()=>LS.set('vbc.coach',CB);
+const cbSnap=()=>{CBH.push(JSON.stringify(CB));if(CBH.length>50)CBH.shift()};
+const r2=v=>Math.round(v*100)/100;
+const cbLabel=(t,c=CB)=>c.lab==='off'?'':c.lab==='num'?String(t.s+1):String(t.r??'');
+const cbTok=(t,id,cls,c)=>{const lb=cbLabel(t,c);return `<g class="tok ${cls}" data-tok="${id}" transform="translate(${+t.x} ${+t.y})"><circle class="hit" r="0.85"/><circle class="body" r="0.56"/><text y="0.02"${lb.length>2?' class="sm"':''}>${esc(lb)}</text></g>`};
+/* live=false: statische Skizze (eigene Übungen) */
+function cbSVG(c=CB,live=true){const[vx,vy,vw,vh]=VB;
+  const lines=c.lines.map(l=>{const pi=Math.max(0,PENS.findIndex(p=>p[0]===l.c));return `<polyline points="${l.pts.map(p=>(+p[0])+','+(+p[1])).join(' ')}" stroke="${PENS[pi][0]}" marker-end="url(#ar${pi})"/>`}).join('');
+  return `<svg ${live?'id="cb" ':''}class="cbsvg" viewBox="${vx} ${vy} ${vw} ${vh}" role="img" aria-label="Volleyballfeld">
+  <defs>${PENS.map(([c],i)=>`<marker id="ar${i}" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="${c}"/></marker>`).join('')}</defs>
+  <rect x="${vx}" y="${vy}" width="${vw}" height="${vh}" class="free"/><rect x="0" y="0" width="9" height="18" class="court"/>
+  <g class="cl"><rect x="0" y="0" width="9" height="18" fill="none"/><line x1="0" y1="6" x2="9" y2="6"/><line x1="0" y1="12" x2="9" y2="12"/></g>
+  <line class="net" x1="-0.6" y1="9" x2="9.6" y2="9"/><circle class="post" cx="-0.6" cy="9" r="0.15"/><circle class="post" cx="9.6" cy="9" r="0.15"/>
+  <text class="side" x="4.5" y="-0.6">Gegner</text><text class="side" x="4.5" y="19.05">Eigenes Team</text>
+  <g class="lines">${lines}${live?`<polyline id="live" points="" stroke="${esc(c.pen)}"/>`:''}</g>
+  ${c.opp.map((t,i)=>cbTok(t,'p'+i,'opp',c)).join('')}${c.own.map((t,i)=>cbTok(t,'o'+i,'own',c)).join('')}
+  <g class="tok ball" data-tok="b" transform="translate(${+c.ball.x} ${+c.ball.y})"><circle class="hit" r="0.6"/><circle class="body" r="0.3"/><path d="M-0.3,0Q0,-0.12 0.3,0M0,-0.3Q-0.12,0 0,0.3"/></g>
+  </svg>`}
+function viewHub(){return `<div class="hub">
+  <button class="tile t6" data-a="coach"><svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="2.5"><rect x="8" y="4" width="32" height="40" rx="3"/><path d="M8 24h32"/><circle cx="18" cy="14" r="3" fill="#fff"/><circle cx="30" cy="34" r="3" fill="#fff"/><path d="M20 16l8 14" stroke-dasharray="3 3"/></svg><b>Taktikboard</b>Aufstellungen, Laufwege, Standardsituationen und Spielsysteme</button>
+  <button class="tile t3" data-a="tp"><svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="2.5"><rect x="8" y="8" width="32" height="34" rx="3"/><path d="M8 16h32M16 4v8M32 4v8M14 24h8M14 32h14"/></svg><b>Trainingsplanung</b>Übungsbibliothek und Trainingseinheiten planen</button></div>`}
+const preKey=()=>'vb'+CB.n;
+function viewCoach(){
+  return `<div class="cbl"><div class="cbmain">
+  <div class="cbwrap ${CB.mode==='draw'?'drawing':''}">${cbSVG()}</div>
+  ${viewStep()}</div><div class="cbside"><div class="cbbar">
+   <div class="seg3">${[3,4,6].map(n=>`<button class="${CB.n===n?'on':''}" data-a="cbn" data-v="${n}">${n} gg ${n}</button>`).join('')}</div>
+   <div class="seg"><button class="${CB.mode==='move'?'on':''}" data-a="cbm" data-v="move">✥ Verschieben</button><button class="${CB.mode==='draw'?'on':''}" data-a="cbm" data-v="draw">✎ Laufwege</button></div>
+  </div>
+  ${viewPre()}
+  ${CB.mode==='draw'?`<div class="cbrow"><span class="lbl">Farbe</span>${PENS.map(([c,l])=>`<button class="pen ${CB.pen===c?'on':''}" data-a="cbpen" data-v="${c}" aria-label="${l}" style="--pc:${c}"></button>`).join('')}<button data-a="cbclr" ${CB.lines.length?'':'disabled'}>Pfeile löschen</button></div>`:''}
+  <div class="cbrow"><button data-a="cbundo" ${CBH.length?'':'disabled'}>↶ Rückgängig</button>${CB.n===6?'<button data-a="cbrot">↻ Rotieren</button>':''}<button data-a="cbreset">Grundaufstellung</button></div>
+  <div class="cbrow"><span class="lbl">Beschriftung</span><div class="chips">${[['off','Aus'],['role','Rollen'],['num','Positionen']].map(([k,l])=>`<button class="chip ${CB.lab===k?'on':''}" data-a="cblab" data-v="${k}">${l}</button>`).join('')}</div></div>
+  <p class="hint">Blau = eigenes Team, Rot = Gegner. Rollen: Z Zuspiel, A Außen, M Mitte, D Diagonal, L Libero. A1/A2, M1/M2 = erster bzw. zweiter Außen- und Mittelangreifer, Z/D = Zuspieler oder Diagonal je nach Rotation. Annahme Z1–Z2 = 5:1-System (Dreierriegel), Zahl = Position des Zuspielers; blaue Pfeile = Angriffswege, schwarz = Laufweg Zuspieler, rot = Aufschlag bzw. gegnerischer Angriff. Mit ‹ › unter dem Feld durch alle Situationen blättern. Annahme- und Abwehrformationen 6 gg 6 neu gezeichnet nach Swiss Volley, Lehrmittel „Volleyball für Kinder“ (5-1-System, Dreierriegel). ${CB.mode==='draw'?'Mit dem Finger Laufwege ziehen – am Ende erscheint ein Pfeil.':'Spieler und Ball mit dem Finger verschieben.'}</p>
+  <div class="sec"><h2>Spielsysteme – Kurzüberblick</h2><div class="rules">${SYS.map(([t,x])=>`<details><summary>${esc(t)}</summary><p>${esc(x)}</p></details>`).join('')}</div></div></div></div>`}
+/* Standardsituationen: Annahme-Rotationen als feste 6er-Leiste, übrige Situationen umbrechend; Blättern unter dem Feld */
+const isRot=p=>/^Annahme Z\d$/.test(p.t),isDef=p=>/^Abwehr: /.test(p.t);
+function viewPre(){const L=PRE[preKey()]||[];if(!L.length)return '';const on=i=>CB.pi===i?' on':'';
+  const six=CB.n===6,P=L.map((p,i)=>[p,i]),rot=six?P.filter(([p])=>isRot(p)):[],def=six?P.filter(([p])=>isDef(p)):[],oth=P.filter(([p])=>!(six&&(isRot(p)||isDef(p))));
+  return `<div class="pre">${rot.length?`<span class="lbl">Annahme 5:1 (Dreierriegel) · Zuspieler auf Position</span><div class="rot6">${rot.map(([p,i])=>`<button class="${on(i)}" data-a="cbpre" data-v="${i}" aria-label="${esc(p.t)}">${esc(p.t.slice(8))}<small>Pos. ${esc(p.t.slice(9))}</small></button>`).join('')}</div>`:''}
+  ${def.length?`<span class="lbl">Abwehr · Libero auf Pos. 5</span><div class="def4">${def.map(([p,i])=>`<button class="${on(i)}" data-a="cbpre" data-v="${i}">${esc(p.t.slice(8))}</button>`).join('')}</div>`:''}
+  <span class="lbl">${rot.length?'Spielsituationen':'Standardsituationen'}</span><div class="chips">${oth.map(([p,i])=>`<button class="chip${on(i)}" data-a="cbpre" data-v="${i}">${esc(p.t)}</button>`).join('')}</div></div>`}
+function viewStep(){const L=PRE[preKey()]||[];if(!L.length)return '';const i=Number.isInteger(CB.pi)&&L[CB.pi]?CB.pi:-1;
+  return `<div class="step"><button data-a="cbstep" data-v="-1" aria-label="Vorherige Situation">‹</button><b>${i<0?'Standardsituation wählen':esc(L[i].t)}<small>${i<0?'oder mit ‹ › blättern':(i+1)+' / '+L.length}</small></b><button data-a="cbstep" data-v="1" aria-label="Nächste Situation">›</button></div>`}
+function cbApplyPre(i){const p=(PRE[preKey()]||[])[i];if(!p)return;cbSnap();CB.pi=i;
+  p.own.forEach(([x,y],k)=>{if(CB.own[k]){CB.own[k].x=x;CB.own[k].y=y}});p.opp.forEach(([x,y],k)=>{if(CB.opp[k]){CB.opp[k].x=x;CB.opp[k].y=y}});
+  const k=p.k||0;CB.own.forEach((t,i)=>{t.r=p.r&&p.r[i]?p.r[i]:ROLES[CB.n][i];t.s=p.s?p.s[i]-1:CB.n===6?((i-k)%6+6)%6:i});if(p.lib!=null&&CB.own[p.lib])CB.own[p.lib].r='L';
+  CB.opp.forEach((t,i)=>{t.r=p.or&&p.or[i]?p.or[i]:CB.n===6?OR6[i]:ROLES[CB.n][i];t.s=p.os?p.os[i]-1:i});
+  CB.ball={x:p.ball[0],y:p.ball[1]};CB.lines=p.l.map(([c,pts])=>({c:PENS[c][0],pts:pts.map(q=>[...q])}));cbSave()}
+const cbFind=id=>id==='b'?CB.ball:(id[0]==='o'?CB.own:CB.opp)[+id.slice(1)];
+function svgPt(svg,e){const m=svg.getScreenCTM();if(!m)return[0,0];const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(m.inverse());return[p.x,p.y]}
+const cbClamp=(x,y)=>[Math.min(VB[0]+VB[2]-0.4,Math.max(VB[0]+0.4,x)),Math.min(VB[1]+VB[3]-0.4,Math.max(VB[1]+0.4,y))];
+let cdrag=null;
+app.addEventListener('pointerdown',e=>{const svg=e.target.closest('#cb');if(!svg||view!=='coach')return;
+  const[x,y]=svgPt(svg,e);
+  if(CB.mode==='draw'){e.preventDefault();cdrag={k:'line',pts:[[r2(x),r2(y)]],el:svg.querySelector('#live')};try{svg.setPointerCapture(e.pointerId)}catch(_){}return}
+  const g=e.target.closest('[data-tok]');if(!g)return;e.preventDefault();const o=cbFind(g.dataset.tok);if(!o)return;
+  cdrag={k:'tok',o,el:g,dx:o.x-x,dy:o.y-y,pre:JSON.stringify(CB),moved:false};g.classList.add('grab');svg.appendChild(g);try{svg.setPointerCapture(e.pointerId)}catch(_){}});
+app.addEventListener('pointermove',e=>{if(!cdrag)return;const svg=document.getElementById('cb');if(!svg)return;e.preventDefault();let[x,y]=svgPt(svg,e);
+  if(cdrag.k==='tok'){[x,y]=cbClamp(x+cdrag.dx,y+cdrag.dy);cdrag.o.x=r2(x);cdrag.o.y=r2(y);cdrag.moved=true;cdrag.el.setAttribute('transform',`translate(${cdrag.o.x} ${cdrag.o.y})`);return}
+  const l=cdrag.pts[cdrag.pts.length-1];if(Math.hypot(x-l[0],y-l[1])<0.15)return;if(cdrag.pts.length>400)return;
+  cdrag.pts.push([r2(x),r2(y)]);cdrag.el.setAttribute('points',cdrag.pts.map(p=>p.join(',')).join(' '))});
+function cbEnd(){if(!cdrag)return;const d=cdrag;cdrag=null;
+  if(d.k==='tok'){d.el.classList.remove('grab');if(d.moved){CBH.push(d.pre);if(CBH.length>50)CBH.shift();cbSave();const u=document.querySelector('[data-a=cbundo]');if(u)u.disabled=false}return}
+  let len=0;for(let i=1;i<d.pts.length;i++)len+=Math.hypot(d.pts[i][0]-d.pts[i-1][0],d.pts[i][1]-d.pts[i-1][1]);
+  if(len>0.6&&d.pts.length>=2){cbSnap();CB.lines.push({c:CB.pen,pts:d.pts});if(CB.lines.length>60)CB.lines.shift();cbSave()}
+  render()}
+app.addEventListener('pointerup',cbEnd);app.addEventListener('pointercancel',cbEnd);
+
+
+/* ---------- Trainingsplanung: Übungsbibliothek (in eigenen Worten zusammengefasst; Quelle je Übung) ----------
+   [id, Kategorie, Titel, Alter (K/M/J/E), Niveau (1–3), Minuten, Spieler, Material, Ziel, Ablauf, [Varianten], Quelle] */
+const EXSRC={mob:'nach mobilepraxis „Volleyball“ (BASPO/mobile, 1/10)',pb:'nach Swiss Volley Praxisbeilage 2/2011 (S. Beck)',dm:'nach „Volleyball Skills & Drills“ (OHSVCA Coaches’ Clinic)',vk:'nach Koordinationsleiter-Drills (volleyballkompass.de)',kf:'nach Kleinfeldspiele (M. Plessl, ÜL-Kurs)',mr:'nach M. Rennhofer, ÜL Ausdauertrainingsspiele',ei:'allgemeine Trainingspraxis'};
+const EXRAW=[
+ ['b01','auf','Ball über die Schnur','KMJ','12',10,'6–8','Netz oder Schnur, 1 Ball, 4 Kegel','Kreislauf anregen, Ball gezielt übers Netz bringen, als Team agieren.','Zwei 3er-Teams werfen den Ball so übers Netz, dass ihn der Gegner nicht fangen kann. Wer geworfen hat, läuft um einen Kegel an der Feldecke, bevor er wieder mitspielt. Zuspielen im Team und Laufen mit Ball sind nicht erlaubt.',['Fehlerverursacher läuft um das gegnerische Feld','Wurf von hinter 3 m: Netzpfosten berühren statt Kegel','1. Ball per Manchette zu einem Mitspieler, der fängt und wirft'],'mob'],
+ ['b02','auf','Turbine','KMJ','12',10,'6–8','Netz, 1 Ball','Schnelle, spezifische Verschiebungen und Orientierung im Feld.','Wie „Ball über die Schnur“, aber sobald der Ball beim Gegner ist, rotiert das ganze Team im Uhrzeigersinn um eine Position. Zuerst miteinander, dann gegeneinander spielen.',['Mit Volleyballtechnik statt Werfen/Fangen','Eine Position bleibt fix, die anderen rotieren','Punkte von Spielern mit Leibchen zählen doppelt'],'mob'],
+ ['b03','auf','Uhr-Beinarbeit („Clocks“)','JE','23',8,'alle','–','Spielnahe Beinarbeit in alle Richtungen mit Bereitschaftsstellung.','Jeder steht in der Mitte einer gedachten Uhr. Der Trainer ruft 12, 3, 6 oder 9; der Spieler bewegt sich mit Spielschritten dorthin, geht in Bereitschaftsstellung, simuliert eine Annahme und kehrt zur Mitte zurück.',['Bei 6: Rückweg mit Angriffsanlauf und Sprung','Bei 3 und 9: Blocksprung','Bei 12: Abrollen oder Hechtbagger'],'dm'],
+ ['b04','auf','Linien- und Kreuzsprünge','MJE','123',6,'alle','Bodenlinien','Fußgelenksarbeit, Reaktivkraft, schnelle Bodenkontakte.','Seitlich über eine Linie springen: 25× beidbeinig, 25× rechts, 25× links. Danach an einem Linienkreuz im Uhrzeigersinn durch die vier Felder springen, dann gegen den Uhrzeigersinn. Kurze, schnelle Bodenkontakte.',['Auf Zeit statt Wiederholungen','Als Station im Zirkel','Vorwärts/rückwärts statt seitlich'],'dm'],
+ ['b05','auf','Pfiff-Sprints mit Laufschule','JE','123',8,'alle','Pfeife','Aufwärmen mit Tempowechseln, Laufkoordination.','Lockeres Laufen in der Halle. Auf Pfiff kurzer Sprint, auf den nächsten Pfiff zurück ins lockere Laufen. Dazwischen Laufschul-Elemente: Sidesteps, Überkreuzlauf, Skippings, Anfersen – jeweils nach beiden Seiten.',['Sprint rückwärts oder seitlich','Start aus Bauch-/Rückenlage','Partner-Fangen statt Pfiff'],'dm'],
+ ['b06','auf','30-Sekunden-Ballhandling','KMJE','123',8,'Paare','1 Ball pro Paar','Ballgefühl und Grundtechnik zum Einspielen.','Partner stehen 4–5 m auseinander. In 30-Sekunden-Blöcken spielen sie Manchette oder Pass mit wechselnder Aufgabe: tief, hoch, mit Drehung nach dem Kontakt, mit Zwischenpass. Danach Rollen- bzw. Aufgabenwechsel.',['Nur Pass oder nur Manchette','Zählen: wer schafft die meisten Kontakte?','Ein Partner im Sitzen'],'dm'],
+ ['b07','auf','Mobilisation & Funktionsgymnastik','JE','123',13,'alle','Matten','Muskulatur lösen, Gelenke mobilisieren, Rumpf aktivieren.','Rund 12 Minuten Mobilisation und Kräftigung: Dehnung hintere Oberschenkel im Stand, Katzenbuckel im Vierfüßlerstand, diagonales Arm-/Beinheben, Beckenheben aus Rückenlage, gerade und schräge Crunches – je ca. 30 Sekunden. Danach 1 Minute Trinkpause.',['Mit Theraband für Schultern','Kürzere Version (6 Min.) vor dem Ballteil'],'mr'],
+ ['b08','koo','Koordinationsleiter – Grundschritte','KMJE','123',10,'alle','Koordinationsleiter','Schnelle, saubere Fußarbeit und Rhythmus.','Nach leichtem Aufwärmen Schrittfolgen durch die Leiter: 1-Step, 2-Step, In & Out, seitliche Sidesteps. Qualität vor Tempo, 2–5 Durchgänge pro Drill mit steigender Frequenz, jeweils mit rechts und links beginnen.',['Vorwärts und rückwärts','Kreuzschritte vorne/hinten','Sprossenabstand verändern'],'vk'],
+ ['b09','koo','Koordinationsleiter mit Ball','MJE','23',10,'alle','Koordinationsleiter, Bälle','Fußarbeit unter Zusatzaufgabe (Wahrnehmung, Ballgefühl).','Schrittfolgen wie Hopscotch oder Small Hops durch die Leiter, gleichzeitig Ball prellen, um den Körper kreisen lassen oder mit einem Partner zuwerfen und fangen. Am Leiterende Pass oder Manchette zum Trainer.',['Tennisbälle statt Volleybälle','Partner zieht mit Theraband','Lauf- mit Sprungdrills kombinieren'],'vk'],
+ ['b10','koo','Fußarbeits-Parcours','MJE','123',8,'alle','Hütchen, Bodenmarkierungen','Nachstellschritte, Kreuzschritte und Richtungswechsel sauber ausführen.','Kurzer Parcours aus Shuffle-Strecken (Nachstellschritte), Kreuzschritt-Strecken für größere Distanzen und einem Hütchen, das mit schnellen Fußgelenksschritten umrundet wird. Lieber kurz und sauber als lang und schlampig.',['Umfang steigern, wenn die Qualität passt','Am Ende Ball vom Trainer spielen'],'pb'],
+ ['b11','koo','Stabiles Spielbrett','JE','23',10,'Paare','Swissball oder Balance-Pads, Bälle','Rumpf- und Schulterstabilität für kontrollierte Abwehr.','A kniet auf einem Swissball (oder steht auf zwei Balance-Pads) in Abwehrhaltung. B wirft aus 3–4 m auf das Spielbrett von A. A stabilisiert Arme und Rumpf und spielt den Ball ohne zusätzlichen Impuls zurück.',['B wirft leicht seitlich','B greift präzise aus dem Stand an','Mit oberer Abwehr statt Manchette'],'pb'],
+ ['b12','koo','Bälle pflücken','KMJ','12',8,'alle','1 Ball pro Spieler','Anlaufrhythmus und Absprung zum höchsten Punkt.','Ball hochwerfen und im Sprung mit gestreckten Armen im höchsten Punkt fangen. Zuerst aus dem Stand, dann mit Anlaufschritten, später mit Armschwung und vollem Anlauf.',['Mit Zusatzaufgabe nach dem Aufwerfen (klatschen, drehen)','Ball stark auf den Boden prellen und mit Anlauf fangen','Zu zweit im Sprungpass zuspielen'],'mob'],
+ ['b13','koo','Balanceakt-Staffel','KM','1',8,'Teams à 3–5','Bälle, Hütchen','Ballgefühl, stabile Körperposition für die Manchette.','Ein Ball wird auf den gestreckten Unterarmen durch einen Parcours balanciert. Bei der Übergabe spielt der Läufer eine Manchette zum nächsten Teammitglied. Welches Team ist ohne Ballverlust am schnellsten?',['Slalom, Zickzack oder Kreis','Übergabe nur an markierter Position'],'mob'],
+ ['b14','koo','Athletik-Stationen','JE','123',15,'4 Gruppen','Springseile, Matten','Kraftausdauer und Sprungkraft im Zirkel.','Vier Stationen an den Feldecken, z. B. Seilspringen, Crunches, Hocksprünge, Wandsitzen. 30–45 Sekunden Belastung, dann lockere Runde ums Feld zur nächsten Station.',['Stationen mit Blocksprüngen, Liegestütz, Mountain Climbers','5. Station in der Feldmitte bei vielen Spielern'],'dm'],
+ ['b15','koo','Block – Umschalten – Angriff','JE','23',8,'3–4 pro Netzseite','Netz','Spezifische Sprungkraftausdauer und Umschaltbewegung.','Start am Netz: Blocksprung, sofort zurück hinter die 3-m-Linie, Angriffsanlauf mit Schlagbewegung ohne Ball. 5× hintereinander, dann Gruppenwechsel. Auf saubere Technik vor Tempo achten.',['Mit angeworfenem Ball zum Abschluss','Blocksprung nach seitlicher Verschiebung'],'dm'],
+ ['b16','koo','Feld-Parcours („Work the Court“)','JE','23',8,'alle','–','Spielnahe Kondition mit Volleyballbewegungen.','Start hinten rechts: Sprint zur 3-m-Linie, Anlauf, Blocksprung am Netz; dasselbe auf Mitte und Außen. Danach unter dem Netz durch, seitlich übers Feld verschieben, drei Abroll- oder Hechtbewegungen nach hinten links und Sprint entlang der Grundlinie zurück.',['Stationen an das Niveau anpassen','Auf Zeit im Teamwettkampf'],'dm'],
+ ['b17','pass','Pass-Vorübung über die Schnur','KM','1',10,'Paare','1 Ball pro Paar, Schnur','Position unter dem Ball und Handhaltung im oberen Zuspiel.','A wirft B den Ball zu. B fängt ihn über der Stirn in Passposition (alle Finger, Ball über dem Kopf) und wirft aus dieser Haltung zurück. Wer schafft 10 Wiederholungen ohne Fehler?',['B wirft sich selbst an und passt zu A','B nimmt im Pass an und fängt','Annahme, Zwischenpass, Pass zurück'],'mob'],
+ ['b18','pass','Pass-Dreieck mit Nachlaufen','MJE','12',10,'Dreiergruppen','1 Ball','Zuspiel in wechselnde Richtungen, Ausrichtung zum Ziel.','Drei Spieler im Dreieck. Nach jedem Pass läuft der Spieler dem Ball nach und übernimmt die Position des Empfängers. Schultern zum Ziel ausrichten, hohe Flugkurve.',['Nur Manchette oder abwechselnd','Mit Sprungpass','Zeitlimit: Anzahl fehlerfreier Pässe zählen'],'ei'],
+ ['b19','pass','Schnell laufen, genau passen','JE','23',10,'Paare','Hütchen, Bälle','Präzision im ermüdeten Zustand.','15 Sekunden kurzer Laufparcours mit kleinen, schnellen Verschiebungen, danach 30 Sekunden Pässe auf 5 m als aktive Erholung. Wer spielt trotz Müdigkeit die genauesten Pässe?',['Sprünge statt Laufparcours als Vorermüdung','Pässe auf ein Zielfeld'],'mob'],
+ ['b20','pass','Oben oder unten? („Was jetzt?“)','MJ','2',10,'Dreiergruppen','1 Ball','Wahrnehmung der Flugbahn und Technikentscheidung.','A wirft hoch auf B, B nimmt mit Manchette an und spielt hoch in die Feldmitte. C entscheidet je nach Flugbahn: genug Zeit → oberes Zuspiel zu A, zu spät → Manchette.',['A spielt den Ball von C direkt weiter zu B','B nimmt geschlagene Bälle an'],'mob'],
+ ['b21','pass','Spiel im 3-m-Raum','JE','23',10,'2 Teams','Netz','Ballkontrolle, Pass und Finte unter Laufbelastung.','Gespielt wird nur zwischen Netz und 3-m-Linie. 1. Ball Pass oder Manchette, 2. Ball Zuspiel, 3. Ball Pass oder Finte übers Netz. Nach jedem eigenen Ballkontakt läuft der Spieler zur Wand bzw. Grundlinie und zurück.',['Nur oberes Zuspiel erlaubt','Auf Zeit (5–7 Min.) oder bis 5 Punkte'],'dm'],
+ ['b22','man','Manchetten-Parcours','KMJ','12',10,'Gruppen à 3–4','Bälle, Kegel','Stabile Position zum Ball, Einschätzen der Flugkurve.','B kommt von der Seite ins Feld und spielt den vom Netzspieler A zugeworfenen Ball per Manchette zurück, verschiebt sich dann seitlich und spielt den nächsten Ball. Wer bringt in 3 Durchgängen die meisten Bälle präzise zurück?',['Mit Kegeln Zickzack-Verschiebung vorgeben','Bälle abwechselnd kurz und lang','Schwierigere Würfe durch die Netzspieler'],'mob'],
+ ['b23','man','Ab ins Haus','KM','1',8,'Paare','Netz, Bälle','Kontrollierte Annahme in eine Zielzone.','A wirft den Ball übers Netz zu B. B spielt eine Manchette so hoch in die 3-m-Zone („Haus“), dass er den Ball dort selbst fangen kann.',['Wer schafft zuerst 5 Punkte?','Aufschlag statt Wurf','3er-Team: ein Mitspieler fängt im Haus'],'mob'],
+ ['b24','man','Wer baggert am besten?','MJE','23',12,'Vierergruppen','Bälle, Netz','Annahme unter Zeitdruck, Antizipation der Flugbahn.','Zwei Spieler schlagen abwechselnd in hohem Rhythmus auf. Auf der anderen Seite nimmt ein Spieler 8 Bälle in Folge an und spielt sie zum Fänger am Netz; die Startposition wechselt (3-m-Linie, Grundlinie, Seitenlinie). Danach Rollen und Seiten wechseln.',['Einsteiger: Ball mit gestreckten Armen fangen','Annahmequalität 0–3 bewerten'],'mob'],
+ ['b25','man','Augen auf – „Ich!“','KMJ','12',8,'Dreiergruppen','Bälle, Netz','Früh erkennen, wer den Ball spielt; Kommunikation in der Annahme.','Ein Spieler wirft in hohem Bogen übers Netz auf zwei Annahmespieler. Wer den Ball nimmt, ruft so früh wie möglich „Ich!“, spielt ihn hoch und fängt ihn.',['Ball zuspielen statt fangen und zurück zum Werfer','Drei Annahmespieler'],'mob'],
+ ['b26','man','Annahme im Dreierriegel','JE','23',15,'6–9','Bälle, Netz','Annahmeformation 5:1 mit zwei Außen und Libero festigen.','Drei Annahmespieler (A1, A2, L) stehen im Riegel wie im Taktikboard („Annahme Z1–Z2“). Aufschläge von der anderen Seite, der Zuspieler fängt oder spielt zu. Jede Annahme wird bewertet (0–3); nach 10 Aufschlägen rotiert das Team.',['Mit Angriffsabschluss über Pos. 4','Ziel: Schnitt ≥ 2,0 pro Rotation','Aufschläge auf die Nahtstellen'],'ei'],
+ ['b27','srv','Voll ins Schwarze','MJE','123',12,'alle','Matten, Kegel oder Tore als Ziele','Zielgenauer Aufschlag, auch unter Ermüdung.','Ziele auf beiden Feldseiten. Jeder schlägt 3× hintereinander auf dasselbe Ziel auf und wechselt dann die Seite über eine Bewegungsaufgabe an der Längsseite (Sprünge, Slalom). Wer trifft trotz Müdigkeit am meisten?',['Ziele mit unterschiedlichen Punkten','Annahmespieler als Ziel','Der nächste Spieler gibt das Ziel vor'],'mob'],
+ ['b28','srv','Aufschlagserie unter Druck','JE','23',10,'alle','Bälle','Konstanz und Zonenaufschlag in Drucksituationen.','Jeder Spieler sagt vor dem Aufschlag eine Zone (1, 5 oder 6) an. 10 Aufschläge pro Durchgang, Treffer in der Zone = 2 Punkte, im Feld = 1, Fehler = −1. Zwei Fehler in Folge setzen den Zählstand auf null.',['Nach jedem Aufschlag Sprint zur Mittellinie','Teamwertung'],'ei'],
+ ['b29','srv','Aufschlag von unten – Einstieg','KM','1',10,'Paare','Bälle, Wand oder Netz','Aufschlagbewegung von unten erlernen.','Schrittstellung (Gegenbein vorne), Ball auf Hüfthöhe vor dem Schlagarm halten, mit fester Hand von unten durchschwingen. Zuerst gegen die Wand oder zum Partner auf kurze Distanz, dann über das Netz aus verkürzter Distanz.',['Distanz schrittweise vergrößern','Zielmatte treffen'],'ei'],
+ ['b30','ang','Hau den Ball','KMJ','12',10,'Paare','Netz, Bälle','Schlagbewegung kontrolliert ausführen, Flugkurve einschätzen.','Zwei Spieler stehen sich am Netz gegenüber. Einer wirft sich den Ball hoch und schlägt ihn kontrolliert übers Netz auf den Partner, dieser fängt, wirft hoch und schlägt zurück. Möglichst hoher Treffpunkt.',['Ball im Sprung angreifen','Partner verteidigt per Manchette'],'mob'],
+ ['b31','ang','Anlaufschule','MJE','12',10,'alle','Bälle','Rhythmischer 3-/4-Schritt-Anlauf mit Armschwung.','Anlauf ohne Ball: Orientierungsschritt, langer Stemmschritt, Beistellschritt, beidbeiniger Absprung mit beidarmigem Schwung. Danach mit selbst angeworfenem Ball, zuletzt mit Zuspiel vom Trainer. Treffpunkt hoch vor der Schlagschulter.',['Anlauf von Pos. 4, 3 und 2','Anlauf aus der Abwehrposition (Umschalten)'],'mob'],
+ ['b32','ang','Zonen treffen','MJE','23',15,'6+','Netz, Markierungen','Angriff mit Absicht auf ein räumliches Ziel.','Drei Spieler in der Annahme bauen auf einen leichten Trainerball auf und greifen an. Getroffen werden soll eine vorgegebene Zone: Mitte („Lagerfeuer“), Ränder („Hufeisen“) oder Ecken („Spinnennetz“).',['3 Bälle hintereinander, 2 Punkte müssen gelingen','Aufschläger verteidigt im Feld'],'mob'],
+ ['b33','ang','Kuckuck, wo bin ich?','JE','23',15,'2 Teams à 3+','Netz, Bälle','Wenn-Dann-Entscheidungen im Angriff.','Team A schlägt auf, Team B baut auf und greift an. Der Aufschläger läuft danach in eine Feldhälfte; der Angreifer soll in die freie Hälfte spielen. 6 Aufschläge, dann Rollentausch. Wie viele Punkte schafft Team B?',['Hohes Zuspiel → Sprungangriff, spätes → Angriff im Stand'],'mob'],
+ ['b34','blk','3 Spieler, 81 m²','MJE','23',12,'Dreiergruppen','Bälle','Reaktion, Kommunikation und Raumabdeckung in der Abwehr.','Drei Spieler teilen sich das Feld in Zonen. Der Trainer wirft von der gleichen Seite am Netz Bälle in verschiedene Zonen; die Spieler helfen sich und spielen den Ball hoch in die Mitte. 20 Sekunden Belastung, 20 Sekunden Pause.',['Fortgeschrittene: Angriffe von der Gegenseite (Pos. 2 und 4)','Mit Blockspielern'],'mob'],
+ ['b35','blk','Spielbrett ausrichten','JE','23',10,'Dreiergruppen','Bälle','Plattform rechtzeitig zum Angreifer ausrichten.','A und B greifen abwechselnd aus dem Stand auf C an. C dreht sein Spielbrett im Moment des Wurfs zum Angreifer und verteidigt zurück zu ihm.',['A und B wechseln unregelmäßig','Verteidigung zentral zu einem Zuspieler','C startet mit geschlossenen Augen auf Signal'],'pb'],
+ ['b36','blk','Abwehrformation gegen Trainerangriff','JE','23',15,'6+','Kasten oder Podest, Bälle','Abwehrsystem mit Libero auf Pos. 5 einschleifen.','Der Trainer greift vom Kasten über Pos. 4, Mitte oder Pos. 2 an. Die Mannschaft stellt sich wie im Taktikboard („Abwehr“: Linie offen/zu, Mitte, Pos. 2) und spielt die Abwehr zum Zuspieler. Nach 6 Bällen Positionen wechseln.',['Mit Block (1er oder 2er)','Mit Konter bis zum Punkt'],'ei'],
+ ['b37','blk','Blockschritte am Netz','JE','23',10,'alle','Netz','Schnelle Seitverschiebung und sauberer Blocksprung.','Hände auf Schulterhöhe, nah am Netz. Verschieben mit Sidestep bzw. Kreuzschritt („wegdrücken, laufen, eindrehen“), beidbeinig absetzen und senkrecht abspringen, Hände über das Netz schieben. Außenblocker drehen die Außenhand ins Feld.',['Auf Zeigen des Trainers reagieren','Doppelblock mit Partner schließen'],'dm'],
+ ['b38','blk','Laufen – stehen – spielen','MJE','23',10,'Paare + Trainer','Bälle','Erst stabil stehen, dann spielen; Folgehandlung.','Spieler startet zentral auf ca. 5 m. Der Trainer wirft 6 Bälle abwechselnd Richtung Pos. 2 und 4; der Spieler verschiebt sich maximal schnell, spielt den Ball aus stabiler Position perfekt zurück und kehrt zur Ausgangsposition zurück.',['Nach der Abwehr Anlauf als Folgehandlung','Netz mit Plane abdecken (spätere Information)'],'pb'],
+ ['b39','spf','1 mit/gegen 1 mit Zahlensignal','KMJ','12',10,'Paare','Netz, Bälle','Ballkontrolle mit Blick zum Gegenspieler.','Zwei Spieler spielen sich den Ball nach Manchette und Pass übers Netz zu. Nach der Manchette schaut A zu B, der eine Zahl zeigt: gerade = Pass im Stand zurück, ungerade = im Sprung.',['Leichter: selbst anwerfen, B fängt','Schwerer: 3 Kontakte, ungerade = Angriff, gerade = Finte'],'mob'],
+ ['b40','spf','Wohin geht’s? 1 gegen 1','KM','1',10,'Paare','Netz oder Schnur, Bälle','Individualtaktik: Lücken des Gegners erkennen.','Ball mit beidhändigem Wurf von unten ins Spiel bringen, dann direkt mit Manchette übers Netz spielen. Ziel: Ball beim Gegner auf den Boden bringen oder einen Fehler erzwingen.',['Fangen und selbst anwerfen erlaubt','Zwingend 2 Kontakte'],'mob'],
+ ['b41','spf','2 mit/gegen 2 im Kleinfeld','KM','12',15,'4 pro Feld','Kleinfeld 4,5 × 9 m, Netz ca. 2 m','Annahme – Aufspiel – Angriff/Sicherung im kleinsten Team.','Zwei gegen zwei auf kleinem Feld: nimmt einer an, spielt der andere zu; der Annehmer greift an, der Zuspieler sichert. Zuerst miteinander (lange Ballwechsel), dann gegeneinander.',['Mindestens 2 Kontakte pro Seite','Aufschlag von unten'],'kf'],
+ ['b42','spf','3 gegen 3: Spitze vorne/hinten','MJ','2',20,'6 pro Feld','Kleinfeld, Netz','Positions- und situationsgebundener Angriffsaufbau.','Spitze vorne: Zuspieler steht fix am Netz. Spitze hinten: Wer nicht annimmt, spielt situationsgebunden zu. Zuerst je 10 Minuten eine Variante, dann frei.',['Blockvarianten im K2 (Linie, zentral, Mitte)','Punkt nur nach Angriff mit 3 Kontakten'],'kf'],
+ ['b43','spf','4 gegen 4 mit Zuspiel von III oder II','MJE','23',20,'8 pro Feld','Netz','Systemaufbau vor dem 6:6, Einerblock einführen.','Vier gegen vier mit festem Zuspieler auf Pos. III bzw. II; Annahme in der Raute, Angriff über die Außen, Sicherung schließen. Danach mit einem Blockspieler im K2.',['3 Blockspieler','Aufschlag von oben, Angriff mit Anlauf'],'kf'],
+ ['b44','spf','Miteinander geht’s besser','KM','1',10,'2 Teams','Netz, 1 Ball','Ballkontrolle im Team und fehlerfreies Spiel übers Netz.','Zwei Teams spielen miteinander; jedes Team muss den Ball 3× berühren, bevor er übers Netz geht. Wer schafft 6 fehlerfreie Netzüberquerungen?',['Ball darf einmal gefangen werden','Mehr Überquerungen als Ziel'],'mob'],
+ ['b45','spf','Gemeinsam sind wir stark','MJ','12',12,'2 Teams à 3–4','Netz, 1 Ball','Kommunikation: Zuspieler steuert den Angriff.','Gegeneinander mit Pflicht zu 3 Kontakten. Wer den zweiten Ball spielt, ruft dem Angreifer zu, wohin er im gegnerischen Feld spielen soll. Wer trifft die Lücken des Gegners?',['Einmal fangen erlaubt'],'mob'],
+ ['b46','spf','Jetzt wird’s eng','JE','23',15,'2 Teams','Netz, Bälle','Leistung unter Druck abrufen.','Team A schlägt 6 Bälle auf Team B, das aufbaut, angreift und ausspielt. Team B muss aus den 6 Bällen 4 Punkte holen. Wer schafft es im ersten Versuch?',['Leichter: 2–3 Punkte','Schwerer: Bei direkten Fehlern zurück auf null'],'mob'],
+ ['b47','spf','Die Lösung finden','MJE','123',15,'2 Teams à 3','Netz, Leibchen','Taktische Lösungen für veränderte Regeln finden.','3 gegen 3 auf 15 Punkte, alle drei müssen den Ball berührt haben. Pro Durchgang gibt der Trainer eine Sonderregel vor, z. B. 3-m-Zone tabu, nur der Spieler mit Leibchen darf übers Netz spielen, ein Kontakt mit anderem Körperteil.',['Teams besprechen vor jedem Durchgang ihre Taktik'],'mob'],
+ ['b48','spf','Wir punkten','MJE','123',15,'2 Teams','Netz, Bälle','Stärken realistisch einschätzen und Ziele setzen.','Team A bringt 6 Bälle ins Spiel, Team B sagt vorher an, wie viele Punkte es daraus holt. Danach Wechsel. Wer das Ziel verfehlt, bekommt eine zweite Chance.',['Auch als 4 gegen 4'],'mob'],
+ ['b49','spf','6 gegen 6 mit Doppelpunkt','JE','23',20,'12','Netz, Bälle','Wettkampfnahes Spiel mit Fokus auf Side-out und Break.','Jeder Durchgang besteht aus einem Aufschlag und einem anschließenden Freeball des Trainers auf das annehmende Team. Nur wer beide Ballwechsel gewinnt, bekommt den Punkt; bei 1:1 gibt es keinen Punkt. Rotation nach jedem Punkt.',['Freeball als Angriff vom Kasten','Spiel auf 15 oder 25'],'ei'],
+ ['b50','kon','Ausdauerlauf mit Ballwechsel','JE','123',30,'Paare','Verschiedene Bälle (Volley-, Hand-, Basket-, Tennisball …)','Grundlagenausdauer mit Spaß (Puls ca. 130–140).','Die ganze Gruppe läuft 30 Minuten durchgehend. Nach 5 Minuten bekommt jedes Paar einen Ball und bewegt ihn sportartspezifisch miteinander; alle 5 Minuten werden die Bälle getauscht. Die ganze Fläche nutzen, niemanden gefährden; auch die schwächere Hand einsetzen.',['Kürzere Variante 15 Min. vor dem Ballteil'],'mr'],
+ ['b51','kon','Laufen und spielen','MJE','123',10,'Paare','1 Ball pro Paar','Laufbelastung kombiniert mit präzisem Spiel.','Der aktive Spieler läuft von der Grundlinie unter dem Netz durch zur gegenüberliegenden Grundlinie und zurück bis ca. 3 m vor die Startlinie. Der Partner wirft ihm den Ball zu, der Läufer spielt ihn per Manchette zurück und läuft erneut. 5 Wiederholungen, dann Wechsel.',['Mit oberem Zuspiel','Partner greift statt Wurf an (Abwehr)'],'dm'],
+ ['b52','aus','Auslaufen & Faszienrolle','JE','123',6,'alle','Faszienrollen','Regeneration einleiten.','Beinmuskulatur lockern und ausschütteln, danach Übungen mit der Faszienrolle für Waden, Oberschenkel vorne/hinten und Gesäß – je ca. 60 Sekunden.',['Ohne Rolle: Ausschütteln und lockeres Traben'],'mr'],
+ ['b53','aus','Kurzes Dehnen & Mobilisation','KMJE','123',8,'alle','Matten','Beweglichkeit erhalten, Training ruhig abschließen.','Ruhige Dehnungen für Hüfte, hintere Oberschenkel, Schultern und Rumpf, je 20–30 Sekunden pro Seite; ruhig atmen. Kurz besprechen, was heute gut gelang.',['Mit Partner','Als Feedbackrunde im Kreis'],'mr'],
+ ['b54','aus','Wozu bin ich fähig?','KMJ','12',8,'Paare','Netz, Bälle','Eigene Fähigkeiten realistisch einschätzen.','Zwei Spieler schätzen vorher, wie viele Ballwechsel übers Netz sie ohne Fehler schaffen, und überprüfen es dann. Wer schätzt sich richtig ein?',['Technik vorgeben (nur Pass)','Ganze Drehung nach jedem Kontakt'],'mob']];
+
+const EXCAT={auf:'Aufwärmen',koo:'Koordination & Athletik',pass:'Pass / Zuspiel',man:'Manchette / Annahme',srv:'Aufschlag',ang:'Angriff',blk:'Block & Abwehr',spf:'Spielformen',kon:'Ausdauer',aus:'Abschluss'};
+const AGES={K:'Kinder U8–U11',M:'U12–U13',J:'Jugend U14–U18',E:'Erwachsene'};
+const LVLS={1:'Einsteiger',2:'Fortgeschritten',3:'Leistung'};
+const PHS=[['auf','Aufwärmen','auf'],['haupt','Hauptteil','all'],['spiel','Spielform','spf'],['ab','Abschluss','aus']];
+const BUILT=EXRAW.map(([id,c,t,a,n,d,p,m,z,w,v,q])=>({id,c,t,a:[...a],n:[...n].map(Number),d,p,m,z,w,v,q}));
+const str=(v,n)=>String(v??'').slice(0,n);
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const okAge=a=>Object.prototype.hasOwnProperty.call(AGES,a),okLvl=n=>[1,2,3].includes(+n);
+function normEx(o){if(!o||typeof o!=='object')return null;const sk=o.sk&&cbOk(o.sk)?o.sk:null;
+  return{id:str(o.id,24)||uid(),own:true,c:Object.prototype.hasOwnProperty.call(EXCAT,o.c)?o.c:'spf',t:str(o.t,60)||'Eigene Übung',a:(Array.isArray(o.a)?o.a:[]).filter(okAge),n:(Array.isArray(o.n)?o.n:[]).map(Number).filter(okLvl),
+   d:clampInt(o.d,1,120,10),p:str(o.p,30),m:str(o.m,120),z:str(o.z,300),w:str(o.w,1500),v:(Array.isArray(o.v)?o.v:[]).map(x=>str(x,200)).filter(Boolean).slice(0,8),sk}}
+function normUnit(u){if(!u||typeof u!=='object')return null;const it={};
+  PHS.forEach(([k])=>{it[k]=(u.it&&Array.isArray(u.it[k])?u.it[k]:[]).slice(0,30).map(x=>({x:str(x&&x.x,24),d:clampInt(x&&x.d,1,120,10),nt:str(x&&x.nt,120)})).filter(x=>x.x)});
+  return{id:str(u.id,24)||uid(),t:str(u.t,60)||'Training',dt:/^\d{4}-\d{2}-\d{2}$/.test(u.dt||'')?u.dt:'',team:str(u.team,24),dur:clampInt(u.dur,15,240,90),age:okAge(u.age)?u.age:'',lvl:okLvl(u.lvl)?+u.lvl:0,goal:str(u.goal,200),it}}
+let TP=LS.get('vbc.tp',null);if(!TP||typeof TP!=='object')TP={};
+TP.prof=TP.prof&&okAge(TP.prof.age)&&okLvl(TP.prof.lvl)?{age:TP.prof.age,lvl:+TP.prof.lvl}:null;
+TP.units=(Array.isArray(TP.units)?TP.units:[]).map(normUnit).filter(Boolean).slice(0,100);
+TP.own=(Array.isArray(TP.own)?TP.own:[]).map(normEx).filter(Boolean).slice(0,200);
+const tpSave=()=>LS.set('vbc.tp',TP);
+let TU=null,TX=null,TPK=null,exFrom='tp',TPF={c:'all',q:'',fit:true},profEdit=false;
+const allEx=()=>[...TP.own,...BUILT];
+const exById=id=>allEx().find(e=>e.id===id);
+const unitById=id=>TP.units.find(u=>u.id===id);
+const grp=()=>{const u=TPK&&unitById(TPK.u);return u&&u.age&&u.lvl?{age:u.age,lvl:u.lvl}:TP.prof};
+const grpLbl=g=>g?AGES[g.age]+' · '+LVLS[g.lvl]:'nicht festgelegt';
+const fits=(e,g)=>!g||((!e.a.length||e.a.includes(g.age))&&(!e.n.length||e.n.includes(g.lvl)));
+const uSum=u=>PHS.reduce((s,[k])=>s+u.it[k].reduce((a,x)=>a+x.d,0),0);
+const fmtDate=dt=>{if(!dt)return 'ohne Datum';const[y,m,d]=dt.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('de-AT',{weekday:'short',day:'2-digit',month:'2-digit',year:'numeric'})};
+const TPIC='<svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="2.5"><rect x="8" y="8" width="32" height="34" rx="3"/><path d="M8 16h32M16 4v8M32 4v8M14 24h8M14 32h14"/></svg>';
+
+function profForm(cur,act){return `<div class="pre"><span class="lbl">Altersklasse</span><div class="chips">${Object.entries(AGES).map(([k,l])=>`<button class="chip ${cur&&cur.age===k?'on':''}" data-a="${act}" data-k="age" data-v="${k}">${l}</button>`).join('')}</div>
+  <span class="lbl" style="margin-top:10px">Niveau</span><div class="chips">${Object.entries(LVLS).map(([k,l])=>`<button class="chip ${cur&&cur.lvl===+k?'on':''}" data-a="${act}" data-k="lvl" data-v="${k}">${l}</button>`).join('')}</div></div>`}
+let profDraft=null;
+function viewTP(){let h='';
+  if(!TP.prof||profEdit){const d=profDraft||TP.prof||{};
+    h+=`<div class="sec"><h2>Für wen planst du?</h2><p class="hint" style="margin:0 0 8px">Danach filtert die App die Übungen passend zu Alter und Niveau. Je Einheit kannst du die Zielgruppe ändern.</p>${profForm(d,'tpprof')}
+    <button class="cta" data-a="tpprofok" ${d.age&&d.lvl?'':'disabled'}>Übernehmen</button>${TP.prof?'<button style="width:100%;margin-top:8px" data-a="tpprofx">Abbrechen</button>':''}</div>`;
+    if(!TP.prof)return h}
+  else h+=`<div class="resume"><div><b>Zielgruppe</b><br><span class="hint">${esc(grpLbl(TP.prof))}</span></div><button data-a="tpprofed">Ändern</button></div>`;
+  h+=`<button class="cta" data-a="tpnew">+ Neue Trainingseinheit</button>
+  <div class="grid2" style="margin-top:10px"><button class="tcard" data-a="tplib"><b>Übungsbibliothek</b><span>${allEx().filter(e=>fits(e,TP.prof)).length} passende von ${allEx().length}</span></button><button class="tcard" data-a="tpexnew"><b>+ Eigene Übung</b><span>${TP.own.length} angelegt</span></button></div>
+  <div class="sec"><h2>Trainingseinheiten (${TP.units.length})</h2></div>`;
+  const us=[...TP.units].sort((a,b)=>(b.dt||'').localeCompare(a.dt||''));
+  h+=us.length?us.map(u=>{const tm=teamById(u.team),s=uSum(u);return `<button class="tcard" data-a="tpopen" data-v="${esc(u.id)}"><b>${esc(u.t)}</b><span>${esc(fmtDate(u.dt))}${tm?' · '+esc(tm.name):''} · ${s} / ${u.dur} min</span></button>`}).join(''):'<p class="hint">Noch keine Einheit geplant.</p>';
+  return h+`<p class="src">Übungen in eigenen Worten zusammengefasst nach den jeweils angegebenen Quellen. Trainingspläne und eigene Übungen bleiben nur auf diesem Gerät.</p>`}
+
+function exCard(e,g){const add=TPK?`<button data-a="tpput" data-v="${esc(e.id)}" style="background:var(--acc);color:var(--acc-ink)">+ Hinzufügen</button>`:'';
+  return `<details class="exc"><summary><span class="exh"><b>${esc(e.t)}</b><small>${esc(EXCAT[e.c])} · ${e.d} min${e.p?' · '+esc(e.p):''}${e.own?' · eigene':''}${g&&!fits(e,g)?' · passt nicht zur Zielgruppe':''}</small></span>${TPK?'<span class="plus">+</span>':''}</summary>
+  <div class="exb">${e.sk?`<div class="sk">${cbSVG(e.sk,false)}</div>`:''}${e.z?`<p><b>Ziel:</b> ${esc(e.z)}</p>`:''}${e.w?`<p>${esc(e.w)}</p>`:''}
+  ${e.v.length?`<p><b>Varianten:</b></p><ul>${e.v.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
+  <p class="hint">${e.m?'Material: '+esc(e.m)+' · ':''}${e.a.length?e.a.map(a=>esc(AGES[a])).join(', '):'alle Altersklassen'} · ${e.n.length?e.n.map(n=>LVLS[n]).join(', '):'alle Niveaus'}${e.q?'<br>Quelle: '+esc(EXSRC[e.q]||''):''}</p>
+  <div class="row">${add}${e.own?`<button data-a="tpexed" data-v="${esc(e.id)}">Bearbeiten</button>`:`<button data-a="tpexcp" data-v="${esc(e.id)}">Als eigene Übung anpassen</button>`}</div></div></details>`}
+function libList(){const g=grp(),q=TPF.q.trim().toLowerCase();
+  const L=allEx().filter(e=>(TPF.c==='all'||e.c===TPF.c)&&(!TPF.fit||fits(e,g))&&(!q||(e.t+' '+e.z+' '+e.w).toLowerCase().includes(q)));
+  return `<p class="hint" style="margin:10px 0 4px">${L.length} Übung${L.length===1?'':'en'}</p>`+(L.map(e=>exCard(e,g)).join('')||'<p class="hint">Keine Übung passt zu Filter und Suche.</p>')}
+function viewLib(){const g=grp(),u=TPK&&unitById(TPK.u);
+  return `${u?`<div class="resume"><div><b>Auswahl für ${esc(PHS.find(p=>p[0]===TPK.ph)[1])}</b><br><span class="hint">${esc(u.t)} · ${uSum(u)} / ${u.dur} min</span></div><button data-a="back">Fertig</button></div>`:''}
+  <input id="tpq" type="search" placeholder="Übung suchen …" value="${esc(TPF.q)}" style="margin-top:14px" aria-label="Übung suchen">
+  <div class="chips" style="margin-top:10px"><button class="chip ${TPF.c==='all'?'on':''}" data-a="tpcat" data-v="all">Alle</button>${Object.entries(EXCAT).map(([k,l])=>`<button class="chip ${TPF.c===k?'on':''}" data-a="tpcat" data-v="${k}">${l}</button>`).join('')}</div>
+  <div class="cbrow"><button class="chip ${TPF.fit?'on':''}" data-a="tpfit">Nur passend: ${esc(grpLbl(g))}</button>${TPK?'':'<button data-a="tpexnew">+ Eigene Übung</button>'}</div>
+  <div id="tplist">${libList()}</div>`}
+
+function viewUnit(){const u=unitById(TU);if(!u)return viewTP();const s=uSum(u),over=s>u.dur;
+  return `<div class="sec"><h2>Einheit</h2><input data-uf="t" value="${esc(u.t)}" maxlength="60" aria-label="Titel">
+  <div class="grid2" style="margin-top:8px"><label><span class="lbl">Datum</span><input type="date" data-uf="dt" value="${esc(u.dt)}"></label><label><span class="lbl">Dauer (min)</span><input type="number" inputmode="numeric" min="15" max="240" data-uf="dur" value="${u.dur}"></label></div>
+  <label><span class="lbl" style="margin-top:8px">Team</span><select data-uf="team"><option value="">– ohne Team –</option>${TEAMS.map(t=>`<option value="${esc(t.id)}" ${u.team===t.id?'selected':''}>${esc(t.name)}</option>`).join('')}</select></label>
+  <label><span class="lbl" style="margin-top:8px">Schwerpunkt / Ziel</span><input data-uf="goal" value="${esc(u.goal)}" maxlength="200" placeholder="z. B. Annahme im Dreierriegel"></label>
+  <details class="ug"><summary>Zielgruppe: ${esc(grpLbl(u.age&&u.lvl?u:null))}</summary>${profForm(u,'tpug')}</details></div>
+  <div class="tsum ${over?'over':''}"><b>${s} / ${u.dur} min</b><span>${over?'Plan ist '+(s-u.dur)+' min zu lang':u.dur-s+' min frei'}</span></div>
+  ${PHS.map(([k,l])=>{const L=u.it[k],ps=L.reduce((a,x)=>a+x.d,0);return `<div class="ph"><div class="phh"><b>${l}</b><span>${ps} min</span></div>
+   ${L.map((x,i)=>{const e=exById(x.x);return `<div class="it"><div class="itt"><b>${e?esc(e.t):'<i>Übung gelöscht</i>'}</b><input data-nt="${k}.${i}" value="${esc(x.nt)}" maxlength="120" placeholder="Notiz" aria-label="Notiz"></div>
+    <input type="number" inputmode="numeric" min="1" max="120" data-id="${k}.${i}" value="${x.d}" aria-label="Minuten"><div class="itb"><button data-a="tpup" data-v="${k}.${i}" aria-label="Nach oben" ${i||k!=='auf'?'':'disabled'}>↑</button><button data-a="tpdn" data-v="${k}.${i}" aria-label="Nach unten" ${i<L.length-1||k!=='ab'?'':'disabled'}>↓</button><button data-a="tprm" data-v="${k}.${i}" aria-label="Entfernen">×</button></div></div>`}).join('')}
+   <button class="addx" data-a="tppick" data-v="${k}">+ Übung</button></div>`}).join('')}
+  <div class="share"><a class="wa" href="${esc(waHref(unitText(u)))}" target="_blank" rel="noopener noreferrer">WhatsApp</a><button data-a="tpshare">Teilen …</button><button data-a="tpcopy">Kopieren</button></div>
+  <div class="grid2" style="margin-top:10px"><button data-a="tpdup">Als Vorlage duplizieren</button><button class="danger" data-a="tpkill">Löschen</button></div>`}
+function unitText(u){const tm=teamById(u.team),L=[`*${u.t}*`,`${fmtDate(u.dt)}${tm?' · '+tm.name:''} · ${uSum(u)}/${u.dur} min`];
+  if(u.age&&u.lvl)L.push('Zielgruppe: '+grpLbl(u));if(u.goal)L.push('Schwerpunkt: '+u.goal);
+  PHS.forEach(([k,l])=>{const it=u.it[k];if(!it.length)return;L.push('',`_${l} (${it.reduce((a,x)=>a+x.d,0)} min)_`);it.forEach(x=>{const e=exById(x.x);L.push(`• ${e?e.t:'?'} – ${x.d} min${x.nt?' ('+x.nt+')':''}`)})});
+  return L.join('\n')}
+
+function viewExEd(){const e=TX;if(!e)return viewTP();
+  return `<div class="sec"><h2>Titel</h2><input id="xt" value="${esc(e.t)}" maxlength="60"></div>
+  <div class="sec"><h2>Kategorie</h2><div class="chips">${Object.entries(EXCAT).map(([k,l])=>`<button class="chip ${e.c===k?'on':''}" data-a="txc" data-v="${k}">${l}</button>`).join('')}</div></div>
+  <div class="sec"><h2>Geeignet für</h2><div class="chips">${Object.entries(AGES).map(([k,l])=>`<button class="chip ${e.a.includes(k)?'on':''}" data-a="txa" data-v="${k}">${l}</button>`).join('')}</div>
+  <div class="chips" style="margin-top:8px">${Object.entries(LVLS).map(([k,l])=>`<button class="chip ${e.n.includes(+k)?'on':''}" data-a="txn" data-v="${k}">${l}</button>`).join('')}</div><p class="hint">Nichts gewählt = für alle.</p></div>
+  <div class="grid2"><label><span class="lbl">Dauer (min)</span><input id="xd" type="number" inputmode="numeric" min="1" max="120" value="${e.d}"></label><label><span class="lbl">Spieler</span><input id="xp" value="${esc(e.p)}" maxlength="30" placeholder="z. B. Paare"></label></div>
+  <label><span class="lbl" style="margin-top:8px">Material</span><input id="xm" value="${esc(e.m)}" maxlength="120"></label>
+  <label><span class="lbl" style="margin-top:8px">Ziel</span><textarea id="xz" class="ta" maxlength="300" rows="2">${esc(e.z)}</textarea></label>
+  <label><span class="lbl" style="margin-top:8px">Ablauf</span><textarea id="xw" class="ta" maxlength="1500" rows="5">${esc(e.w)}</textarea></label>
+  <label><span class="lbl" style="margin-top:8px">Varianten (eine pro Zeile)</span><textarea id="xv" class="ta" rows="3">${esc(e.v.join('\n'))}</textarea></label>
+  <div class="sec"><h2>Skizze</h2>${e.sk?`<div class="sk">${cbSVG(e.sk,false)}</div>`:'<p class="hint">Stell die Situation im Taktikboard auf und übernimm sie hier.</p>'}
+  <div class="row" style="margin-top:8px"><button data-a="txsk">Vom Taktikboard übernehmen</button>${e.sk?'<button data-a="txskx">Skizze entfernen</button>':''}</div></div>
+  <button class="cta" data-a="txsave">Übung speichern</button>${TP.own.some(o=>o.id===e.id)?'<button class="danger" style="width:100%;margin-top:10px" data-a="txdel">Übung löschen</button>':''}`}
+function txRead(){const e=TX,g=id=>document.getElementById(id);if(!e||!g('xt'))return;
+  e.t=str(g('xt').value.trim(),60)||'Eigene Übung';e.d=clampInt(g('xd').value,1,120,10);e.p=str(g('xp').value.trim(),30);e.m=str(g('xm').value.trim(),120);
+  e.z=str(g('xz').value.trim(),300);e.w=str(g('xw').value.trim(),1500);e.v=g('xv').value.split('\n').map(x=>str(x.trim(),200)).filter(Boolean).slice(0,8)}
+const moveIt=(u,k,i,dir)=>{const ks=PHS.map(p=>p[0]),L=u.it[k],x=L[i];if(!x)return;
+  if(dir<0&&i>0)[L[i-1],L[i]]=[L[i],L[i-1]];else if(dir>0&&i<L.length-1)[L[i+1],L[i]]=[L[i],L[i+1]];
+  else{const nk=ks[ks.indexOf(k)+dir];if(!nk)return;L.splice(i,1);dir<0?u.it[nk].push(x):u.it[nk].unshift(x)}};
+const parseKI=v=>{const[k,i]=String(v||'').split('.');return PHS.some(p=>p[0]===k)?[k,+i]:[null,-1]};
+/* Aktionen der Trainingsplanung; Rückgabe true = erledigt (inkl. eigenem render), false = nicht zuständig */
+function tpAction(a,v,b){const u=unitById(TU);
+  switch(a){
+  case'tp':TPK=null;go('tp');break;
+  case'tpprof':case'tpug':{const k=b.dataset.k;const tgt=a==='tpug'?u:(profDraft=profDraft||{...(TP.prof||{})});if(!tgt)return true;
+    if(k==='age'&&okAge(v))tgt.age=v;if(k==='lvl'&&okLvl(v))tgt.lvl=+v;if(a==='tpug')tpSave();break}
+  case'tpprofok':if(profDraft&&okAge(profDraft.age)&&okLvl(profDraft.lvl)){TP.prof={age:profDraft.age,lvl:+profDraft.lvl};tpSave()}profDraft=null;profEdit=false;break;
+  case'tpprofed':profEdit=true;profDraft={...TP.prof};break;case'tpprofx':profEdit=false;profDraft=null;break;
+  case'tpnew':{if(TP.units.length>=100){toast('Max. 100 Einheiten – bitte alte löschen');return true}
+    const n=normUnit({id:uid(),t:'Training',dt:today(),dur:90,age:TP.prof&&TP.prof.age,lvl:TP.prof&&TP.prof.lvl,team:sv.teamId||''});TP.units.unshift(n);tpSave();TU=n.id;go('tpu');break}
+  case'tpopen':if(unitById(v)){TU=v;go('tpu')}break;
+  case'tplib':TPK=null;exFrom='tplib';go('tplib');break;
+  case'tppick':if(u&&PHS.some(p=>p[0]===v)){TPK={u:u.id,ph:v};TPF.c=PHS.find(p=>p[0]===v)[2];TPF.q='';go('tplib')}break;
+  case'tpput':{const pu=TPK&&unitById(TPK.u),e=exById(v);if(!pu||!e)return true;if(pu.it[TPK.ph].length>=30){toast('Max. 30 Übungen pro Phase');return true}
+    pu.it[TPK.ph].push({x:e.id,d:e.d,nt:''});tpSave();toast('„'+e.t+'“ hinzugefügt · '+uSum(pu)+'/'+pu.dur+' min');return true}
+  case'tpcat':if(v==='all'||EXCAT[v])TPF.c=v;break;case'tpfit':TPF.fit=!TPF.fit;break;
+  case'tpup':case'tpdn':case'tprm':{if(!u)return true;const[k,i]=parseKI(v);if(!k||!u.it[k][i])return true;if(a==='tprm')u.it[k].splice(i,1);else moveIt(u,k,i,a==='tpup'?-1:1);tpSave();break}
+  case'tpdup':{if(!u)return true;if(TP.units.length>=100){toast('Max. 100 Einheiten');return true}const n=normUnit(JSON.parse(JSON.stringify(u)));n.id=uid();n.t=str(u.t+' (Kopie)',60);n.dt=today();TP.units.unshift(n);tpSave();TU=n.id;toast('Kopie angelegt');go('tpu');break}
+  case'tpkill':if(!u)return true;dlg(`<p><b>Einheit „${esc(u.t)}“ löschen?</b><br><span class="hint">${esc(fmtDate(u.dt))}</span></p>`,[{t:'Abbrechen'},{t:'Löschen',p:1,f:()=>{TP.units=TP.units.filter(x=>x.id!==u.id);tpSave();TU=null;go('tp');render()}}]);return true;
+  case'tpshare':if(u)shareTxt(unitText(u));return true;case'tpcopy':if(u)copyText(unitText(u));return true;
+  case'tpexnew':TX=normEx({id:uid(),t:'',a:TP.prof?[TP.prof.age]:[],n:TP.prof?[TP.prof.lvl]:[]});TX.t='';exFrom=view;go('tpex');break;
+  case'tpexed':{const e=TP.own.find(o=>o.id===v);if(!e)return true;TX=JSON.parse(JSON.stringify(e));exFrom=view;go('tpex');break}
+  case'tpexcp':{const e=BUILT.find(o=>o.id===v);if(!e)return true;TX=normEx({...e,id:uid(),t:e.t+' (angepasst)'});exFrom=view;go('tpex');break}
+  case'txc':txRead();if(EXCAT[v])TX.c=v;break;
+  case'txa':txRead();if(okAge(v))TX.a=TX.a.includes(v)?TX.a.filter(x=>x!==v):[...TX.a,v];break;
+  case'txn':txRead();if(okLvl(v))TX.n=TX.n.includes(+v)?TX.n.filter(x=>x!==+v):[...TX.n,+v];break;
+  case'txsk':txRead();TX.sk=JSON.parse(JSON.stringify({n:CB.n,own:CB.own,opp:CB.opp,ball:CB.ball,lines:CB.lines,lab:'role'}));toast('Aktuelle Taktikboard-Aufstellung übernommen');break;
+  case'txskx':txRead();TX.sk=null;break;
+  case'txsave':{txRead();const e=normEx(TX);if(!e)return true;const i=TP.own.findIndex(o=>o.id===e.id);
+    if(i<0){if(TP.own.length>=200){toast('Max. 200 eigene Übungen');return true}TP.own.unshift(e)}else TP.own[i]=e;tpSave();TX=null;toast('Übung gespeichert');go(exFrom==='tpex'?'tp':exFrom);break}
+  case'txdel':{const e=TX;dlg(`<p><b>Übung „${esc(e.t)}“ löschen?</b><br><span class="hint">Sie verschwindet auch aus geplanten Einheiten.</span></p>`,[{t:'Abbrechen'},{t:'Löschen',p:1,f:()=>{TP.own=TP.own.filter(o=>o.id!==e.id);tpSave();TX=null;go(exFrom==='tpex'?'tp':exFrom);render()}}]);return true}
+  default:return false}
+  render();return true}
+function tpChange(el){const u=unitById(TU);
+  if(el.dataset.uf!==undefined&&u){const f=el.dataset.uf;
+    if(f==='t')u.t=str(el.value.trim(),60)||u.t;else if(f==='dt'){if(/^\d{4}-\d{2}-\d{2}$/.test(el.value)||!el.value)u.dt=el.value}
+    else if(f==='dur'){u.dur=clampInt(el.value,15,240,90);el.value=u.dur}else if(f==='team'){if(!el.value||teamById(el.value))u.team=el.value}else if(f==='goal')u.goal=str(el.value.trim(),200);
+    tpSave();if(f==='dur'||f==='team'||f==='t'){const y=scrollY;render();scrollTo(0,y)}return true}
+  if(el.dataset.id!==undefined&&u){const[k,i]=parseKI(el.dataset.id);if(k&&u.it[k][i]){u.it[k][i].d=clampInt(el.value,1,120,10);tpSave();const y=scrollY;render();scrollTo(0,y)}return true}
+  if(el.dataset.nt!==undefined&&u){const[k,i]=parseKI(el.dataset.nt);if(k&&u.it[k][i]){u.it[k][i].nt=str(el.value.trim(),120);tpSave()}return true}
+  return false}
+document.addEventListener('input',e=>{if(e.target.id==='tpq'&&view==='tplib'){TPF.q=str(e.target.value,60);const l=document.getElementById('tplist');if(l)l.innerHTML=libList()}});
+
+/* ---------- Regelkunde (Kurzfassung in eigenen Worten, Stand Dez. 2026) ---------- */
+const RULES={src:'FIVB Offizielle Volleyballregeln 2025–2028 (gültig ab Saison 2025/26); NÖVV Wettspielordnung 2026, NÖVV Ausschreibung Allgemeine Klasse 2026.',sec:[
+  ['Grundlagen',['6 gegen 6 auf 18 × 9 m, das Netz teilt das Feld in zwei 9 × 9 m Hälften.','Netzhöhe: Herren 2,43 m, Damen 2,24 m (Nachwuchs laut jeweiliger Ausschreibung).','Ziel: Ball im gegnerischen Feld auf den Boden bringen, eigenen Boden verteidigen.']],
+  ['Zählweise',['Jeder Ballwechsel bringt einen Punkt (Rally-Point).','Satz bis 25 Punkte mit mindestens 2 Punkten Vorsprung, ohne Obergrenze.','Entscheidungssatz (5. Satz) bis 15 Punkte, ebenfalls mit 2 Punkten Vorsprung.','Meist 3 Gewinnsätze; im NÖVV gibt es je nach Bewerb auch Spiele auf 2 Gewinnsätze.']],
+  ['Ballberührungen',['Max. 3 Berührungen pro Team, die Blockberührung zählt nicht mit.','Kein Spieler darf zweimal hintereinander spielen (Ausnahme: nach dem Block).','Ball darf mit jedem Körperteil gespielt werden, aber nicht gefangen oder geworfen werden.','Doppelberührung ist nur bei der ersten Ballberührung erlaubt, wenn sie in einer Aktion erfolgt.','Auslegung ab 2025: Beim oberen Zuspiel innerhalb des eigenen Teams sind aufeinanderfolgende Handkontakte in einer Aktion erlaubt; beim Angriffsschlag bleibt die Doppelberührung ein Fehler.']],
+  ['Aufschlag',['Ausführung hinter der Grundlinie innerhalb von 8 Sekunden nach dem Pfiff.','Ein Aufschlag, der das Netz berührt und ins gegnerische Feld geht, ist gültig.','Neu ab 2025: Spieler des aufschlagenden Teams dürfen beim Aufschlag die Hände nicht über Kopfhöhe halten, bis der Ball die Netzebene überquert hat (Sichtblock).']],
+  ['Positionen & Rotation',['Neu ab 2025: Das aufschlagende Team darf sich beim Aufschlag frei im Feld aufstellen.','Das annehmende Team muss die Rotationsordnung schon beim Hochwerfen des Balls durch den Aufschläger einhalten (Vorder-/Hinterspieler, links/rechts).','Gewinnt das annehmende Team den Punkt, rotiert es im Uhrzeigersinn um eine Position.']],
+  ['Netz & Mittellinie',['Netzberührung zwischen den Antennen während einer Spielaktion ist ein Fehler.','Neu ab 2025: Nach einem Angriffsschlag dürfen die Hände über das Netz geführt werden, wenn der Ball im eigenen Spielraum getroffen und nicht gehalten oder geworfen wurde.','Neu ab 2025: Gleichzeitige Berührung zweier Gegner über dem Netz mit längerem Kontakt ist kein Fehler – das Spiel läuft weiter.','Übertreten der Mittellinie mit dem Fuß ist erlaubt, solange ein Teil des Fußes die Linie berührt oder darüber ist und der Gegner nicht behindert wird.']],
+  ['Hinterspieler & Libero',['Hinterspieler dürfen nur von hinter der 3-m-Linie abspringend über Netzkante angreifen und nicht blocken.','Der Libero spielt nur hinten, schlägt nicht auf, blockt nicht und darf nicht über Netzkante angreifen.','Pritscht der Libero aus der Vorderzone, darf ein Mitspieler den Ball nicht über Netzkante angreifen.','Liberowechsel sind unbegrenzt und finden zwischen den Ballwechseln statt. NÖVV: Libero-Trikot muss deutlich unterscheidbar sein.']],
+  ['Ball außerhalb der Antennen',['Neu ab 2025: Ein Ball, der außerhalb der Antennen in die gegnerische Freizone fliegt, darf nur nach der 1. Berührung des Teams zurückgeholt werden. Nach der 2. oder 3. Berührung ist er sofort „aus“.']],
+  ['Auszeiten & Wechsel',['2 Auszeiten pro Satz zu je 30 Sekunden.','6 reguläre Spielerwechsel pro Satz.']],
+  ['NÖVV-Bestimmungen',['Es gelten die internationalen Volleyballregeln, soweit die NÖVV-Ordnungen nichts anderes regeln.','Tabelle: 3:0, 3:1 oder 2:0 = 3 Punkte; 3:2 oder 2:1 = 2 Punkte für den Sieger und 1 Punkt für den Verlierer.','Bei Punktegleichheit: Siege, Satzquotient, Ballquotient, direkter Vergleich, sonst Entscheidungsspiel.','Wartezeit 15 Minuten nach dem festgesetzten Beginn; Verspätungen sind im Protokoll zu begründen.','Spielbälle: Mikasa V200W, MVA 200 bzw. der offizielle Ball des ÖVV-Bewerbs. Die Heimmannschaft stellt 7 Bälle zum Einspielen.','Einlass für Gäste 60 Minuten, fertige Spielanlage 45 Minuten vor Spielbeginn; Hallentemperatur mind. 16 °C.','Dreierrunden: Samstag 11:00, Sonn- und Feiertag 10:00 Uhr; Einzelspiele 11:00 Uhr.','Relegation: Golden Set bis 15, wenn Hin- und Rückspiel gleich ausgehen.']]]};
+function viewRules(){
+  return `<div class="rules">${RULES.sec.map(([h,items],i)=>`<details ${i<2?'open':''}><summary>${esc(h)}</summary><ul>${items.map(t=>`<li${/^Neu ab/.test(t)?' class="new"':''}>${esc(t)}</li>`).join('')}</ul></details>`).join('')}</div>
+  <p class="hint"><span class="newtag">Neu</span> markiert Regeländerungen der aktuellen Regelperiode.<br>Kurzfassung in eigenen Worten, Stand Dezember 2026. Quelle: ${esc(RULES.src)} Verbindlich ist immer der Originaltext bzw. die Ausschreibung des jeweiligen Bewerbs. Aufgaben der Schiedsrichter und Coaches: siehe „Offizielle“.</p>`}
+
+
+/* ---------- Datensicherung: alle lokalen Daten als JSON exportieren / mit Prüfung importieren ---------- */
+const BK_KEYS=['pz.state','pz.hist','vbc.teams','vbc.off','vbc.coach','vbc.tp'];
+const isInt=v=>Number.isInteger(v)&&v>=0&&v<=999;
+function normGame(m){if(!m||typeof m!=='object'||m.sport!=='vb')return null;
+  if(!Array.isArray(m.names)||m.names.length!==2||!Array.isArray(m.sets)||!Array.isArray(m.cur)||m.cur.length!==2||!m.cur.every(isInt))return null;
+  if(!m.sets.every(s=>Array.isArray(s)&&s.length===2&&s.every(isInt)))return null;
+  if(![m.stw,m.pts,m.dec].every(isInt)||!Array.isArray(m.players))return null;
+  const players=m.players.slice(0,30).map(p=>({no:clampInt(p&&p.no,0,99,0),name:str(p&&p.name,20),pos:Object.prototype.hasOwnProperty.call(POS,p&&p.pos)?p.pos:''}));
+  const st={};Object.keys(m.st||{}).slice(0,5).forEach(s=>{if(!/^[0-4]$/.test(s))return;st[s]={};Object.keys(m.st[s]||{}).forEach(pi=>{if(!/^\d+$/.test(pi)||+pi>=players.length)return;const r=m.st[s][pi],o=Z();
+    CATS.forEach(([k])=>{const a=r&&r[k];if(Array.isArray(a)&&a.length===2&&a.every(isInt))o[k]=[a[0],a[1]]});st[s][pi]=o})});
+  const op={};Object.keys(m.op||{}).slice(0,5).forEach(s=>{const o=m.op[s];if(/^[0-4]$/.test(s)&&o&&isInt(o.ap)&&isInt(o.ef))op[s]={ap:o.ap,ef:o.ef}});
+  const kind=['score','both','stat'].includes(m.kind)?m.kind:'both',done=!!m.done,winner=done&&(m.winner===0||m.winner===1)?m.winner:undefined;
+  return{sport:'vb',kind,stw:Math.min(m.stw,3)||1,pts:m.pts,dec:m.dec,beach:!!m.beach,names:[str(m.names[0],24),str(m.names[1],24)],sets:m.sets.slice(0,5),cur:[...m.cur],done,winner,players,st,op,
+    ss:clampInt(m.ss,0,4,0),teamId:m.teamId?str(m.teamId,24):null,mlabel:str(m.mlabel,60),hid:typeof m.hid==='number'?m.hid:undefined,rev:isInt(m.rev)?m.rev:0}}
+function bkCheck(o){if(!o||typeof o!=='object'||o.app!=='volleyball-coaching'||!o.data||typeof o.data!=='object')throw new Error('Keine Backup-Datei von Volleyball Coaching.');
+  const d=o.data,out={},cnt={};
+  if(d['vbc.teams']!=null){if(!Array.isArray(d['vbc.teams']))throw new Error('Kader ungültig.');
+    out['vbc.teams']=d['vbc.teams'].slice(0,20).filter(t=>t&&typeof t==='object').map(t=>({id:str(t.id,24)||uid(),name:str(t.name,24)||'Team',players:(Array.isArray(t.players)?t.players:[]).slice(0,30).map(p=>({no:clampInt(p&&p.no,0,99,0),name:str(p&&p.name,20),pos:Object.prototype.hasOwnProperty.call(POS,p&&p.pos)?p.pos:''}))}));cnt.t=out['vbc.teams'].length}
+  if(d['pz.hist']!=null){if(!Array.isArray(d['pz.hist']))throw new Error('Verlauf ungültig.');
+    out['pz.hist']=d['pz.hist'].slice(0,HMAX).map(e=>{const m=normGame(e&&e.m);if(!m)return null;const id=typeof e.id==='number'?e.id:Date.now();m.hid=id;return{id,ts:typeof e.ts==='number'?e.ts:Date.now(),...histMeta(m),m}}).filter(Boolean);cnt.h=out['pz.hist'].length}
+  if(d['pz.state']!=null){const s=d['pz.state'];out['pz.state']={M:s&&s.M?normGame(s.M):null,H:[]};cnt.m=out['pz.state'].M?1:0}
+  if(d['vbc.tp']!=null){const t=d['vbc.tp'];if(typeof t!=='object')throw new Error('Trainingsplanung ungültig.');
+    out['vbc.tp']={prof:t.prof&&okAge(t.prof.age)&&okLvl(t.prof.lvl)?{age:t.prof.age,lvl:+t.prof.lvl}:null,units:(Array.isArray(t.units)?t.units:[]).map(normUnit).filter(Boolean).slice(0,100),own:(Array.isArray(t.own)?t.own:[]).map(normEx).filter(Boolean).slice(0,200)};
+    cnt.u=out['vbc.tp'].units.length;cnt.x=out['vbc.tp'].own.length}
+  if(d['vbc.coach']!=null&&cbOk(d['vbc.coach']))out['vbc.coach']=d['vbc.coach'];
+  if(d['vbc.off']!=null&&typeof d['vbc.off']==='object')out['vbc.off']={t:/^\d{2}:\d{2}$/.test(d['vbc.off'].t)?d['vbc.off'].t:'19:00',bl:!!d['vbc.off'].bl};
+  if(!Object.keys(out).length)throw new Error('Die Datei enthält keine Daten.');return{out,cnt,ts:typeof o.ts==='number'?o.ts:null}}
+function bkExport(){const data={};BK_KEYS.forEach(k=>{const v=LS.get(k,null);if(v!=null)data[k]=v});
+  const d=new Date(),ds=d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0');
+  deliver(JSON.stringify({app:'volleyball-coaching',v:1,ver:VERSION,ts:Date.now(),data}),'volleyball-coaching-backup_'+ds+'.json','application/json',()=>copyText(JSON.stringify({app:'volleyball-coaching',v:1,ts:Date.now(),data})))}
+function bkImport(file){if(!file)return;if(file.size>5*1024*1024){toast('Datei zu groß (max. 5 MB)');return}
+  const rd=new FileReader();rd.onerror=()=>toast('Datei konnte nicht gelesen werden');
+  rd.onload=()=>{let r;try{r=bkCheck(JSON.parse(String(rd.result)))}catch(e){dlg(`<p><b>Import nicht möglich</b><br>${esc(e&&e.message&&!/JSON/.test(e.message)?e.message:'Die Datei ist kein gültiges Backup.')}</p>`,[{t:'OK'}]);return}
+    const c=r.cnt,pl=(n,a,b)=>n+' '+(n===1?a:b),L=[c.t!=null&&pl(c.t,'Team','Teams'),c.h!=null&&pl(c.h,'gespeichertes Spiel','gespeicherte Spiele'),c.m&&'1 laufendes Spiel',c.u!=null&&pl(c.u,'Trainingseinheit','Trainingseinheiten'),c.x!=null&&pl(c.x,'eigene Übung','eigene Übungen')].filter(Boolean);
+    dlg(`<p><b>Backup einspielen?</b><br>${r.ts?'Vom '+esc(fmtD(r.ts))+'. ':''}Enthält: ${esc(L.join(', ')||'Einstellungen')}.<br><span class="hint">Die aktuellen Daten auf diesem Gerät werden dabei ersetzt. Tipp: vorher selbst ein Backup erstellen.</span></p>`,
+     [{t:'Abbrechen'},{t:'Ersetzen',p:1,f:()=>{Object.entries(r.out).forEach(([k,v])=>LS.set(k,v));toast('Backup eingespielt – App wird neu geladen');setTimeout(()=>location.reload(),900)}}])};
+  rd.readAsText(file)}
+document.addEventListener('change',e=>{if(e.target.id==='bkfile'){bkImport(e.target.files&&e.target.files[0]);e.target.value=''}});
+
+/* ---------- Info & Quellen ---------- */
+function viewInfo(){return `<div class="info"><div class="exbox"><div class="exhd"><b>Datensicherung</b></div>
+  <p class="hint" style="margin:6px 0 10px">Sichert Kader, gespeicherte Spiele, laufendes Spiel, Trainingseinheiten, eigene Übungen, Taktikboard und Einstellungen in einer Datei. Auf einem anderen Gerät wieder einspielen, um umzuziehen.</p>
+  <div class="grid2"><button data-a="bkexp" style="background:var(--acc);color:var(--acc-ink)">Backup erstellen</button><button data-a="bkimp">Backup einspielen</button></div>
+  <input type="file" id="bkfile" accept=".json,application/json" hidden></div><h3>Volleyball Coaching</h3><p>Version ${esc(VERSION)}. Hilfsmittel für Trainer: Spielstand, Spielerstatistik, Kader, Regelkunde, Aufgaben der Offiziellen, Taktikboard und Trainingsplanung.</p>
+  <h3>Datenschutz</h3><p>Alle Daten (Spiele, Kader, Taktikboard, Anpfiffzeit, Trainingspläne, eigene Übungen) bleiben ausschließlich auf diesem Gerät. Keine Anmeldung, kein Tracking, keine Werbung, keine externen Schriften. Geteilt wird nur, was du selbst über „Teilen“ oder WhatsApp versendest.</p>
+  <h3>Quellen</h3><p>Regelkunde: Kurzfassung in eigenen Worten nach den FIVB-Volleyballregeln 2025–2028 und den NÖVV-Bestimmungen 2026.</p>
+  <p>Offizielle & Spielvorbereitung: zusammengefasst und bearbeitet nach <a href="https://disk.eduloop.de/loop/DiSK_-_Digitaler_Schiedsrichterkurs" target="_blank" rel="noopener noreferrer">DiSK – Digitaler Schiedsrichterkurs</a> von Gernot Schirmbacher, lizenziert unter <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.de" target="_blank" rel="noopener noreferrer">CC BY-NC-SA 4.0</a>. Dieser Abschnitt der App wird unter derselben Lizenz weitergegeben und nicht kommerziell genutzt. Kein offizielles Angebot von DiSK, ÖVV oder NÖVV.</p>
+  <p>Trainingsplanung: Übungen in eigenen Worten zusammengefasst nach mobilepraxis „Volleyball“ (BASPO), Swiss-Volley-Praxisbeilage 2/2011, Koordinationsleiter-Drills (volleyballkompass.de), „Volleyball Skills &amp; Drills“ (OHSVCA), ÜL-Unterlagen (M. Plessl, M. Rennhofer) und allgemeiner Trainingspraxis; keine Abbildungen übernommen. Taktikboard-Formationen 5-1 neu gezeichnet nach Swiss Volley, „Volleyball für Kinder“.</p>
+  <h3>Haftung</h3><p>Angaben ohne Gewähr. Verbindlich sind Regelwerk, Ausschreibung und Vorgaben des jeweiligen Verbands.</p></div>`}
+
+/* ---------- Dashboard ---------- */
+const IC={
+ score:'<svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="2.5"><rect x="4" y="10" width="40" height="28" rx="4"/><path d="M24 10v28M14 19v10M30 19h6v5h-6v5h6"/></svg>',
+ both:'<svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="2.5"><rect x="4" y="6" width="40" height="16" rx="3"/><path d="M24 6v16M8 40V32M18 40V28M28 40V34M38 40V26"/></svg>',
+ stat:'<svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="2.5"><path d="M6 42h36M10 42V26M20 42V14M30 42V22M40 42V8"/></svg>',
+ rules:'<svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="2.5"><path d="M8 8h14a4 4 0 0 1 4 4v30a4 4 0 0 0-4-4H8zM40 8H26v34a4 4 0 0 1 4-4h10z"/></svg>',
+ off:'<svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="2.5"><rect x="9" y="6" width="14" height="20" rx="2" fill="#ffd23f" stroke="none"/><rect x="25" y="10" width="14" height="20" rx="2" fill="#e4002b" stroke="none"/><path d="M10 38c4-6 12-6 16 0M30 40l8-4"/><circle cx="18" cy="34" r="3"/></svg>',
+ coach:'<svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="2.5"><rect x="8" y="4" width="32" height="40" rx="3"/><path d="M8 24h32"/><circle cx="18" cy="14" r="3" fill="#fff"/><circle cx="30" cy="34" r="3" fill="#fff"/><path d="M20 16l8 14" stroke-dasharray="3 3"/></svg>'};
+function viewHome(){let h='';
+  if(M)h+=`<div class="resume"><div><b>${M.done?'Letztes Spiel':'Laufendes Spiel'}</b><br><span class="hint">${esc(M.names[0])} – ${esc(M.names[1])} · ${esc(KL[M.kind]||'')}</span></div><button data-a="resume" ${M.done?'':'style="background:var(--acc);color:var(--acc-ink)"'}>${M.done?'Ansehen':'Fortsetzen'}</button></div>`;
+  h+=`<div class="dash">
+  <button class="tile t1" data-a="go">${IC.both}<b>Neues Spiel</b>Scoren, Statistik oder beides</button>
+  <button class="tile t2" data-a="coachhub">${IC.coach}<b>Coaching</b>Taktikboard, Trainingsplanung</button>
+  <button class="tile t4" data-a="rules">${IC.rules}<b>Regelkunde</b>FIVB 2025–2028, NÖVV</button>
+  <button class="tile t5" data-a="off">${IC.off}<b>Offizielle</b>Aufgaben, Zeitplan vor dem Spiel</button>
+</div>
+  <div class="foot"><button data-a="hist">Verlauf<small>${HIST.length}/${HMAX} Spiele</small></button><button data-a="teams">Kader<small>${TEAMS.length} Team${TEAMS.length===1?'':'s'}</small></button><button data-a="info">Info<small>Backup, Quellen</small></button></div>
+  ${NATIVE?'<button style="width:100%;margin-top:8px" data-a="shapp">App an Freunde weitergeben</button>':''}`;
+  return h}
+function chips(key,obj,cur){return `<div class="chips">${Object.entries(obj).map(([k,o])=>`<button class="chip ${cur===k?'on':''}" data-a="${key}" data-v="${k}">${esc(o.l)}${o.d?`<small>${esc(o.d)}</small>`:''}</button>`).join('')}</div>`}
+function viewSetupVB(){const k=sv.kind;
+  let h=`<div class="sec"><h2>Was erfassen?</h2>${chips('kind',{score:{l:KL.score},both:{l:KL.both},stat:{l:KL.stat}},k)}</div>
+  <div class="sec"><h2>Spielmodus</h2>${chips('vbmode',VBM,sv.mode)}</div>`;
+  if(k!=='stat')h+=`<div class="sec"><h2>Bis zu welchem Spielstand?</h2><div class="grid3"><label><span class="lbl">Gewinnsätze</span><input type="number" inputmode="numeric" data-f="stw" value="${sv.stw}" min="1" max="3"></label>
+   <label><span class="lbl">Punkte/Satz</span><input type="number" inputmode="numeric" data-f="pts" value="${sv.pts}" min="5" max="50"></label>
+   <label><span class="lbl">Entscheidungssatz</span><input type="number" inputmode="numeric" data-f="dec" value="${sv.dec}" min="5" max="50"></label></div><p class="hint">Satzgewinn immer mit 2 Punkten Vorsprung.</p></div>`;
+  h+=`<div class="sec"><h2>Eigenes Team aus dem Kader</h2><div class="chips"><button class="chip ${!sv.teamId?'on':''}" data-a="tsel" data-v="">Ohne Kader</button>${TEAMS.map(t=>`<button class="chip ${sv.teamId===t.id?'on':''}" data-a="tsel" data-v="${esc(t.id)}">${esc(t.name)}<small>${t.players.length} Spieler</small></button>`).join('')}<button class="chip" data-a="teams">+ Kader verwalten</button></div></div>
+  <div class="sec"><h2>Teams</h2><div class="grid2"><input data-f="n0" value="${esc(sv.names[0])}" maxlength="24" aria-label="Eigenes Team"><input data-f="n1" value="${esc(sv.names[1])}" maxlength="24" aria-label="Gegner"></div></div>`;
+  if(k!=='score')h+=`<div class="sec"><h2>Spieler für dieses Spiel (${sv.players.length})</h2>
+   <div class="row"><input id="vno" style="flex:0 0 80px" type="number" inputmode="numeric" placeholder="Nr." min="0" max="99"><input id="vnm" placeholder="Name (optional)" maxlength="20"><button data-a="vbadd" style="flex:0 0 auto">Hinzufügen</button></div>
+   <div class="plist">${sv.players.map((p,i)=>`<span class="pl"><b>#${esc(p.no)}</b> ${esc(p.name)}${p.pos?` <em>${esc(POS[p.pos]||'')}</em>`:''}<button data-a="vbdel" data-i="${i}" aria-label="entfernen">×</button></span>`).join('')||'<span class="hint">Noch keine Spieler. Team oben wählen oder einzeln eintragen.</span>'}</div>
+   <p class="hint">Änderungen hier gelten nur für dieses Spiel, der Kader bleibt unverändert.</p></div>`;
+  return h+`<button class="cta" data-a="startvb">Spiel starten</button>`}
+
+/* ---------- Navigation: jede Ansicht hat genau einen Elternknoten (Header-Zurück = Android-Zurück) ---------- */
+const parentOf=v=>({svb:'home',play:'home',hist:'home',old:'hist',teams:teamsFrom,team:'teams',coachhub:'home',coach:'coachhub',tp:'coachhub',tplib:TPK?'tpu':'tp',tpu:'tp',tpex:exFrom==='tpex'?'tp':exFrom,rules:'home',off:'home',info:'home'})[v]||'home';
+const TITLE={info:'Info & Backup',svb:'Neues Spiel',hist:'Verlauf',old:'Gespeichertes Spiel',teams:'Kader',team:'Team bearbeiten',coachhub:'Coaching',coach:'Taktikboard',tp:'Training',tplib:'Übungen',tpu:'Einheit',tpex:'Eigene Übung',rules:'Regelkunde',off:'Offizielle'};
+const BACKL={home:'Dashboard',tp:'Training',tplib:'Übungen',tpu:'Einheit',svb:'Spiel',hist:'Verlauf',teams:'Kader',coachhub:'Coaching'};
+function goBack(){const up=parentOf(view);if(view==='old')RO=null;if(view==='tplib'){if(TPK)TU=TPK.u;TPK=null}if(view==='tpex')TX=null;if(view==='tp'){profEdit=false;profDraft=null}if(view==='teams')teamsFrom='home';go(up)}
+function header(){const home=view==='home',up=parentOf(view);
+  document.getElementById('ttl').innerHTML=home?'Volleyball Coaching':`<small>Volleyball Coaching</small>${esc(view==='play'&&M?KL[M.kind]||'Spiel':TITLE[view]||'')}`;
+  document.getElementById('backBtn').hidden=home;document.getElementById('backLbl').textContent=BACKL[up]||'Zurück';
+  document.getElementById('homeBtn').hidden=home||up==='home'}
+
+/* ---------- Render ---------- */
+let offTimer=null;
+function render(){let h='';
+  if(view==='home')h=viewHome();else if(view==='svb')h=viewSetupVB();
+  else if(view==='hist')h=viewHist();else if(view==='teams')h=viewTeams();else if(view==='team')h=viewTeam();
+  else if(view==='coachhub')h=viewHub();else if(view==='coach')h=viewCoach();
+  else if(view==='tp')h=viewTP();else if(view==='tplib')h=viewLib();else if(view==='tpu')h=viewUnit();else if(view==='tpex')h=viewExEd();else if(view==='rules')h=viewRules();
+  else if(view==='off')h=viewOff();else if(view==='info')h=viewInfo();else if(view==='old'&&RO)h=viewOld();
+  else if(M)h=viewVB();else{view='home';h=viewHome()}
+  app.innerHTML=h;app.classList.toggle('wide',view==='coach');header();
+  if(view==='play'&&M&&M.ann){const n=M.ann;app.insertAdjacentHTML('beforeend',`<div class="ov" role="dialog" aria-modal="true"><div class="${n.t?'B':'A'}"><h2>${esc(n.h)}</h2><div class="sc">${esc(n.sc)}</div><p>${esc(n.p)}</p><button data-a="ack">${esc(n.b)}</button></div></div>`)}
+  if(hit){const el=document.getElementById(hit);if(el){el.classList.remove('hit');void el.offsetWidth;el.classList.add('hit')}hit=null}
+  bar.hidden=view!=='play';
+  if(view==='play')bar.innerHTML=`<button data-a="undo" ${H.length?'':'disabled'}>↶ Rückgängig</button><button data-a="new">Neues Spiel</button>`;
+  clearInterval(offTimer);if(view==='off'&&otab==='zeit')offTimer=setInterval(()=>{const a=document.activeElement;if(view==='off'&&otab==='zeit'&&!(a&&a.id==='offT')){const y=window.scrollY;render();window.scrollTo(0,y)}},30000);
+  save()}
+const go=v=>{view=v;window.scrollTo(0,0)};
+
+/* ---------- Events ---------- */
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const a=b.dataset.a,v=b.dataset.v,t=+b.dataset.t;
+  if(view==='old'&&!['back','home','hist','fil','srt','ex'].includes(a))return;
+  if((a.startsWith('tp')&&a!=='tpadd'&&a!=='tpdel')||a.startsWith('tx')){if(tpAction(a,v,b))return}
+  switch(a){
+  case'home':RO=null;teamsFrom='home';go('home');break;
+  case'back':goBack();break;
+  case'hist':RO=null;go('hist');break;
+  case'hopen':{const x=HIST.find(z=>String(z.id)===v);if(!x)return;RO=x.m;fil='all';srt='no';EXS='all';go('old');break}
+  case'hdel':{const x=HIST.find(z=>String(z.id)===v);if(!x)return;dlg(`<p><b>Spiel löschen?</b><br>${esc(x.ti)}<br><span class="hint">${esc(fmtD(x.ts))}</span></p>`,[{t:'Abbrechen'},{t:'Löschen',p:1,f:()=>{HIST=HIST.filter(z=>z.id!==x.id);LS.set('pz.hist',HIST);if(M&&M.hid===x.id){delete M.hid;delete M.savedRev}render()}}]);return}
+  case'save':archive();break;
+  case'rules':go('rules');break;case'info':go('info');break;
+  case'bkexp':bkExport();return;case'bkimp':{const f=document.getElementById('bkfile');if(f)f.click();return}
+  case'off':go('off');break;case'otab':if(OTABS.some(o=>o[0]===v))otab=v;break;
+  case'obl':OFS.bl=v==='1';offSave();break;
+  case'coachhub':go('coachhub');break;case'coach':go('coach');break;
+  case'teams':if(view==='svb')teamsFrom='svb';else if(view!=='team')teamsFrom='home';go('teams');break;
+  case'topen':if(teamById(v)){TE=v;go('team')}break;
+  case'tnew':{const i=document.getElementById('tnm'),n=i.value.trim().slice(0,24);if(!n){i.focus();toast('Teamname eingeben');return}
+    if(TEAMS.length>=20){toast('Max. 20 Teams');return}const id=String(Date.now());TEAMS.push({id,name:n,players:[]});saveTeams();TE=id;go('team');break}
+  case'tpadd':{const tm=teamById(TE);if(!tm)return;if(!addPlayer(tm.players,document.getElementById('tno'),document.getElementById('tpn'),30,{pos:''}))return;saveTeams();render();document.getElementById('tno').focus();return}
+  case'tpdel':{const tm=teamById(TE);if(!tm)return;tm.players.splice(+b.dataset.i,1);saveTeams();break}
+  case'tdel':{const tm=teamById(TE);if(!tm)return;dlg(`<p><b>Team „${esc(tm.name)}“ löschen?</b><br><span class="hint">${tm.players.length} Spieler werden entfernt. Gespeicherte Spiele bleiben erhalten.</span></p>`,[{t:'Abbrechen'},{t:'Löschen',p:1,f:()=>{TEAMS=TEAMS.filter(x=>x.id!==tm.id);saveTeams();if(sv.teamId===tm.id)sv.teamId=null;TE=null;go('teams');render()}}]);return}
+  case'tsel':{if(!v){sv.teamId=null;break}const tm=teamById(v);if(!tm)return;sv.teamId=v;sv.names[0]=tm.name;sv.players=tm.players.map(p=>({...p}));break}
+  case'cbn':{const n=+v;if(n===CB.n||![3,4,6].includes(n))return;cbSnap();const keep={lab:CB.lab,mode:CB.mode,pen:CB.pen};CB=Object.assign(cbNew(n),keep);CB.pi=null;cbSave();break}
+  case'cbm':CB.mode=v==='draw'?'draw':'move';cbSave();break;
+  case'cbpen':if(PENS.some(p=>p[0]===v)){CB.pen=v;cbSave()}break;
+  case'cblab':if(['off','role','num'].includes(v)){CB.lab=v;cbSave()}break;
+  case'cbpre':cbApplyPre(+v);break;
+  case'cbstep':{const L=PRE[preKey()]||[];if(!L.length)return;const c=Number.isInteger(CB.pi)&&L[CB.pi]?CB.pi:(v==='1'?-1:0);cbApplyPre(((c+(v==='1'?1:-1))%L.length+L.length)%L.length);break}
+  case'cbundo':if(CBH.length){try{const o=JSON.parse(CBH.pop());if(cbOk(o))CB=o}catch(_){}cbSave()}break;
+  case'cbclr':cbSnap();CB.lines=[];cbSave();break;
+  case'cbreset':{cbSnap();const S=slots(CB.n),RR=ROLES[CB.n];CB.own.forEach((x,i)=>{x.r=RR[i]});CB.opp.forEach((x,i)=>{x.r=CB.n===6?OR6[i]:RR[i];x.s=i});CB.own.forEach(x=>{[x.x,x.y]=S.own[x.s]});CB.opp.forEach(x=>{[x.x,x.y]=S.opp[x.s]});CB.ball={x:4.5,y:5};CB.pi=null;cbSave();break}
+  case'cbrot':{if(CB.n!==6)return;cbSnap();CB.own.forEach(x=>{x.s=(x.s+5)%6;[x.x,x.y]=SLOT6.own[x.s]});CB.pi=null;cbSave();break}
+  case'shapp':if(NATIVE){try{Android.shareApp()}catch(_){toast('Weitergabe nicht möglich')}}return;
+  case'resume':view='play';wake();break;
+  case'go':if(KL[v])sv.kind=v;go('svb');break;
+  case'kind':if(KL[v])sv.kind=v;break;
+  case'vbmode':{const o=VBM[v];sv.mode=v;sv.stw=o.stw;sv.pts=o.pts;sv.dec=o.dec;break}
+  case'vbadd':{if(!addPlayer(sv.players,document.getElementById('vno'),document.getElementById('vnm'),30))return;render();document.getElementById('vno').focus();return}
+  case'vbdel':sv.players.splice(+b.dataset.i,1);break;
+  case'startvb':{if(M&&!M.done&&!isSaved(M)&&(M.sets.length||M.cur[0]||M.cur[1]||Object.keys(M.st).length)){
+      dlg(`<p><b>Laufendes Spiel ersetzen?</b><br>${esc(M.names[0])} – ${esc(M.names[1])} ist noch nicht beendet.</p>`,[{t:'Abbrechen'},{t:'Verwerfen',f:()=>{startGame();render()}},{t:'Speichern',p:1,f:()=>{archive();startGame();render()}}]);return}
+    startGame();break}
+  default:return}
+  render()});
+function startGame(){const k=sv.kind,ps=k==='score'?[]:sv.players.map(p=>({no:p.no,name:p.name,pos:p.pos||''}));
+    const vm=VBM[sv.mode],custom=!vm||vm.stw!==sv.stw||vm.pts!==sv.pts||vm.dec!==sv.dec;
+    M={sport:'vb',kind:k,stw:sv.stw,pts:sv.pts,dec:sv.dec,beach:sv.mode==='beach',names:[sv.names[0]||'Heim',sv.names[1]||'Gast'],sets:[],cur:[0,0],done:false,players:ps,st:{},op:{},ss:0,teamId:sv.teamId,
+      mlabel:k==='stat'?`${vm&&!custom?vm.l:'Eigener Modus'} · bis ${vbMaxSets({stw:sv.stw})} Sätze`:`${custom?'Eigener Modus':vm.l} · ${sv.stw} Gewinns. · ${sv.pts}/${sv.dec}`};
+    H=[];tab='rec';fil='all';vt='score';EXS='all';view='play';window.scrollTo(0,0);wake()}
+/* Aktionen im laufenden bzw. gespeicherten Spiel */
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const a=b.dataset.a,v=b.dataset.v,t=+b.dataset.t;
+  if(view==='old'?!['fil','srt','ex'].includes(a):view!=='play'||!M)return;
+  const CM=view==='old'?RO:M;
+  switch(a){
+  case'vbp':vbPoint(t);break;case'vbm':vbMinus(t);break;
+  case'tab':tab=v==='sum'?'sum':'rec';break;case'fil':fil=v;break;
+  case'vt':vt=v==='stat'?'stat':'score';window.scrollTo(0,0);break;
+  case'ss':M.ss=clampInt(v,0,4,0);break;case'srt':srt=v==='bil'?'bil':'no';break;
+  case'st':{const pi=+b.dataset.i,k=b.dataset.k;if(!M.players[pi]||!CATS.some(c=>c[0]===k))return;snap();stObj(M,M.ss,pi)[k][v==='1'?1:0]++;hit='c'+pi+k;break}
+  case'op':{const k=b.dataset.k;if(k!=='ap'&&k!=='ef')return;snap();M.op[M.ss]=M.op[M.ss]||{ap:0,ef:0};M.op[M.ss][k]++;break}
+  case'sadd':{const tmp=[...M.players];if(!addPlayer(tmp,document.getElementById('sno'),document.getElementById('snm'),30,{pos:''}))return;const np=tmp.find(p=>!M.players.includes(p));snap();M.players.push(np);break}
+  case'ex':if(['txt','png','pdf','csv'].includes(v))exportAs(v,CM);return;
+  case'ack':if(M)M.ann=null;break;
+  case'undo':if(H.length){try{M=JSON.parse(H.pop())}catch(_){}}break;
+  case'new':{const goH=()=>{sv.kind=M.kind;M=null;H=[];go('svb');render()};
+    if(isSaved(M))dlg('<p><b>Neues Spiel starten?</b><br>Dieses Spiel ist im Verlauf gespeichert.</p>',[{t:'Abbrechen'},{t:'Neues Spiel',p:1,f:goH}]);
+    else dlg('<p><b>Neues Spiel starten?</b><br>Aktuelles Spiel im Verlauf speichern?</p>',[{t:'Abbrechen'},{t:'Nicht speichern',f:goH},{t:'Speichern',p:1,f:()=>{archive();goH()}}]);return}
+  default:return}
+  render()});
+document.addEventListener('change',e=>{const el=e.target;
+  if(el.dataset.exs!==undefined){EXS=el.value==='all'||/^\d+$/.test(el.value)?el.value:'all';const y=scrollY;render();scrollTo(0,y);return}
+  if((view==='tpu')&&tpChange(el))return;
+  if(el.id==='offT'){if(/^\d{2}:\d{2}$/.test(el.value)){OFS.t=el.value;offSave();render()}return}
+  if(el.dataset.tf==='name'){const tm=teamById(TE);if(tm){tm.name=el.value.trim().slice(0,24)||tm.name;saveTeams()}return}
+  if(el.dataset.tp!==undefined){const tm=teamById(TE),p=tm&&tm.players[+el.dataset.tp];if(p&&Object.prototype.hasOwnProperty.call(POS,el.value)){p.pos=el.value;saveTeams()}return}
+  const f=el.dataset.f;if(!f||view!=='svb')return;
+  if(f==='n0'||f==='n1'){sv.names[+f[1]]=el.value.trim().slice(0,24);return}
+  const lim={stw:[1,3,2],pts:[5,50,25],dec:[5,50,15]}[f];if(!lim)return;
+  sv[f]=clampInt(el.value,lim[0],lim[1],lim[2]);el.value=sv[f];
+  const k=Object.keys(VBM).find(k=>VBM[k].stw===sv.stw&&VBM[k].pts===sv.pts&&VBM[k].dec===sv.dec&&(k!=='beach'||sv.mode==='beach'));sv.mode=k||'custom';render()});
+document.addEventListener('keydown',e=>{if(e.key!=='Enter')return;const id=e.target.id,map={vno:'vbadd',vnm:'vbadd',sno:'sadd',snm:'sadd',tno:'tpadd',tpn:'tpadd',tnm:'tnew'};if(map[id]){const btn=document.querySelector(`[data-a=${map[id]}]`);if(btn)btn.click()}});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&view==='play')wake()});
+window.pzBack=()=>{const d=document.getElementById('dlg');if(d.innerHTML){d.innerHTML='';return true}
+  if(view==='play'&&M&&M.ann){M.ann=null;render();return true}
+  if(view!=='home'){goBack();render();return true}return false};
+/* App startet immer am Dashboard; ein laufendes Spiel wird dort zum Fortsetzen angeboten */
+render();
+try{if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude|anthropic/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(_){}
+}
+</script>
+</body>
+</html>
