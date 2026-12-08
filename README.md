@@ -1,6 +1,6 @@
 # Volleyball Coaching
 
-Volleyball-App für Trainerinnen und Trainer: Punkte zählen, Spielerstatistik, Kader, Regelkunde, Aufgaben der Offiziellen, Taktikboard und Trainingsplanung. Läuft als Android-App (APK) und als Web-App (GitHub Pages). Alle Daten bleiben auf dem Gerät – kein Konto, kein Tracking, keine Werbung, keine externen Schriften.
+Volleyball-App für Trainerinnen und Trainer: Punkte zählen, Spielerstatistik, Kader, Regelkunde, Aufgaben der Offiziellen, Taktikboard, Trainingsplanung und Zuspieler-Analyse. Läuft als Android-App (APK) und als Web-App (GitHub Pages). Alle Daten bleiben auf dem Gerät – kein Konto, kein Tracking, keine Werbung, keine externen Schriften.
 
 **Kurzbeschreibung fürs Repository:**
 Volleyball-App für Trainer: Punkte zählen, Spielerstatistik, Kader, Regelkunde, Offizielle, Taktikboard und Trainingsplanung – offline, ohne Konto.
@@ -18,6 +18,7 @@ Volleyball-App für Trainer: Punkte zählen, Spielerstatistik, Kader, Regelkunde
 | **Offizielle** | Zeitplan vor dem Spiel ab Anpfiffzeit (Standard/Bundesliga) · Aufgaben von 1. SR, 2. SR, Schreiber, Linienrichter, Coach und Team |
 | **Taktikboard** | 3 gg 3, 4 gg 4, 6 gg 6 · Spieler und Ball verschieben, Laufwege zeichnen · 5:1-Annahme im Dreierriegel (Z1–Z2), 4 Abwehrvarianten mit Libero auf Pos. 5, Spielsituationen · Kurzüberblick Spielsysteme |
 | **Trainingsplanung** | Zielgruppe nach Altersklasse und Niveau · 54 Übungen in 10 Kategorien mit Suche und Filter · Einheit mit Phasen, Minuten, Notizen und Zeitsumme · Als Vorlage duplizieren · Eigene Übungen mit Skizze vom Taktikboard · Teilen per WhatsApp |
+| **Zuspieler-Analyse** | Setter Distribution für Gegner oder eigenes Team, im Match oder Training · Pro Aktion 2 Taps: Annahme (# + − = Abwehr) und Angreifer · Feld in Angriffsformation nach dem Positionswechsel, umschaltbar auf Grundaufstellung · Rotation, Wechsel, Satz, „Eng ab 20“ · Auswertung nach Rotation und Annahmequalität, Angreifer mit Punkt/Fehler/Effizienz · Export WhatsApp, Bild, PDF, CSV |
 | **Backup** | Alle Daten als JSON-Datei sichern und auf einem anderen Gerät einspielen, mit Prüfung und Bestätigung |
 
 ## Installation
@@ -40,6 +41,7 @@ Alle Daten liegen ausschließlich im lokalen Speicher des Browsers bzw. der App.
   - „Volleyball Skills & Drills“ (OHSVCA)
   - ÜL-Unterlagen Volleyball (u. a. M. Plessl)
 - **Taktikboard-Formationen (5-1):** neu gezeichnet nach Swiss Volley, „Volleyball für Kinder“.
+- **Zuspieler-Analyse:** Methode „Setter Distribution“ und Annahmeskala wie in den Scouting-Programmen Data Volley und VolleyStation, für die Erfassung durch eine Person vereinfacht.
 - Die App ist kein offizielles Angebot von ÖVV, NÖVV oder DiSK.
 
 ## Haftung

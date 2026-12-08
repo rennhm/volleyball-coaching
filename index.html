@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-title" content="Volleyball Coaching">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>Volleyball Coaching</title>
-<meta name="claude:search" content="Volleyball-App für Trainer: Punkte zählen, Spielerstatistik je Satz erfassen, Regelkunde, Aufgaben der Offiziellen mit Zeitplan vor dem Spiel und ein Taktikboard mit Standardsituationen. Startet mit einem Dashboard aus großen Kacheln in Anthrazit, Cyan und Koralle. Auch Scoreboard, Scouting-Bogen, Schiedsrichter-Checkliste.">
+<meta name="claude:search" content="Volleyball-App für Trainer: Punkte zählen, Spielerstatistik je Satz erfassen, Regelkunde, Aufgaben der Offiziellen mit Zeitplan vor dem Spiel und ein Taktikboard mit Standardsituationen. Startet mit einem Dashboard aus großen Kacheln in Anthrazit, Cyan und Koralle. Auch Scoreboard, Scouting-Bogen, Schiedsrichter-Checkliste, Zuspieler-Analyse (Scouting der Zuspielverteilung).">
 <style>
 /* VOICE: sachlich, schnell, am Spielfeldrand mit einer Hand bedienbar
    IDEA: Anzeigetafel + Trainermappe in der Halle – Dashboard aus Kacheln, darunter Werkzeuge
@@ -202,6 +202,22 @@ input,select{font-size:16px;min-height:44px;padding:0 12px;border:1px solid var(
 @media (max-width:420px){.it{grid-template-columns:minmax(0,1fr) 56px}.itb{grid-column:1/-1;justify-content:flex-end}}
 .src{font-size:12px;color:var(--mut);margin-top:16px;line-height:1.5}.src a{color:inherit}
 .info p{line-height:1.55}.info h3{font-size:18px;margin:22px 0 6px}
+.zbar{display:grid;grid-template-columns:48px minmax(0,1fr) 48px auto auto;gap:6px;align-items:center;margin-top:12px}.zbar>b{text-align:center;font:800 18px var(--fd)}.zbar b small,.zbar .zs small{display:block;font:500 11px system-ui;color:var(--mut)}.zbar>button{padding:0;font-size:22px}.zbar .zs{font:700 14px var(--fd);padding:0 10px;line-height:1.1;border:2px solid transparent}.zbar .zs.on{border-color:var(--b);color:var(--b)}
+.zq{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:10px}.zq button{min-height:58px;padding:0;line-height:1.05;border:3px solid transparent}.zq b{display:block;font:800 24px var(--fd)}.zq small{font:500 11px system-ui;color:var(--mut)}
+.zq .qp b,.zq .qg b{color:var(--ok)}.zq .qm b{color:var(--b)}.zq .qe b{color:var(--b)}.zq .qt b{font-size:18px}.zq button.on{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 20%,var(--card))}
+.zcourt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:10px;padding:8px;border-radius:14px;background:#e8c59a}.znet{grid-column:1/-1;background:#10223a;color:#fff;text-align:center;font:700 11px system-ui;letter-spacing:.2em;border-radius:4px;padding:2px 0;text-transform:uppercase}
+.zp{min-height:84px;background:#fff;color:#10223a;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1;box-shadow:0 1px 2px rgba(0,0,0,.2)}.zp b{font:800 30px var(--fd)}.zp small{font:600 11px system-ui;color:#5b6b80;margin-top:4px}.zp.f{background:#0288d1;color:#fff}.zp.f small{color:#d7eefc}.zp.z{background:#1e2123;color:#ffd23f}.zp.z small{color:#ffd23f}.zp:active{transform:scale(.97)}.zcourt.sw .zp{opacity:.5}
+.zres{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px;padding:8px 10px;border-radius:12px;background:var(--card);font-size:14px}.zres span{flex:1 1 100%}.zres div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;flex:1}.zres button{background:var(--bg);border:2px solid var(--line);font-size:14px}.zres .xk.on{border-color:var(--ok);color:var(--ok)}.zres .xe.on{border-color:var(--b);color:var(--b)}.zres .xi.on{border-color:var(--acc)}
+.zlive{margin-top:10px;padding:10px 12px;border-radius:12px;border-left:5px solid var(--acc);background:color-mix(in srgb,var(--acc) 10%,var(--card));font-size:14px;line-height:1.45}.zlive .hint{margin:0}
+.zview{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:13px;color:var(--mut)}.zview span{flex:1}.zview button{flex:none;min-height:36px;font-size:13px;padding:0 10px}
+.zlu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}.zlu label{display:grid;gap:4px}.zlu select{padding:0 6px}
+.zlog{display:flex;align-items:center;gap:6px;padding:6px 0;border-bottom:1px solid var(--line);font-size:14px}.zlog span{flex:1}.zlog button{flex:0 0 40px;min-height:36px;padding:0;background:transparent;color:var(--mut);font-size:20px}
+.zm{display:grid;gap:4px}.zmr{display:grid;grid-template-columns:70px repeat(5,minmax(0,1fr));gap:4px}.zmh{font-size:12px;font-weight:600;color:var(--mut);text-align:center}
+.zml{display:flex;flex-direction:column;justify-content:center;line-height:1.1}.zml b{font:800 16px var(--fd)}.zml small{font-size:11px;color:var(--mut)}
+.zmc{border-radius:8px;min-height:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1;background:var(--card)}.zmc b{font:800 17px var(--fd);font-variant-numeric:tabular-nums}.zmc small{font-size:11px;color:var(--ink);opacity:.75}
+.zpl{display:grid;gap:0}.zplh,.zplr{display:grid;grid-template-columns:minmax(0,1fr) 62px 52px 52px 56px;gap:4px;align-items:center}.zplh{font-size:12px;color:var(--mut);font-weight:600;text-align:right;border-bottom:1px solid var(--line);padding-bottom:4px}.zplh span:first-child{text-align:left}
+.zplr{padding:8px 0;border-bottom:1px solid var(--line)}.zplr>span:first-child small{display:block;font-size:12px;color:var(--mut)}.zplr .num{text-align:right;font:800 18px var(--fd)}.zplr .num small{display:block;font:500 11px system-ui;color:var(--mut)}
+@media (max-width:380px){.zbar{grid-template-columns:44px minmax(0,1fr) 44px}.zbar .zs{grid-row:2}.zmr{grid-template-columns:56px repeat(5,minmax(0,1fr))}}
 </style>
 <header class="top"><button id="backBtn" data-a="back" hidden aria-label="Zurück"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg><span id="backLbl">Zurück</span></button><h1 id="ttl">Volleyball Coaching</h1><button id="homeBtn" data-a="home" hidden aria-label="Dashboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></button></header>
 <main class="wrap" id="app"></main>
@@ -211,7 +227,7 @@ input,select{font-size:16px;min-height:44px;padding:0 12px;border:1px solid var(
 
 <script>
 {
-const VERSION='3.0 · Dez 2026';
+const VERSION='3.1.1 · Dez 2026';
 const app=document.getElementById('app'),bar=document.getElementById('bar');
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
@@ -572,7 +588,8 @@ function cbSVG(c=CB,live=true){const[vx,vy,vw,vh]=VB;
   </svg>`}
 function viewHub(){return `<div class="hub">
   <button class="tile t6" data-a="coach"><svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="2.5"><rect x="8" y="4" width="32" height="40" rx="3"/><path d="M8 24h32"/><circle cx="18" cy="14" r="3" fill="#fff"/><circle cx="30" cy="34" r="3" fill="#fff"/><path d="M20 16l8 14" stroke-dasharray="3 3"/></svg><b>Taktikboard</b>Aufstellungen, Laufwege, Standardsituationen und Spielsysteme</button>
-  <button class="tile t3" data-a="tp"><svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="2.5"><rect x="8" y="8" width="32" height="34" rx="3"/><path d="M8 16h32M16 4v8M32 4v8M14 24h8M14 32h14"/></svg><b>Trainingsplanung</b>Übungsbibliothek und Trainingseinheiten planen</button></div>`}
+  <button class="tile t3" data-a="tp"><svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="2.5"><rect x="8" y="8" width="32" height="34" rx="3"/><path d="M8 16h32M16 4v8M32 4v8M14 24h8M14 32h14"/></svg><b>Trainingsplanung</b>Übungsbibliothek und Trainingseinheiten planen</button>
+  <button class="tile t2" data-a="zahub"><svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="2.5"><rect x="6" y="6" width="36" height="36" rx="3"/><path d="M6 18h36"/><circle cx="24" cy="30" r="3" fill="#fff"/><path d="M24 27L12 12M24 27l0-15M24 27L36 12" stroke-dasharray="3 3"/></svg><b>Zuspieler-Analyse</b>Wen bevorzugt der Zuspieler? Verteilung je Rotation und Annahme</button></div>`}
 const preKey=()=>'vb'+CB.n;
 function viewCoach(){
   return `<div class="cbl"><div class="cbmain">
@@ -843,7 +860,7 @@ function viewRules(){
 
 
 /* ---------- Datensicherung: alle lokalen Daten als JSON exportieren / mit Prüfung importieren ---------- */
-const BK_KEYS=['pz.state','pz.hist','vbc.teams','vbc.off','vbc.coach','vbc.tp'];
+const BK_KEYS=['pz.state','pz.hist','vbc.teams','vbc.off','vbc.coach','vbc.tp','vbc.za'];
 const isInt=v=>Number.isInteger(v)&&v>=0&&v<=999;
 function normGame(m){if(!m||typeof m!=='object'||m.sport!=='vb')return null;
   if(!Array.isArray(m.names)||m.names.length!==2||!Array.isArray(m.sets)||!Array.isArray(m.cur)||m.cur.length!==2||!m.cur.every(isInt))return null;
@@ -866,6 +883,8 @@ function bkCheck(o){if(!o||typeof o!=='object'||o.app!=='volleyball-coaching'||!
   if(d['vbc.tp']!=null){const t=d['vbc.tp'];if(typeof t!=='object')throw new Error('Trainingsplanung ungültig.');
     out['vbc.tp']={prof:t.prof&&okAge(t.prof.age)&&okLvl(t.prof.lvl)?{age:t.prof.age,lvl:+t.prof.lvl}:null,units:(Array.isArray(t.units)?t.units:[]).map(normUnit).filter(Boolean).slice(0,100),own:(Array.isArray(t.own)?t.own:[]).map(normEx).filter(Boolean).slice(0,200)};
     cnt.u=out['vbc.tp'].units.length;cnt.x=out['vbc.tp'].own.length}
+  if(d['vbc.za']!=null){const z=d['vbc.za'];if(!z||typeof z!=='object'||!Array.isArray(z.list))throw new Error('Zuspieler-Analysen ungültig.');
+    out['vbc.za']={list:z.list.map(normZAa).filter(Boolean).slice(0,ZAMAX)};cnt.z=out['vbc.za'].list.length}
   if(d['vbc.coach']!=null&&cbOk(d['vbc.coach']))out['vbc.coach']=d['vbc.coach'];
   if(d['vbc.off']!=null&&typeof d['vbc.off']==='object')out['vbc.off']={t:/^\d{2}:\d{2}$/.test(d['vbc.off'].t)?d['vbc.off'].t:'19:00',bl:!!d['vbc.off'].bl};
   if(!Object.keys(out).length)throw new Error('Die Datei enthält keine Daten.');return{out,cnt,ts:typeof o.ts==='number'?o.ts:null}}
@@ -875,7 +894,7 @@ function bkExport(){const data={};BK_KEYS.forEach(k=>{const v=LS.get(k,null);if(
 function bkImport(file){if(!file)return;if(file.size>5*1024*1024){toast('Datei zu groß (max. 5 MB)');return}
   const rd=new FileReader();rd.onerror=()=>toast('Datei konnte nicht gelesen werden');
   rd.onload=()=>{let r;try{r=bkCheck(JSON.parse(String(rd.result)))}catch(e){dlg(`<p><b>Import nicht möglich</b><br>${esc(e&&e.message&&!/JSON/.test(e.message)?e.message:'Die Datei ist kein gültiges Backup.')}</p>`,[{t:'OK'}]);return}
-    const c=r.cnt,pl=(n,a,b)=>n+' '+(n===1?a:b),L=[c.t!=null&&pl(c.t,'Team','Teams'),c.h!=null&&pl(c.h,'gespeichertes Spiel','gespeicherte Spiele'),c.m&&'1 laufendes Spiel',c.u!=null&&pl(c.u,'Trainingseinheit','Trainingseinheiten'),c.x!=null&&pl(c.x,'eigene Übung','eigene Übungen')].filter(Boolean);
+    const c=r.cnt,pl=(n,a,b)=>n+' '+(n===1?a:b),L=[c.t!=null&&pl(c.t,'Team','Teams'),c.h!=null&&pl(c.h,'gespeichertes Spiel','gespeicherte Spiele'),c.m&&'1 laufendes Spiel',c.u!=null&&pl(c.u,'Trainingseinheit','Trainingseinheiten'),c.x!=null&&pl(c.x,'eigene Übung','eigene Übungen'),c.z!=null&&pl(c.z,'Zuspieler-Analyse','Zuspieler-Analysen')].filter(Boolean);
     dlg(`<p><b>Backup einspielen?</b><br>${r.ts?'Vom '+esc(fmtD(r.ts))+'. ':''}Enthält: ${esc(L.join(', ')||'Einstellungen')}.<br><span class="hint">Die aktuellen Daten auf diesem Gerät werden dabei ersetzt. Tipp: vorher selbst ein Backup erstellen.</span></p>`,
      [{t:'Abbrechen'},{t:'Ersetzen',p:1,f:()=>{Object.entries(r.out).forEach(([k,v])=>LS.set(k,v));toast('Backup eingespielt – App wird neu geladen');setTimeout(()=>location.reload(),900)}}])};
   rd.readAsText(file)}
@@ -883,14 +902,186 @@ document.addEventListener('change',e=>{if(e.target.id==='bkfile'){bkImport(e.tar
 
 /* ---------- Info & Quellen ---------- */
 function viewInfo(){return `<div class="info"><div class="exbox"><div class="exhd"><b>Datensicherung</b></div>
-  <p class="hint" style="margin:6px 0 10px">Sichert Kader, gespeicherte Spiele, laufendes Spiel, Trainingseinheiten, eigene Übungen, Taktikboard und Einstellungen in einer Datei. Auf einem anderen Gerät wieder einspielen, um umzuziehen.</p>
+  <p class="hint" style="margin:6px 0 10px">Sichert Kader, gespeicherte Spiele, laufendes Spiel, Trainingseinheiten, eigene Übungen, Zuspieler-Analysen, Taktikboard und Einstellungen in einer Datei. Auf einem anderen Gerät wieder einspielen, um umzuziehen.</p>
   <div class="grid2"><button data-a="bkexp" style="background:var(--acc);color:var(--acc-ink)">Backup erstellen</button><button data-a="bkimp">Backup einspielen</button></div>
-  <input type="file" id="bkfile" accept=".json,application/json" hidden></div><h3>Volleyball Coaching</h3><p>Version ${esc(VERSION)}. Hilfsmittel für Trainer: Spielstand, Spielerstatistik, Kader, Regelkunde, Aufgaben der Offiziellen, Taktikboard und Trainingsplanung.</p>
-  <h3>Datenschutz</h3><p>Alle Daten (Spiele, Kader, Taktikboard, Anpfiffzeit, Trainingspläne, eigene Übungen) bleiben ausschließlich auf diesem Gerät. Keine Anmeldung, kein Tracking, keine Werbung, keine externen Schriften. Geteilt wird nur, was du selbst über „Teilen“ oder WhatsApp versendest.</p>
+  <input type="file" id="bkfile" accept=".json,application/json" hidden></div><h3>Volleyball Coaching</h3><p>Version ${esc(VERSION)}. Hilfsmittel für Trainer: Spielstand, Spielerstatistik, Kader, Regelkunde, Aufgaben der Offiziellen, Taktikboard, Trainingsplanung und Zuspieler-Analyse.</p>
+  <h3>Datenschutz</h3><p>Alle Daten (Spiele, Kader, Taktikboard, Anpfiffzeit, Trainingspläne, eigene Übungen, Zuspieler-Analysen) bleiben ausschließlich auf diesem Gerät. Keine Anmeldung, kein Tracking, keine Werbung, keine externen Schriften. Geteilt wird nur, was du selbst über „Teilen“ oder WhatsApp versendest.</p>
   <h3>Quellen</h3><p>Regelkunde: Kurzfassung in eigenen Worten nach den FIVB-Volleyballregeln 2025–2028 und den NÖVV-Bestimmungen 2026.</p>
   <p>Offizielle & Spielvorbereitung: zusammengefasst und bearbeitet nach <a href="https://disk.eduloop.de/loop/DiSK_-_Digitaler_Schiedsrichterkurs" target="_blank" rel="noopener noreferrer">DiSK – Digitaler Schiedsrichterkurs</a> von Gernot Schirmbacher, lizenziert unter <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.de" target="_blank" rel="noopener noreferrer">CC BY-NC-SA 4.0</a>. Dieser Abschnitt der App wird unter derselben Lizenz weitergegeben und nicht kommerziell genutzt. Kein offizielles Angebot von DiSK, ÖVV oder NÖVV.</p>
   <p>Trainingsplanung: Übungen in eigenen Worten zusammengefasst nach mobilepraxis „Volleyball“ (BASPO), Swiss-Volley-Praxisbeilage 2/2011, Koordinationsleiter-Drills (volleyballkompass.de), „Volleyball Skills &amp; Drills“ (OHSVCA), ÜL-Unterlagen Volleyball (u. a. M. Plessl) und allgemeiner Trainingspraxis; keine Abbildungen übernommen. Taktikboard-Formationen 5-1 neu gezeichnet nach Swiss Volley, „Volleyball für Kinder“.</p>
+  <p>Zuspieler-Analyse: Methode „Setter Distribution“ und Annahmeskala (# + ! − / =) wie in den Scouting-Programmen Data Volley und VolleyStation, für die Erfassung durch eine Person vereinfacht.</p>
   <h3>Haftung</h3><p>Angaben ohne Gewähr. Verbindlich sind Regelwerk, Ausschreibung und Vorgaben des jeweiligen Verbands.</p></div>`}
+
+/* ---------- Zuspieler-Analyse (Setter Distribution): Annahme → Angreifer je Rotation, nur lokal ----------
+   Methode wie Data Volley/VolleyStation, vereinfacht für eine Person: je Angriffsaufbau Annahmequalität + Angreifer (2 Taps),
+   Ergebnis optional. Rotation = Position des Zuspielers (Z auf I–VI). Kategorie: vorne nach Funktion (Außen/Mitte/Diagonal),
+   hinten = Hinterfeldangriff, Tipp auf den Z = 2. Ball. */
+const ZAQ=[['#','Perfekt','#'],['+','Gut','+'],['-','Schlecht','−'],['=','Fehler','='],['T','Abwehr','Abw.']];
+const ZAQL={'#':'Perfekt (#)','+':'Gut (+)','-':'Schlecht (−)','=':'Annahmefehler','T':'Abwehr/Übergang','':'ohne Bewertung'};
+const ZAR={Z:'Zuspiel',A:'Außen',M:'Mitte',D:'Diagonal'};
+const ZAC=[['A','Außen'],['M','Mitte'],['D','Diag.'],['H','Hinten'],['Z','2. Ball']];
+const ZACL={A:'Außen',M:'Mitte',D:'Diagonal',H:'Hinterfeld',Z:'2. Ball Z'};
+const RN=['I','II','III','IV','V','VI'];
+const ZAMAX=30,ZAACT=1500;
+const zaLu0=()=>[['','Z'],['','A'],['','M'],['','D'],['','A'],['','M']].map(([no,r])=>({no,r}));
+function normZAa(a){if(!a||typeof a!=='object'||!Array.isArray(a.lu)||a.lu.length!==6)return null;
+  const lu=a.lu.map(p=>({no:/^\d{1,2}$/.test(String(p&&p.no))?String(+p.no):'',r:Object.prototype.hasOwnProperty.call(ZAR,p&&p.r)?p.r:'A'}));
+  const acts=(Array.isArray(a.acts)?a.acts:[]).slice(-ZAACT).map(x=>x&&typeof x==='object'?{s:clampInt(x.s,1,5,1),r:clampInt(x.r,0,6,0),q:ZAQL[x.q]!=null?x.q:'',n:/^\d{1,2}$/.test(String(x.n))?String(+x.n):'',c:ZACL[x.c]?x.c:'',x:['k','i','e'].includes(x.x)?x.x:'i',t:x.t?1:0}:null).filter(Boolean);
+  return{id:str(a.id,24)||uid(),ts:typeof a.ts==='number'?a.ts:Date.now(),side:a.side==='own'?'own':'opp',ctx:a.ctx==='train'?'train':'match',name:str(a.name,24)||'Analyse',teamId:a.teamId?str(a.teamId,24):null,lu,set:clampInt(a.set,1,5,1),tight:!!a.tight,acts}}
+let ZA=LS.get('vbc.za',null);if(!ZA||typeof ZA!=='object'||!Array.isArray(ZA.list))ZA={list:[]};ZA.list=ZA.list.map(normZAa).filter(Boolean).slice(0,ZAMAX);
+const zaSave=()=>LS.set('vbc.za',ZA);
+let ZAid=null,ZAtab='rec',ZAq=null,ZAH=[],ZAf={s:'all',t:false},ZAsw=false,ZAv=LS.get('vbc.zav','att')==='base'?'base':'att';
+/* Angriffsformation nach dem Positionswechsel: Anzeige-Zellen [IV,III,II,V,VI,I] → Index in a.lu.
+   Vorne: Außen IV, Mitte III, Diagonal bzw. Z II. Hinten: Mitte/Libero V, Außen VI (Pipe), Diagonal bzw. Z I. */
+function zaForm(a){if(ZAv==='base')return[3,2,1,4,5,0];const cells=Array(6).fill(-1);
+  const place=(idx,pref,off)=>{const rest=[];idx.forEach(i=>{const c=off+pref[a.lu[i].r];if(pref[a.lu[i].r]!=null&&cells[c]<0)cells[c]=i;else rest.push(i)});
+    rest.forEach(i=>{const c=[0,1,2].map(x=>x+off).find(x=>cells[x]<0);cells[c]=i})};
+  place([3,2,1],{A:0,M:1,D:2,Z:2},0);place([4,5,0],{M:0,A:1,D:2,Z:2},3);return cells}
+let zs={side:'opp',ctx:'match',name:'',teamId:null,lu:zaLu0()};
+const zaCur=()=>ZA.list.find(a=>a.id===ZAid);
+const zaRot=a=>a.lu.findIndex(p=>p.r==='Z')+1;
+const zaSnap=a=>{ZAH.push(JSON.stringify(a));if(ZAH.length>100)ZAH.shift()};
+const zaName=(a,no)=>{if(!no)return '';const t=a.side==='own'&&a.teamId&&teamById(a.teamId),p=t&&t.players.find(x=>String(x.no)===String(no));return '#'+no+(p&&p.name?' '+p.name:'')};
+const zaCell=(k,p,front)=>p.r==='Z'?'Z (2. Ball)':!front?(ZAv==='att'&&k===4?'Hinten · Pipe':'Hinten'):ZAR[p.r];
+const zaRotL=r=>r?'Z auf '+RN[r-1]:'ohne Z';
+const pct=(n,d)=>d?Math.round(100*n/d):0;
+const ZAX={k:'Punkt',i:'im Spiel',e:'Fehler/Block'};
+
+/* Auswertung */
+const zaAtt=(a,f)=>a.acts.filter(x=>x.c&&(f.s==='all'||x.s===+f.s)&&(!f.t||x.t));
+function zaDist(L){const o={n:L.length,c:{},top:{}};ZAC.forEach(([k])=>{o.c[k]=0;o.top[k]={}});
+  L.forEach(x=>{o.c[x.c]++;if(x.n)o.top[x.c][x.n]=(o.top[x.c][x.n]||0)+1});
+  ZAC.forEach(([k])=>{const e=Object.entries(o.top[k]).sort((p,q)=>q[1]-p[1]);o.top[k]=e.length?e[0][0]:''});return o}
+function zaPlayers(L){const m={};L.forEach(x=>{const k=x.c==='Z'?'Z':x.n||'?';const o=m[k]=m[k]||{k,no:x.c==='Z'?'':x.n,n:0,kk:0,e:0,c:{}};o.n++;if(x.x==='k')o.kk++;if(x.x==='e')o.e++;o.c[x.c]=(o.c[x.c]||0)+1});
+  return Object.values(m).sort((p,q)=>q.n-p.n)}
+const heat=p=>`background:color-mix(in srgb,var(--acc) ${Math.round(p*0.75)}%,var(--card))`;
+function zaRow(lbl,sub,d,a){return `<div class="zmr"><div class="zml"><b>${esc(lbl)}</b><small>${esc(sub)}</small></div>${ZAC.map(([k])=>{const p=pct(d.c[k],d.n);
+  return `<div class="zmc" style="${d.n?heat(p):''}">${d.n?`<b>${p}%</b><small>${d.c[k]?esc(k==='Z'?'Z':d.top[k]?'#'+d.top[k]:''):''}</small>`:'<small>–</small>'}</div>`}).join('')}</div>`}
+const zaHead=()=>`<div class="zmr zmh"><span></span>${ZAC.map(([,l])=>`<span>${l}</span>`).join('')}</div>`;
+function zaSummary(a,f){const L=zaAtt(a,f);
+  const byR=[1,2,3,4,5,6].map(r=>[r,zaDist(L.filter(x=>x.r===r))]),byQ=['#','+','-','T'].map(q=>[q,zaDist(L.filter(x=>x.q===q))]);
+  const recv=a.acts.filter(x=>(f.s==='all'||x.s===+f.s)&&(!f.t||x.t)&&x.q&&x.q!=='T'),rc={};recv.forEach(x=>rc[x.q]=(rc[x.q]||0)+1);
+  return{L,all:zaDist(L),byR,byQ,pl:zaPlayers(L),recv:recv.length,rc}}
+function zaLive(a){const r=zaRot(a),L=a.acts.filter(x=>x.c&&x.r===r),d=zaDist(L),bad=zaDist(L.filter(x=>x.q==='-'));
+  const line=d=>ZAC.filter(([k])=>d.c[k]).sort((p,q)=>d.c[q[0]]-d.c[p[0]]).map(([k,l])=>`${l} ${pct(d.c[k],d.n)}%${k!=='Z'&&d.top[k]?' (#'+d.top[k]+')':''}`).join(' · ');
+  return `<div class="zlive"><b>${esc(zaRotL(r))}</b> · ${d.n} Angriffe${d.n?'<br>'+esc(line(d)):''}${bad.n?`<br><span class="hint">Bei schlechter Annahme (${bad.n}): ${esc(line(bad))}</span>`:''}</div>`}
+
+/* Ansichten */
+function viewZA(){const L=[...ZA.list].sort((p,q)=>q.ts-p.ts);
+  return `<button class="cta" style="margin-top:16px" data-a="zanew">+ Neue Analyse</button>
+  <div class="sec"><h2>Gespeicherte Analysen (${L.length}/${ZAMAX})</h2>${L.map(a=>`<div class="hrow"><button class="hopen" data-a="zaopen" data-v="${esc(a.id)}"><b>${esc(a.name)}</b><span>${a.side==='own'?'Eigener Z':'Gegner-Z'} · ${a.ctx==='train'?'Training':'Match'} · ${a.acts.filter(x=>x.c).length} Angriffe</span><small>${esc(fmtD(a.ts))}</small></button><button class="hdel" data-a="zadel" data-v="${esc(a.id)}" aria-label="Analyse löschen">×</button></div>`).join('')||'<p class="hint">Noch keine Analyse.</p>'}</div>
+  <p class="hint" style="margin-top:16px">Methode „Setter Distribution“ wie in Data Volley/VolleyStation, vereinfacht für eine Person: je Angriffsaufbau Annahmequalität und Angreifer antippen. Daraus ergibt sich, wen der Zuspieler je Rotation und Annahme bevorzugt. Gegner nur mit Rückennummern, alles bleibt auf diesem Gerät.</p>`}
+function zaLuEd(lu,key){const ord=[3,2,1,4,5,0];/* Feldansicht: vorne IV III II, hinten V VI I */
+  return `<div class="zlu">${ord.map(i=>`<label><span class="lbl">Pos. ${RN[i]}</span><input type="number" inputmode="numeric" min="0" max="99" placeholder="Nr." data-${key}n="${i}" value="${esc(lu[i].no)}"><select data-${key}r="${i}" aria-label="Funktion Pos. ${RN[i]}">${Object.entries(ZAR).map(([k,l])=>`<option value="${k}" ${lu[i].r===k?'selected':''}>${l}</option>`).join('')}</select></label>`).join('')}</div>`}
+function viewZAS(){
+  return `<div class="sec"><h2>Welcher Zuspieler?</h2><div class="chips"><button class="chip ${zs.side==='opp'?'on':''}" data-a="zaside" data-v="opp">Gegner</button><button class="chip ${zs.side==='own'?'on':''}" data-a="zaside" data-v="own">Eigenes Team</button></div></div>
+  <div class="sec"><h2>Anlass</h2><div class="chips"><button class="chip ${zs.ctx==='match'?'on':''}" data-a="zactx" data-v="match">Match</button><button class="chip ${zs.ctx==='train'?'on':''}" data-a="zactx" data-v="train">Training</button></div></div>
+  ${zs.side==='own'&&TEAMS.length?`<div class="sec"><h2>Team aus dem Kader (für Namen und Funktionen)</h2><div class="chips"><button class="chip ${!zs.teamId?'on':''}" data-a="zateam" data-v="">Ohne</button>${TEAMS.map(t=>`<button class="chip ${zs.teamId===t.id?'on':''}" data-a="zateam" data-v="${esc(t.id)}">${esc(t.name)}</button>`).join('')}</div></div>`:''}
+  <div class="sec"><h2>Bezeichnung</h2><input data-zsname value="${esc(zs.name)}" maxlength="24" placeholder="${zs.side==='opp'?'z. B. Gegner, Runde 5':'z. B. Training Di'}" aria-label="Bezeichnung"></div>
+  <div class="sec"><h2>Startaufstellung (Netz oben)</h2>${zaLuEd(zs.lu,'zs')}<p class="hint">Rückennummer und Funktion je Position. Genau ein Spieler muss Zuspiel sein. Libero nicht eintragen: Er greift nicht an.</p></div>
+  <button class="cta" data-a="zastart">Analyse starten</button>`}
+function viewZAP(){const a=zaCur();if(!a){view='za';return viewZA()}
+  let h=`<div class="seg"><button class="${ZAtab==='rec'?'on':''}" data-a="zatab" data-v="rec">Erfassen</button><button class="${ZAtab==='sum'?'on':''}" data-a="zatab" data-v="sum">Auswertung</button></div>`;
+  return h+(ZAtab==='rec'?zaRec(a):zaSum(a))}
+function zaRec(a){const r=zaRot(a),last=a.acts[a.acts.length-1],ord=zaForm(a);
+  let h=`<div class="zbar"><button data-a="zarot" data-v="-1" aria-label="Zurückrotieren">↺</button><b>${esc(zaRotL(r))}<small>Rotation</small></b><button data-a="zarot" data-v="1" aria-label="Weiterrotieren">↻</button>
+   <button data-a="zaset" class="zs">Satz ${a.set}<small>tippen = nächster</small></button><button data-a="zatight" class="zs ${a.tight?'on':''}" aria-pressed="${a.tight}">Eng<small>ab 20</small></button></div>
+  <div class="zq">${ZAQ.map(([k,l,s])=>`<button class="${ZAq===k?'on':''} q${k==='-'?'m':k==='='?'e':k==='#'?'p':k==='+'?'g':'t'}" data-a="zaq" data-v="${esc(k)}" aria-pressed="${ZAq===k}"><b>${esc(s)}</b><small>${l}</small></button>`).join('')}</div>
+  <div class="zview"><span>${ZAv==='att'?'Angriffsformation (nach Positionswechsel)':'Grundaufstellung (Rotation)'}</span><button data-a="zaview">${ZAv==='att'?'⇄ Grundaufstellung':'⇄ Angriff'}</button></div>
+  <div class="zcourt${ZAsw?' sw':''}"><div class="znet">Netz</div>${ord.map((i,k)=>{const p=a.lu[i],front=i>=1&&i<=3;
+    return `<button class="zp${p.r==='Z'?' z':''}${front?' f':''}" data-a="zatap" data-v="${i}" ${ZAsw?'disabled':''}><b>${p.no?'#'+esc(p.no):'?'}</b><small>${ZAv==='base'?RN[i]+' · ':''}${esc(zaCell(k,p,front))}</small></button>`}).join('')}</div>`;
+  if(last&&last.c)h+=`<div class="zres"><span>Letzter: <b>${esc(last.c==='Z'?'2. Ball Z':zaName(a,last.n)||ZACL[last.c])}</b> ${esc(ZACL[last.c])}${last.q?' · '+esc(ZAQ.find(q=>q[0]===last.q)[2]):''}</span><div>${Object.entries(ZAX).map(([k,l])=>`<button class="${last.x===k?'on':''} x${k}" data-a="zax" data-v="${k}">${l}</button>`).join('')}</div></div>`;
+  else if(last&&last.q==='=')h+=`<div class="zres"><span>Letzter: <b>Annahmefehler</b> (${esc(zaRotL(last.r))})</span></div>`;
+  h+=zaLive(a);
+  h+=`<div class="row" style="margin-top:10px"><button data-a="zasw" class="${ZAsw?'on':''}" style="${ZAsw?'background:var(--acc);color:var(--acc-ink)':''}">${ZAsw?'✓ Wechsel fertig':'⇄ Wechsel / Aufstellung'}</button></div>`;
+  if(ZAsw)h+=zaLuEd(a.lu,'zp')+'<p class="hint">Änderungen gelten ab sofort. Rotation über ↺ ↻.</p>';
+  const rec=a.acts.slice(-6).reverse();
+  if(rec.length)h+=`<div class="sec"><h2>Letzte Eingaben</h2>${rec.map((x,j)=>{const i=a.acts.length-1-j;return `<div class="zlog"><span>S${x.s} · ${esc(zaRotL(x.r))} · ${esc(x.q?ZAQ.find(q=>q[0]===x.q)[2]:'–')} → <b>${esc(x.c?(x.c==='Z'?'2. Ball Z':(zaName(a,x.n)||'?')+' '+ZACL[x.c]):'Annahmefehler')}</b>${x.c?' · '+esc(ZAX[x.x]):''}${x.t?' · eng':''}</span><button data-a="zadela" data-v="${i}" aria-label="Eingabe löschen">×</button></div>`}).join('')}</div>`;
+  h+=`<p class="hint">Ablauf: Annahme antippen (# perfekt, + gut, − schlecht, = Fehler, Abw. = Angriff nach Abwehr/Freeball), dann den Angreifer. Tipp auf den Z = 2. Ball. Ergebnis optional, Standard „im Spiel“. Rotation weiterschalten, wenn das beobachtete Team rotiert. Das Feld zeigt die Angriffsformation nach dem Positionswechsel (vorne Außen links, Mitte, Diagonal bzw. Z rechts; hinten Pipe in der Mitte), umschaltbar auf die Grundaufstellung.</p>`;
+  return h}
+function zaSum(a){const f=ZAf,S=zaSummary(a,f),sets=Math.max(1,...a.acts.map(x=>x.s),a.set);
+  let h=`<div class="chips" style="margin-top:12px"><button class="chip ${f.s==='all'?'on':''}" data-a="zafs" data-v="all">Gesamt</button>${Array.from({length:sets},(_,i)=>`<button class="chip ${String(f.s)===String(i+1)?'on':''}" data-a="zafs" data-v="${i+1}">Satz ${i+1}</button>`).join('')}<button class="chip ${f.t?'on':''}" data-a="zaft">Nur eng</button></div>`;
+  if(!S.L.length)return h+'<p class="hint" style="margin-top:14px">Noch keine Angriffe erfasst.</p>'+zaExport(a);
+  h+=`<div class="sec"><h2>Verteilung gesamt (${S.all.n} Angriffe)</h2><div class="zm">${zaHead()}${zaRow('Alle','',S.all,a)}</div></div>
+  <div class="sec"><h2>Nach Rotation</h2><div class="zm">${zaHead()}${S.byR.map(([r,d])=>zaRow('Z '+RN[r-1],d.n+' Angr.',d,a)).join('')}</div></div>
+  <div class="sec"><h2>Nach Annahmequalität</h2><div class="zm">${zaHead()}${S.byQ.map(([q,d])=>zaRow(ZAQ.find(x=>x[0]===q)[2],d.n+' Angr.',d,a)).join('')}</div></div>
+  <div class="sec"><h2>Angreifer</h2><div class="zpl"><div class="zplh"><span>Spieler</span><span>Anteil</span><span>Punkt</span><span>Fehler</span><span>Eff.</span></div>
+  ${S.pl.map(p=>{const eff=p.n?Math.round(100*(p.kk-p.e)/p.n):0;return `<div class="zplr"><span><b>${esc(p.k==='Z'?'2. Ball Z':zaName(a,p.no)||'?')}</b><small>${esc(Object.entries(p.c).map(([c,n])=>ZACL[c]+' '+n).join(' · '))}</small></span><span class="num">${pct(p.n,S.all.n)}%<small>${p.n}</small></span><span class="num g">${p.kk}</span><span class="num r">${p.e}</span><span class="num ${eff>0?'pos':eff<0?'neg':''}">${eff}%</span></div>`}).join('')}</div>
+  <p class="hint">Prozent = Anteil der Zuspiele je Zeile, darunter der häufigste Angreifer. Eff. = (Punkte − Fehler) ÷ Angriffe. Hinten = Hinterfeldangriff, 2. Ball = Angriff/Finte des Z.</p></div>`;
+  if(S.recv)h+=`<div class="opp"><b>Annahme (${S.recv}):</b> ${['#','+','-','='].map(q=>`${esc(ZAQ.find(x=>x[0]===q)[2])} ${pct(S.rc[q]||0,S.recv)}%`).join(' · ')}</div>`;
+  return h+zaExport(a)}
+
+/* Export */
+function zaText(a){const f=ZAf,S=zaSummary(a,f),L=[`*Zuspieler-Analyse: ${a.name}*`,`${a.side==='own'?'Eigener Z':'Gegner-Z'} · ${a.ctx==='train'?'Training':'Match'} · ${f.s==='all'?'Gesamt':'Satz '+f.s}${f.t?' · nur eng':''} · ${S.all.n} Angriffe`,''];
+  const ln=d=>ZAC.filter(([k])=>d.c[k]).sort((p,q)=>d.c[q[0]]-d.c[p[0]]).map(([k,l])=>`${l} ${pct(d.c[k],d.n)}%${k!=='Z'&&d.top[k]?' (#'+d.top[k]+')':''}`).join(', ');
+  L.push('Gesamt: '+ln(S.all),'','*Nach Rotation*');S.byR.forEach(([r,d])=>{if(d.n)L.push(`Z ${RN[r-1]} (${d.n}): ${ln(d)}`)});
+  L.push('','*Nach Annahme*');S.byQ.forEach(([q,d])=>{if(d.n)L.push(`${ZAQL[q]} (${d.n}): ${ln(d)}`)});
+  L.push('','*Angreifer*');S.pl.forEach(p=>L.push(`${p.k==='Z'?'2. Ball Z':zaName(a,p.no)||'?'}: ${pct(p.n,S.all.n)}% (${p.n}), Punkte ${p.kk}, Fehler ${p.e}`));return L.join('\n')}
+function zaCSV(a){const q=v=>'"'+String(v).replace(/"/g,'""')+'"';const L=['Nr;Satz;Rotation;Annahme;Angreifer;Kategorie;Ergebnis;Eng'];
+  a.acts.forEach((x,i)=>L.push([i+1,x.s,x.r?'Z '+RN[x.r-1]:'',q(ZAQL[x.q]),x.c==='Z'?'Z':x.n?'#'+x.n:'',q(x.c?ZACL[x.c]:''),q(x.c?ZAX[x.x]:''),x.t?'ja':''].join(';')));return L.join('\n')}
+function zaCanvas(a){const f=ZAf,S=zaSummary(a,f),W=1080,X0=36,RH=50,rows=[['Alle',S.all],...S.byR.filter(([,d])=>d.n).map(([r,d])=>['Z '+RN[r-1],d]),null,...S.byQ.filter(([,d])=>d.n).map(([q,d])=>[ZAQ.find(x=>x[0]===q)[2]+' Annahme',d])];
+  const H=230+RH*(rows.length+1)+60+RH*(S.pl.length+1)+80;const cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');const F=(w,s)=>`${w} ${s}px system-ui, sans-serif`;c.textBaseline='middle';
+  c.fillStyle='#fff';c.fillRect(0,0,W,H);c.fillStyle='#1e2123';c.fillRect(0,0,W,150);c.fillStyle='#03a9f4';c.fillRect(0,150,W,6);
+  c.fillStyle='#fff';c.font=F(800,42);c.fillText(('Zuspieler-Analyse: '+a.name).slice(0,44),X0,58);c.font=F(500,26);c.fillText(`${a.side==='own'?'Eigener Z':'Gegner-Z'} · ${a.ctx==='train'?'Training':'Match'} · ${f.s==='all'?'Gesamt':'Satz '+f.s}${f.t?' · nur eng':''} · ${S.all.n} Angriffe`,X0,110);
+  const cw=(W-2*X0-220)/5;let y=196;c.font=F(600,22);c.fillStyle='#5b6b80';c.textAlign='center';ZAC.forEach(([,l],i)=>c.fillText(l,X0+220+cw*i+cw/2,y));y+=26;
+  rows.forEach(rw=>{if(!rw){y+=16;return}const[l,d]=rw;c.textAlign='left';c.fillStyle='#10223a';c.font=F(700,24);c.fillText(l,X0+8,y+RH/2-8);c.font=F(500,17);c.fillStyle='#5b6b80';c.fillText(d.n+' Angriffe',X0+8,y+RH/2+14);
+    ZAC.forEach(([k],i)=>{const p=pct(d.c[k],d.n),x=X0+220+cw*i;c.fillStyle=`rgba(3,169,244,${(p/100*0.85).toFixed(2)})`;c.fillRect(x+3,y+3,cw-6,RH-6);c.fillStyle='#10223a';c.textAlign='center';c.font=F(800,24);c.fillText(p+'%',x+cw/2,y+RH/2-7);
+      c.font=F(500,16);c.fillStyle='#3a4652';c.fillText(d.c[k]&&k!=='Z'&&d.top[k]?'#'+d.top[k]:'',x+cw/2,y+RH/2+15)});y+=RH});
+  y+=40;c.textAlign='left';c.fillStyle='#10223a';c.font=F(800,26);c.fillText('Angreifer',X0,y);y+=34;c.font=F(600,20);c.fillStyle='#5b6b80';[['Spieler',X0+8],['Anteil',X0+560],['Punkte',X0+700],['Fehler',X0+840]].forEach(([t,x])=>c.fillText(t,x,y));y+=10;
+  S.pl.forEach((p,i)=>{if(i%2===0){c.fillStyle='#f2f6fb';c.fillRect(X0,y,W-2*X0,RH)}const cy=y+RH/2;c.fillStyle='#10223a';c.font=F(700,24);c.fillText((p.k==='Z'?'2. Ball Z':zaName(a,p.no)||'?').slice(0,30),X0+8,cy);
+    c.font=F(600,24);c.fillText(pct(p.n,S.all.n)+'% ('+p.n+')',X0+560,cy);c.fillStyle='#11865a';c.fillText(String(p.kk),X0+700,cy);c.fillStyle='#d9443d';c.fillText(String(p.e),X0+840,cy);y+=RH});
+  c.fillStyle='#9aa7b8';c.font=F(500,20);c.fillText(new Date().toLocaleString('de-AT',{dateStyle:'short',timeStyle:'short'})+' · Volleyball Coaching',X0,H-28);return cv}
+const zaFname=(a,ext)=>{const d=new Date(),ds=d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0');return ('Zuspieler_'+a.name).normalize('NFKD').replace(/[^\w-]+/g,'_').replace(/_+/g,'_').slice(0,60)+'_'+ds+'.'+ext};
+function zaExportAs(k,a){if(k==='txt')return shareTxt(zaText(a));
+  if(k==='csv'){const csv='\ufeff'+zaCSV(a);return deliver(csv,zaFname(a,'csv'),'text/csv',()=>copyText(csv))}
+  const cv=zaCanvas(a);if(k==='pdf')return deliver(pdfBytes(cv),zaFname(a,'pdf'),'application/pdf',()=>toast('PDF-Export hier nicht möglich'));
+  cv.toBlob(bl=>{if(!bl)return toast('Bild konnte nicht erstellt werden');bl.arrayBuffer().then(ab=>deliver(new Uint8Array(ab),zaFname(a,'png'),'image/png',()=>dlg(`<div class="imgbox"><img src="${cv.toDataURL('image/png')}" alt="Zuspieler-Analyse"></div>`,[{t:'Schließen'}])))},'image/png')}
+function zaExport(a){return `<div class="exbox"><div class="exhd"><b>Exportieren</b></div><div class="exbt"><a class="wa" href="${esc(waHref(zaText(a)))}" target="_blank" rel="noopener noreferrer">WhatsApp</a><button data-a="zaex" data-v="txt">Teilen …</button><button data-a="zaex" data-v="png">Bild</button><button data-a="zaex" data-v="pdf">PDF</button><button data-a="zaex" data-v="csv">CSV</button></div><p class="hint">Export nach aktuellem Filter; CSV enthält alle Einzelaktionen.</p></div>`}
+
+/* Aktionen; Rückgabe true = erledigt */
+function zaLuOk(lu){const z=lu.filter(p=>p.r==='Z').length;if(z!==1){toast('Genau ein Spieler muss Zuspiel sein');return false}
+  const nos=lu.map(p=>p.no).filter(Boolean);if(new Set(nos).size!==nos.length){toast('Rückennummer doppelt');return false}return true}
+function zaAction(a,v){const A=zaCur();
+  switch(a){
+  case'zahub':go('za');break;
+  case'zanew':zs={side:'opp',ctx:'match',name:'',teamId:null,lu:zaLu0()};go('zas');break;
+  case'zaopen':if(!ZA.list.some(x=>x.id===v))return true;ZAid=v;ZAtab='rec';ZAq=null;ZAH=[];ZAsw=false;ZAf={s:'all',t:false};go('zap');break;
+  case'zadel':{const x=ZA.list.find(z=>z.id===v);if(!x)return true;dlg(`<p><b>Analyse löschen?</b><br>${esc(x.name)}<br><span class="hint">${esc(fmtD(x.ts))}</span></p>`,[{t:'Abbrechen'},{t:'Löschen',p:1,f:()=>{ZA.list=ZA.list.filter(z=>z.id!==x.id);zaSave();render()}}]);return true}
+  case'zaside':zs.side=v==='own'?'own':'opp';if(zs.side==='opp')zs.teamId=null;break;
+  case'zactx':zs.ctx=v==='train'?'train':'match';break;
+  case'zateam':{if(!v){zs.teamId=null;break}const t=teamById(v);if(!t)return true;zs.teamId=v;if(!zs.name)zs.name=t.name;
+    zs.lu.forEach(p=>{const q=t.players.find(x=>String(x.no)===p.no);if(q&&ZAR[q.pos])p.r=q.pos});break}
+  case'zastart':{if(!zaLuOk(zs.lu))return true;if(ZA.list.length>=ZAMAX){toast('Max. '+ZAMAX+' Analysen – bitte alte löschen');return true}
+    const x=normZAa({id:uid(),ts:Date.now(),side:zs.side,ctx:zs.ctx,name:zs.name||(zs.side==='opp'?'Gegner':'Eigenes Team'),teamId:zs.teamId,lu:zs.lu,set:1,acts:[]});ZA.list.push(x);zaSave();
+    ZAid=x.id;ZAtab='rec';ZAq=null;ZAH=[];ZAsw=false;ZAf={s:'all',t:false};view='zap';window.scrollTo(0,0);wake();break}
+  case'zatab':ZAtab=v==='sum'?'sum':'rec';break;
+  case'zafs':ZAf.s=v==='all'?'all':String(clampInt(v,1,5,1));break;
+  case'zaft':ZAf.t=!ZAf.t;break;
+  case'zaview':ZAv=ZAv==='att'?'base':'att';LS.set('vbc.zav',ZAv);break;
+  case'zaex':if(A&&['txt','png','pdf','csv'].includes(v))zaExportAs(v,A);return true;
+  default:{if(!A)return false;
+    switch(a){
+    case'zaq':{if(!ZAQL[v]||v==='')return true;if(v==='='){zaSnap(A);A.acts.push({s:A.set,r:zaRot(A),q:'=',n:'',c:'',x:'i',t:A.tight?1:0});ZAq=null;toast('Annahmefehler erfasst');break}ZAq=ZAq===v?null:v;break}
+    case'zatap':{const i=clampInt(v,0,5,-1),p=A.lu[i];if(!p||ZAsw)return true;const front=i>=1&&i<=3,c=p.r==='Z'?'Z':front?p.r:'H';
+      zaSnap(A);A.acts.push({s:A.set,r:zaRot(A),q:ZAq||'',n:p.no,c,x:'i',t:A.tight?1:0});if(A.acts.length>ZAACT)A.acts.shift();ZAq=null;break}
+    case'zax':{const l=A.acts[A.acts.length-1];if(!l||!l.c||!ZAX[v])return true;zaSnap(A);l.x=v;break}
+    case'zarot':zaSnap(A);if(v==='1')A.lu.push(A.lu.shift());else A.lu.unshift(A.lu.pop());break;
+    case'zaset':zaSnap(A);A.set=A.set>=5?1:A.set+1;toast('Satz '+A.set);break;
+    case'zatight':A.tight=!A.tight;break;
+    case'zasw':if(ZAsw&&!zaLuOk(A.lu))return true;ZAsw=!ZAsw;break;
+    case'zadela':{const i=clampInt(v,0,ZAACT,-1);if(!A.acts[i])return true;zaSnap(A);A.acts.splice(i,1);break}
+    case'zaundo':{if(!ZAH.length)return true;try{const o=normZAa(JSON.parse(ZAH.pop()));if(o){const k=ZA.list.findIndex(x=>x.id===A.id);ZA.list[k]=o}}catch(_){}break}
+    default:return false}}}
+  zaSave();render();return true}
+function zaChange(el){const d=el.dataset;let lu=null,i=-1,k='';
+  if(d.zsname!==undefined){zs.name=el.value.trim().slice(0,24);return true}
+  for(const [key,L] of [['zs',view==='zas'?zs.lu:null],['zp',view==='zap'&&zaCur()?zaCur().lu:null]]){if(!L)continue;
+    if(d[key+'n']!==undefined){lu=L;i=+d[key+'n'];k='n'}else if(d[key+'r']!==undefined){lu=L;i=+d[key+'r'];k='r'}}
+  if(!lu||!lu[i])return false;if(view==='zap')zaSnap(zaCur());
+  if(k==='n'){const n=String(el.value).trim();lu[i].no=/^\d{1,2}$/.test(n)?String(+n):'';el.value=lu[i].no;
+    if(view==='zas'&&zs.teamId){const t=teamById(zs.teamId),q=t&&t.players.find(x=>String(x.no)===lu[i].no);if(q&&ZAR[q.pos]){lu[i].r=q.pos;render()}}}
+  else if(ZAR[el.value])lu[i].r=el.value;
+  if(view==='zap'){zaSave();render()}return true}
 
 /* ---------- Dashboard ---------- */
 const IC={
@@ -904,7 +1095,7 @@ function viewHome(){let h='';
   if(M)h+=`<div class="resume"><div><b>${M.done?'Letztes Spiel':'Laufendes Spiel'}</b><br><span class="hint">${esc(M.names[0])} – ${esc(M.names[1])} · ${esc(KL[M.kind]||'')}</span></div><button data-a="resume" ${M.done?'':'style="background:var(--acc);color:var(--acc-ink)"'}>${M.done?'Ansehen':'Fortsetzen'}</button></div>`;
   h+=`<div class="dash">
   <button class="tile t1" data-a="go">${IC.both}<b>Neues Spiel</b>Scoren, Statistik oder beides</button>
-  <button class="tile t2" data-a="coachhub">${IC.coach}<b>Coaching</b>Taktikboard, Trainingsplanung</button>
+  <button class="tile t2" data-a="coachhub">${IC.coach}<b>Coaching</b>Taktikboard, Trainingsplanung, Zuspieler-Analyse</button>
   <button class="tile t4" data-a="rules">${IC.rules}<b>Regelkunde</b>FIVB 2025–2028, NÖVV</button>
   <button class="tile t5" data-a="off">${IC.off}<b>Offizielle</b>Aufgaben, Zeitplan vor dem Spiel</button>
 </div>
@@ -927,10 +1118,10 @@ function viewSetupVB(){const k=sv.kind;
   return h+`<button class="cta" data-a="startvb">Spiel starten</button>`}
 
 /* ---------- Navigation: jede Ansicht hat genau einen Elternknoten (Header-Zurück = Android-Zurück) ---------- */
-const parentOf=v=>({svb:'home',play:'home',hist:'home',old:'hist',teams:teamsFrom,team:'teams',coachhub:'home',coach:'coachhub',tp:'coachhub',tplib:TPK?'tpu':'tp',tpu:'tp',tpex:exFrom==='tpex'?'tp':exFrom,rules:'home',off:'home',info:'home'})[v]||'home';
-const TITLE={info:'Info & Backup',svb:'Neues Spiel',hist:'Verlauf',old:'Gespeichertes Spiel',teams:'Kader',team:'Team bearbeiten',coachhub:'Coaching',coach:'Taktikboard',tp:'Training',tplib:'Übungen',tpu:'Einheit',tpex:'Eigene Übung',rules:'Regelkunde',off:'Offizielle'};
-const BACKL={home:'Dashboard',tp:'Training',tplib:'Übungen',tpu:'Einheit',svb:'Spiel',hist:'Verlauf',teams:'Kader',coachhub:'Coaching'};
-function goBack(){const up=parentOf(view);if(view==='old')RO=null;if(view==='tplib'){if(TPK)TU=TPK.u;TPK=null}if(view==='tpex')TX=null;if(view==='tp'){profEdit=false;profDraft=null}if(view==='teams')teamsFrom='home';go(up)}
+const parentOf=v=>({svb:'home',play:'home',hist:'home',old:'hist',teams:teamsFrom,team:'teams',coachhub:'home',coach:'coachhub',tp:'coachhub',tplib:TPK?'tpu':'tp',tpu:'tp',tpex:exFrom==='tpex'?'tp':exFrom,rules:'home',off:'home',info:'home',za:'coachhub',zas:'za',zap:'za'})[v]||'home';
+const TITLE={info:'Info & Backup',svb:'Neues Spiel',hist:'Verlauf',old:'Gespeichertes Spiel',teams:'Kader',team:'Team bearbeiten',coachhub:'Coaching',coach:'Taktikboard',tp:'Training',tplib:'Übungen',tpu:'Einheit',tpex:'Eigene Übung',rules:'Regelkunde',off:'Offizielle',za:'Zuspieler',zas:'Neue Analyse',zap:'Zuspieler'};
+const BACKL={home:'Dashboard',tp:'Training',tplib:'Übungen',tpu:'Einheit',svb:'Spiel',hist:'Verlauf',teams:'Kader',coachhub:'Coaching',za:'Analysen'};
+function goBack(){const up=parentOf(view);if(view==='old')RO=null;if(view==='tplib'){if(TPK)TU=TPK.u;TPK=null}if(view==='tpex')TX=null;if(view==='tp'){profEdit=false;profDraft=null}if(view==='teams')teamsFrom='home';if(view==='zap')ZAsw=false;go(up)}
 function header(){const home=view==='home',up=parentOf(view);
   document.getElementById('ttl').innerHTML=home?'Volleyball Coaching':`<small>Volleyball Coaching</small>${esc(view==='play'&&M?KL[M.kind]||'Spiel':TITLE[view]||'')}`;
   document.getElementById('backBtn').hidden=home;document.getElementById('backLbl').textContent=BACKL[up]||'Zurück';
@@ -943,13 +1134,15 @@ function render(){let h='';
   else if(view==='hist')h=viewHist();else if(view==='teams')h=viewTeams();else if(view==='team')h=viewTeam();
   else if(view==='coachhub')h=viewHub();else if(view==='coach')h=viewCoach();
   else if(view==='tp')h=viewTP();else if(view==='tplib')h=viewLib();else if(view==='tpu')h=viewUnit();else if(view==='tpex')h=viewExEd();else if(view==='rules')h=viewRules();
+  else if(view==='za')h=viewZA();else if(view==='zas')h=viewZAS();else if(view==='zap')h=viewZAP();
   else if(view==='off')h=viewOff();else if(view==='info')h=viewInfo();else if(view==='old'&&RO)h=viewOld();
   else if(M)h=viewVB();else{view='home';h=viewHome()}
   app.innerHTML=h;app.classList.toggle('wide',view==='coach');header();
   {const tb=document.querySelector('.top');if(tb)document.documentElement.style.setProperty('--hh',tb.offsetHeight+'px')}
   if(view==='play'&&M&&M.ann){const n=M.ann;app.insertAdjacentHTML('beforeend',`<div class="ov" role="dialog" aria-modal="true"><div class="${n.t?'B':'A'}"><h2>${esc(n.h)}</h2><div class="sc">${esc(n.sc)}</div><p>${esc(n.p)}</p><button data-a="ack">${esc(n.b)}</button></div></div>`)}
   if(hit){const el=document.getElementById(hit);if(el){el.classList.remove('hit');void el.offsetWidth;el.classList.add('hit')}hit=null}
-  bar.hidden=view!=='play';
+  bar.hidden=view!=='play'&&view!=='zap';
+  if(view==='zap')bar.innerHTML=`<button data-a="zaundo" ${ZAH.length?'':'disabled'}>↶ Rückgängig</button><button data-a="zatab" data-v="${ZAtab==='rec'?'sum':'rec'}">${ZAtab==='rec'?'Auswertung':'Erfassen'}</button>`;
   if(view==='play')bar.innerHTML=`<button data-a="undo" ${H.length?'':'disabled'}>↶ Rückgängig</button><button data-a="new">Neues Spiel</button>`;
   clearInterval(offTimer);if(view==='off'&&otab==='zeit')offTimer=setInterval(()=>{const a=document.activeElement;if(view==='off'&&otab==='zeit'&&!(a&&a.id==='offT')){const y=window.scrollY;render();window.scrollTo(0,y)}},30000);
   save()}
@@ -959,6 +1152,7 @@ const go=v=>{view=v;window.scrollTo(0,0)};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const a=b.dataset.a,v=b.dataset.v,t=+b.dataset.t;
   if(view==='old'&&!['back','home','hist','fil','srt','ex'].includes(a))return;
   if((a.startsWith('tp')&&a!=='tpadd'&&a!=='tpdel')||a.startsWith('tx')){if(tpAction(a,v,b))return}
+  if(a.startsWith('za')){zaAction(a,v);return}
   switch(a){
   case'home':RO=null;teamsFrom='home';go('home');break;
   case'back':goBack();break;
@@ -1031,6 +1225,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
 document.addEventListener('change',e=>{const el=e.target;
   if(el.dataset.exs!==undefined){EXS=el.value==='all'||/^\d+$/.test(el.value)?el.value:'all';const y=scrollY;render();scrollTo(0,y);return}
   if((view==='tpu')&&tpChange(el))return;
+  if((view==='zas'||view==='zap')&&zaChange(el))return;
   if(el.id==='offT'){if(/^\d{2}:\d{2}$/.test(el.value)){OFS.t=el.value;offSave();render()}return}
   if(el.dataset.tf==='name'){const tm=teamById(TE);if(tm){tm.name=el.value.trim().slice(0,24)||tm.name;saveTeams()}return}
   if(el.dataset.tp!==undefined){const tm=teamById(TE),p=tm&&tm.players[+el.dataset.tp];if(p&&Object.prototype.hasOwnProperty.call(POS,el.value)){p.pos=el.value;saveTeams()}return}
