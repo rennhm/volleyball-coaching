@@ -38,7 +38,7 @@ Alle Daten liegen ausschließlich im lokalen Speicher des Browsers bzw. der App.
   - Swiss-Volley-Praxisbeilage 2/2011
   - Koordinationsleiter-Drills (volleyballkompass.de)
   - „Volleyball Skills & Drills“ (OHSVCA)
-  - ÜL-Unterlagen (M. Plessl, M. Rennhofer)
+  - ÜL-Unterlagen Volleyball (u. a. M. Plessl)
 - **Taktikboard-Formationen (5-1):** neu gezeichnet nach Swiss Volley, „Volleyball für Kinder“.
 - Die App ist kein offizielles Angebot von ÖVV, NÖVV oder DiSK.
 
