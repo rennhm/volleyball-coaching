@@ -6,6 +6,7 @@
 <meta name="theme-color" content="#1e2123">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -227,7 +228,7 @@ input,select{font-size:16px;min-height:44px;padding:0 12px;border:1px solid var(
 
 <script>
 {
-const VERSION='3.1.1 · Dez 2026';
+const VERSION='3.2.0 · Dez 2026';
 const app=document.getElementById('app'),bar=document.getElementById('bar');
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
@@ -1241,7 +1242,17 @@ window.pzBack=()=>{const d=document.getElementById('dlg');if(d.innerHTML){d.inne
   if(view!=='home'){goBack();render();return true}return false};
 /* App startet immer am Dashboard; ein laufendes Spiel wird dort zum Fortsetzen angeboten */
 render();
-try{if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude|anthropic/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(_){}
+/* PWA: Service Worker nur auf eigener HTTPS-Seite (nicht im Artefakt-Sandbox/APK); sucht bei jedem Öffnen nach Updates */
+try{if('serviceWorker' in navigator&&window.isSecureContext&&location.protocol==='https:'&&!/claude|anthropic/.test(location.hostname)){
+  navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(reg=>{
+    document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')reg.update().catch(()=>{})})}).catch(()=>{})}}catch(_){}
+/* Installierte App (standalone): Zurück-Taste/-Geste nutzt dieselbe Logik wie die APK statt die App zu schließen */
+try{if(window.matchMedia&&(matchMedia('(display-mode: standalone)').matches||navigator.standalone===true)){
+  let armed=false;const needGuard=()=>view!=='home'||!!document.getElementById('dlg').innerHTML;
+  const arm=()=>{if(!armed&&needGuard()){history.pushState({vbc:1},'');armed=true}};
+  document.addEventListener('click',()=>setTimeout(arm,0),true);
+  window.addEventListener('popstate',()=>{armed=false;window.pzBack();arm()});
+}}catch(_){}
 }
 </script>
 </body>

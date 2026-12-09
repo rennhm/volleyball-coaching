@@ -24,7 +24,7 @@ Volleyball-App für Trainer: Punkte zählen, Spielerstatistik, Kader, Regelkunde
 ## Installation
 
 - **Android:** APK aus dem neuesten Release installieren. Beim ersten Mal fragt Android, ob Installationen aus dieser Quelle erlaubt sind.
-- **Web:** GitHub-Pages-Adresse im Browser öffnen, optional „Zum Startbildschirm hinzufügen“.
+- **Web / installierbare App (PWA):** [rennhm.github.io/volleyball-coaching](https://rennhm.github.io/volleyball-coaching/) in Chrome öffnen und über ⋮ → „App installieren“ (Android: „Zum Startbildschirm hinzufügen“ → „Installieren“) installieren. Die App startet dann im eigenen Fenster und funktioniert nach dem ersten Aufruf auch offline. Updates werden beim nächsten Öffnen mit Netz geladen. Die gespeicherten Daten bleiben erhalten, solange die Adresse gleich bleibt.
 
 ## Datenschutz
 

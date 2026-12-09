@@ -1,0 +1,20 @@
+{
+  "id": "./",
+  "name": "Volleyball Coaching",
+  "short_name": "Volleyball",
+  "description": "Volleyball-App für Trainer: Punkte zählen, Spielerstatistik, Kader, Regelkunde, Offizielle, Taktikboard und Trainingsplanung – offline, ohne Konto.",
+  "lang": "de-AT",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#1e2123",
+  "theme_color": "#1e2123",
+  "categories": ["sports", "utilities"],
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
