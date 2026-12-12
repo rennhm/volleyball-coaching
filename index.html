@@ -231,7 +231,7 @@ input,select{font-size:16px;min-height:44px;padding:0 12px;border:1px solid var(
 
 <script>
 {
-const VERSION='3.3.0 · Dez 2026';
+const VERSION='3.3.1 · Dez 2026';
 const app=document.getElementById('app'),bar=document.getElementById('bar');
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
@@ -457,7 +457,18 @@ function viewTeams(){
   return `<div class="sec"><h2>Teams (${TEAMS.length})</h2></div>`+(TEAMS.length?TEAMS.map(t=>`<button class="tcard" data-a="topen" data-v="${esc(t.id)}"><b>${esc(t.name)}</b><span>${t.players.length} Spieler${t.players.length?' · #'+t.players.map(p=>esc(p.no)).join(', #'):''}</span></button>`).join(''):'<p class="hint">Noch kein Team angelegt.</p>')+
   `<div class="sec"><h2>Neues Team</h2><div class="row"><input id="tnm" placeholder="Teamname, z. B. Herren 1" maxlength="24"><button data-a="tnew" style="flex:0 0 auto">Anlegen</button></div>
   <p class="hint">Teams werden nur auf diesem Gerät gespeichert. Beim Spielstart wählst du ein Team; Spieler kannst du für das Spiel weiter hinzufügen oder entfernen, ohne den Kader zu ändern.</p></div>
-  <div class="sec"><h2>Import & Export</h2><div class="grid2"><button data-a="timp">Importieren<small>Volleynet, Datei</small></button><button data-a="texp" ${TEAMS.length?'':'disabled'}>Alle exportieren<small>JSON-Datei</small></button></div></div>`}
+  <div class="sec"><h2>Import & Export</h2><div class="grid2"><button data-a="timp">Importieren<small>Volleynet, Datei</small></button><button data-a="texp" ${TEAMS.length?'':'disabled'}>Alle exportieren<small>JSON-Datei</small></button></div>
+  <div class="rules" style="margin-top:10px"><details ${TEAMS.length?'':'open'}><summary>Anleitung: Kader importieren</summary><div style="padding:0 14px 12px">
+  <p style="margin:0 0 6px"><b>Von volleynet.at (ÖVV)</b></p><ol style="margin:0 0 10px;padding-left:20px;line-height:1.5">
+  <li>Im Browser die Teamseite öffnen, z. B. volleynet.at/teams/… (Team über Liga oder Suche finden).</li>
+  <li>Seite komplett markieren (Handy: lange tippen → „Alle auswählen“; PC: Strg+A) und kopieren.</li>
+  <li>Hier auf „Importieren“ tippen, Text ins Feld einfügen, „Auswerten“.</li>
+  <li>Vorschau prüfen: fehlende Rückennummern ergänzen oder Spieler abwählen, Positionen anpassen.</li>
+  <li>„Neues Team“ (Namen eingeben) oder ein bestehendes Team wählen und „Übernehmen“.</li></ol>
+  <p style="margin:0 0 6px"><b>Aus einer Datei</b></p><ul style="margin:0 0 10px;padding-left:20px;line-height:1.5">
+  <li>JSON-Export dieser App (z. B. vom anderen Gerät) oder Backup-Datei.</li>
+  <li>CSV oder Textliste: eine Zeile pro Spieler, z. B. „7;Max Muster;Zuspiel“ oder „7 Max Muster Zuspieler“.</li></ul>
+  <p class="hint" style="margin:0">Bestehendes Team gewählt: gleiche Nummer aktualisiert Name/Position, neue Nummern werden ergänzt, niemand wird gelöscht. Max. 30 Spieler pro Team, Namen über 20 Zeichen werden gekürzt. Die App ruft volleynet.at nicht selbst ab, es gehen keine Daten an Dritte.</p></div></details></div></div>`}
 function viewTeam(){const t=teamById(TE);if(!t)return viewTeams();
   return `<div class="sec"><h2>Teamname</h2><input data-tf="name" value="${esc(t.name)}" maxlength="24" aria-label="Teamname"></div>
   <div class="sec"><h2>Spieler (${t.players.length})</h2>
