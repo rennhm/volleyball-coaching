@@ -108,9 +108,9 @@ input,select{font-size:16px;min-height:44px;padding:0 12px;border:1px solid var(
 .rmr button{min-height:44px;padding:0;font-size:20px;background:transparent;border:2px solid var(--line)}.rmr button:disabled{opacity:.25}
 .rmr .rst{color:var(--mut)}.rmr.on{box-shadow:inset 3px 0 0 var(--acc)}.rmr.on .rst{color:var(--acc);border-color:var(--acc)}
 .pl .pst{width:30px;min-height:30px;font-size:16px}.pl.st{box-shadow:inset 0 0 0 2px var(--acc)}.pl.st .pst{color:var(--acc)}
-.mx.km .mxc button,.km~.oppr button{outline:2px dashed var(--b);outline-offset:-3px}
+.mx.km .mxc button,.oppr.km button{outline:2px dashed var(--b);outline-offset:-3px}
 .mxc.hit{animation:hit .4s ease-out}@keyframes hit{from{box-shadow:0 0 0 3px var(--acc)}to{box-shadow:0 0 0 0 transparent}}
-.oppr{display:grid;grid-template-columns:50px minmax(0,1fr) minmax(0,1fr);gap:4px;margin-top:8px;align-items:center}
+.oppr{display:grid;grid-template-columns:50px minmax(0,1fr) minmax(0,1fr);gap:4px;margin-top:8px;align-items:center}.oppr.opt{margin:0 0 8px}
 .oppr span{font-size:11px;font-weight:600;text-align:center;color:var(--mut)}.oppr button{min-height:48px;font-size:14px}
 .oppr .ap{background:color-mix(in srgb,var(--ok) 28%,var(--card));color:var(--ok)}.oppr .ef{background:color-mix(in srgb,var(--b) 26%,var(--card));color:var(--b)}.oppr .ap b,.oppr .ef b{color:var(--ink)}
 .ev{margin-top:12px}
@@ -404,11 +404,11 @@ function vbStat(m){
     h+=`<div class="setsel"><span>Satz</span>${Array.from({length:vbMaxSets(m)},(_,i)=>`<button class="${i===s?'on':''}" data-a="ss" data-v="${i}">${i+1}</button>`).join('')}${m.kind==='both'?`<span class="stnow">${s===m.sets.length&&!m.done?'Stand <b>'+m.cur[0]+':'+m.cur[1]+'</b>':(m.sets[s]?'Satz <b>'+m.sets[s][0]+':'+m.sets[s][1]+'</b>':'')}</span>`:''}</div>
     <div class="kmbar ${KM?'on':''}">${RM?'':`<button data-a="km" aria-pressed="${KM}">${KM?'✓ Korrektur beenden':'✎ Korrigieren'}</button>`}${KM?'':`<button class="rmb${RM?' on':''}" data-a="rm" aria-pressed="${RM}">${RM?'✓ Fertig':'⇅ Reihenfolge'}</button>`}<span>${KM?'Korrekturmodus: Tippen zieht 1 ab':RM?'★ = Startspieler (oben), Pfeile = Reihenfolge':''}</span></div>`;
     if(RM)return h+rmList(m,s);
+    h+=`<div class="oppr opt${KM?' km':''}"><span>Gegner</span><button class="ap" data-a="op" data-k="ap">Angriffspunkt <b>${op.ap}</b></button><button class="ef" data-a="op" data-k="ef">Eigenfehler <b>${op.ef}</b></button></div>`;
     const L=pOrder(m,s),ns=nStart(m,s);
     h+=`<div class="mx${KM?' km':''}"><div class="mxh"><span>Nr.</span>${CATS.map(([,,sh])=>`<span>${sh}</span>`).join('')}</div>
     ${L.map((pi,ix)=>{const p=m.players[pi],r=(m.st[s]&&m.st[s][pi])||Z();return `${ns&&ix===0?`<div class="mxsep">Start (${ns})</div>`:''}${ns&&ix===ns?'<div class="mxsep">Bank</div>':''}<div class="mxr"><div class="mxp${isS(m,s,pi)?' st':''}"><b>${esc(p.no)}</b><small>${esc(p.name)}</small></div>${CATS.map(([k])=>`<div class="mxc${k==='ann'?' a3':''}" id="c${pi}${k}"><button class="p${r[k][0]?'':' z'}" data-a="st" data-i="${pi}" data-k="${k}" data-v="0" aria-label="${esc(pName(p))} ${k} plus">+${r[k][0]}</button>${k==='ann'?`<button class="n${n0(r[k])?'':' z'}" data-a="st" data-i="${pi}" data-k="ann" data-v="2" aria-label="${esc(pName(p))} ann neutral">0·${n0(r[k])}</button>`:''}<button class="m${r[k][1]?'':' z'}" data-a="st" data-i="${pi}" data-k="${k}" data-v="1" aria-label="${esc(pName(p))} ${k} minus">−${r[k][1]}</button></div>`).join('')}</div>`}).join('')}
     </div>
-    <div class="oppr"><span>Gegner</span><button class="ap" data-a="op" data-k="ap">Angriffspunkt <b>${op.ap}</b></button><button class="ef" data-a="op" data-k="ef">Eigenfehler <b>${op.ef}</b></button></div>
     <p class="hint">Oben = plus, unten = minus, bei Annahme Mitte = 0 (neutral, ohne Wertung).${m.kind==='both'?' Angriff/Block/Service und Gegner-Buttons zählen im laufenden Satz automatisch zum Stand, Annahme und Sonstiges nicht.':''} Letzte Eingabe zurücknehmen: „Rückgängig“. Ältere Fehler: „Korrigieren“ antippen, dann den falschen Wert antippen (−1).</p>`+addForm();
     return h}
   return h+vbSum(m)}
