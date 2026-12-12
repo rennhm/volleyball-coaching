@@ -14,7 +14,7 @@ Volleyball-App für Trainer: Punkte zählen, Spielerstatistik, Kader, Regelkunde
 | **Export** | Ganzes Spiel oder einzelner Spieler als WhatsApp-Text, Teilen-Menü, Bild (PNG), PDF (A4) oder CSV (Excel) |
 | **Kader** | Mehrere Teams mit Rückennummer, Name und Position · Team beim Spielstart wählen, Spieler pro Spiel ergänzen oder entfernen · Export als JSON/CSV, Import aus Datei oder eingefügtem Text (z. B. Teamseite von volleynet.at) |
 | **Verlauf** | Bis zu 30 gespeicherte Spiele mit Statistik |
-| **Regelkunde** | Kurzfassung FIVB-Regeln 2025–2028 und NÖVV-Bestimmungen, Neuerungen 2025 markiert, FIVB-Tests 2026 getrennt · Suche über Regelkunde und Offizielle mit Trefferhervorhebung |
+| **Regelkunde** | Reiter Halle (FIVB 2025–2028, NÖVV), Beach (FIVB 2025–2028, ÖVV-Bewerbe) und Änderungen der neuen Saison · Neuerungen markiert · Suche über alle Reiter und Offizielle mit Trefferhervorhebung |
 | **Offizielle** | Zeitplan vor dem Spiel ab Anpfiffzeit (Standard/Bundesliga) · Aufgaben von 1. SR, 2. SR, Schreiber, Linienrichter, Coach und Team |
 | **Taktikboard** | 3 gg 3, 4 gg 4, 6 gg 6 · Spieler und Ball verschieben, Laufwege zeichnen · 5:1-Annahme im Dreierriegel (Z1–Z2), 4 Abwehrvarianten mit Libero auf Pos. 5, Spielsituationen · Kurzüberblick Spielsysteme |
 | **Trainingsplanung** | Zielgruppe nach Altersklasse und Niveau · 54 Übungen in 10 Kategorien mit Suche und Filter · Einheit mit Phasen, Minuten, Notizen und Zeitsumme · Als Vorlage duplizieren · Eigene Übungen mit Skizze vom Taktikboard · Teilen per WhatsApp |
@@ -43,7 +43,7 @@ Alle Daten liegen ausschließlich im lokalen Speicher des Browsers bzw. der App.
 ## Quellen und Lizenzen
 
 - **Offizielle & Spielvorbereitung:** zusammengefasst und bearbeitet nach [DiSK – Digitaler Schiedsrichterkurs](https://disk.eduloop.de/loop/DiSK_-_Digitaler_Schiedsrichterkurs) (Gernot Schirmbacher), Lizenz [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.de). Dieser Teil wird unter derselben Lizenz weitergegeben und darf nicht kommerziell genutzt werden.
-- **Regelkunde:** Kurzfassung in eigenen Worten nach den FIVB-Volleyballregeln 2025–2028 und den NÖVV-Bestimmungen 2026. Verbindlich sind der Originaltext und die Ausschreibung.
+- **Regelkunde:** Kurzfassung in eigenen Worten nach den FIVB-Regeln 2025–2028 (Halle und Beach), den NÖVV-Bestimmungen 2026 und der ÖVV-Ausschreibung Beach 2026. Verbindlich sind der Originaltext und die Ausschreibung.
 - **Trainingsübungen:** in eigenen Worten zusammengefasst, ohne übernommene Abbildungen, nach:
   - mobilepraxis „Volleyball“ (BASPO)
   - Swiss-Volley-Praxisbeilage 2/2011
