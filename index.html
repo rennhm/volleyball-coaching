@@ -144,6 +144,8 @@ input,select{font-size:16px;min-height:44px;padding:0 12px;border:1px solid var(
 .prow b{font:800 20px var(--fd);text-align:center;background:var(--card);border-radius:10px;min-height:44px;display:grid;place-items:center}
 .prow button{padding:0;font-size:20px;color:var(--mut)}
 .prow input{min-width:0;width:100%}
+.prow.irow{grid-template-columns:32px 64px minmax(0,1fr) 112px}.irow input[type=checkbox]{width:24px;height:24px;margin:0 auto;accent-color:var(--acc)}
+.kio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.grid2 button small,.kio button small{display:block;font-size:11px;font-weight:500;color:var(--mut)}
 .tcard{width:100%;text-align:left;margin-top:8px;padding:12px 14px;display:flex;flex-direction:column;gap:2px;min-height:60px}.tcard span{font-weight:400;font-size:14px;color:var(--mut)}
 .danger{background:color-mix(in srgb,var(--b) 16%,var(--card));color:var(--b)}
 .cbbar{display:grid;gap:8px;margin-top:12px}
@@ -229,7 +231,7 @@ input,select{font-size:16px;min-height:44px;padding:0 12px;border:1px solid var(
 
 <script>
 {
-const VERSION='3.2.1 · Dez 2026';
+const VERSION='3.3.0 · Dez 2026';
 const app=document.getElementById('app'),bar=document.getElementById('bar');
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
@@ -454,18 +456,116 @@ const saveBtn=m=>m!==M?'':isSaved(m)?'<p class="hint" style="text-align:center">
 function viewTeams(){
   return `<div class="sec"><h2>Teams (${TEAMS.length})</h2></div>`+(TEAMS.length?TEAMS.map(t=>`<button class="tcard" data-a="topen" data-v="${esc(t.id)}"><b>${esc(t.name)}</b><span>${t.players.length} Spieler${t.players.length?' · #'+t.players.map(p=>esc(p.no)).join(', #'):''}</span></button>`).join(''):'<p class="hint">Noch kein Team angelegt.</p>')+
   `<div class="sec"><h2>Neues Team</h2><div class="row"><input id="tnm" placeholder="Teamname, z. B. Herren 1" maxlength="24"><button data-a="tnew" style="flex:0 0 auto">Anlegen</button></div>
-  <p class="hint">Teams werden nur auf diesem Gerät gespeichert. Beim Spielstart wählst du ein Team; Spieler kannst du für das Spiel weiter hinzufügen oder entfernen, ohne den Kader zu ändern.</p></div>`}
+  <p class="hint">Teams werden nur auf diesem Gerät gespeichert. Beim Spielstart wählst du ein Team; Spieler kannst du für das Spiel weiter hinzufügen oder entfernen, ohne den Kader zu ändern.</p></div>
+  <div class="sec"><h2>Import & Export</h2><div class="grid2"><button data-a="timp">Importieren<small>Volleynet, Datei</small></button><button data-a="texp" ${TEAMS.length?'':'disabled'}>Alle exportieren<small>JSON-Datei</small></button></div></div>`}
 function viewTeam(){const t=teamById(TE);if(!t)return viewTeams();
   return `<div class="sec"><h2>Teamname</h2><input data-tf="name" value="${esc(t.name)}" maxlength="24" aria-label="Teamname"></div>
   <div class="sec"><h2>Spieler (${t.players.length})</h2>
   ${t.players.map((p,i)=>`<div class="prow"><b>${esc(p.no)}</b><input data-tpn="${i}" value="${esc(p.name)}" placeholder="Name nachtragen" maxlength="20" autocomplete="off" aria-label="Name Nr. ${esc(p.no)}"><select data-tp="${i}" aria-label="Position">${Object.entries(POS).map(([k,l])=>`<option value="${k}" ${p.pos===k?'selected':''}>${l}</option>`).join('')}</select><button data-a="tpdel" data-i="${i}" aria-label="Spieler entfernen">×</button></div>`).join('')||'<p class="hint">Noch keine Spieler.</p>'}
   <div class="row" style="margin-top:12px"><input id="tno" style="flex:0 0 76px" type="number" inputmode="numeric" placeholder="Nr." min="0" max="99"><input id="tpn" placeholder="Name" maxlength="20"><button data-a="tpadd" style="flex:0 0 auto">+ Spieler</button></div></div>
+  <div class="sec"><h2>Team exportieren / ergänzen</h2><div class="kio"><button data-a="texp" data-v="json">JSON</button><button data-a="texp" data-v="csv">CSV</button><button data-a="timp" data-v="${esc(t.id)}">Import</button></div>
+  <p class="hint">JSON lässt sich auf einem anderen Gerät wieder importieren, CSV öffnet in Excel.</p></div>
   <button class="danger" style="width:100%;margin-top:28px" data-a="tdel">Team löschen</button>`}
 function addPlayer(list,noEl,nmEl,max,extra){const n=clampInt(noEl.value,0,99,NaN);
   if(!Number.isFinite(n)){toast('Rückennummer eingeben');noEl.focus();return false}
   if(list.some(p=>+p.no===n)){toast('Nummer existiert bereits');return false}
   if(list.length>=max){toast('Max. '+max+' Spieler');return false}
   list.push({no:n,name:nmEl.value.trim().slice(0,20),...(extra||{})});list.sort((x,y)=>x.no-y.no);return true}
+
+/* ---------- Kader: Export (JSON/CSV) und Import (Teamdatei, CSV, eingefügter Text z. B. von volleynet.at) ----------
+   Importdaten sind fremd: nur Nr./Name/Position werden übernommen, gekürzt, geprüft und beim Anzeigen escaped. */
+const normTeam=t=>({id:uid(),name:str(t&&t.name,24).trim()||'Team',players:(Array.isArray(t&&t.players)?t.players:[]).slice(0,30).map(p=>({no:clampInt(p&&p.no,0,99,0),name:cleanName(p&&p.name),pos:Object.prototype.hasOwnProperty.call(POS,p&&p.pos)?p.pos:''})).filter((p,i,a)=>a.findIndex(q=>q.no===p.no)===i).sort((x,y)=>x.no-y.no)});
+/* Namen auf 20 Zeichen: zuerst Zwischennamen abkürzen, dann Vorname als Initiale */
+function cleanName(v){let n=String(v??'').replace(/[\u0000-\u001f\u007f<>]/g,' ').replace(/\s+/g,' ').trim();if(n.length<=20)return n;
+  const w=n.split(' ');if(w.length>2){n=[w[0],...w.slice(1,-1).map(x=>x[0]+'.'),w[w.length-1]].join(' ');if(n.length<=20)return n}
+  if(w.length>1){n=w[0][0]+'. '+w[w.length-1];if(n.length<=20)return n}return n.slice(0,20)}
+const ymd=()=>{const d=new Date();return d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')};
+const safeFn=s=>String(s).normalize('NFKD').replace(/[^\w-]+/g,'_').replace(/_+/g,'_').replace(/^_|_$/g,'').slice(0,40)||'Team';
+function teamExport(kind,t){
+  if(kind==='csv'){const q=s=>{s=String(s);if(/^[=+\-@\t\r]/.test(s))s="'"+s;return /[;"\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s};
+    const csv='﻿Nr;Name;Position\r\n'+t.players.map(p=>[p.no,q(p.name),p.pos?POS[p.pos]:''].join(';')).join('\r\n')+'\r\n';
+    return deliver(csv,'Kader_'+safeFn(t.name)+'_'+ymd()+'.csv','text/csv',()=>copyText(csv))}
+  const list=t?[t]:TEAMS,json=JSON.stringify({app:'volleyball-coaching',kind:'teams',v:1,ver:VERSION,ts:Date.now(),teams:list.map(x=>({name:x.name,players:x.players.map(p=>({no:p.no,name:p.name,pos:p.pos||''}))}))});
+  deliver(json,'Kader_'+(t?safeFn(t.name):'alle_Teams')+'_'+ymd()+'.json','application/json',()=>copyText(json))}
+
+/* Text-Parser: erkennt Zeilenfolgen (Name / Position / Nr., in beliebiger Reihenfolge), einzeilige Einträge und CSV */
+const POSRX=[[/^(zuspiel(er|erin)?|setter|z)$/,'Z'],[/^(au(ß|ss)en(angreifer(in)?|angriff|spieler(in)?)?|annahme(spieler(in)?)?|outside( hitter)?|a)$/,'A'],[/^(mittel(blocker(in)?)?|mitte|middle( blocker)?|mb|m)$/,'M'],[/^(diagonal(angreifer(in)?|spieler(in)?)?|dia|opposite|d)$/,'D'],[/^(libero|l)$/,'L'],[/^(universal(spieler(in)?)?|–|-|—)$/,'']];
+const posOf=s=>{s=String(s).toLowerCase().trim().replace(/[.:]$/,'');for(const[r,k]of POSRX)if(r.test(s))return k;return undefined};
+const NUMRX=/^(?:#|nr\.?\s*)?(\d{1,2})$/i;
+const STOPW=new Set(['kader','spieler','spielerin','spielerinnen','position','nummer','nr','nr.','name','trikot','trikotnummer','rückennummer','vorname','nachname','team','mannschaft','land','nation','jahrgang','alle','mehr','details']);
+const isName=s=>/^[\p{L}][\p{L}\p{M}' .\-]{1,49}$/u.test(s)&&(s.match(/\p{L}/gu)||[]).length>=2&&!STOPW.has(s.toLowerCase());
+const SECEND=/^(allgemein|rechnungsdaten|spielplan|spiele|ergebnisse|tabelle|betreuer(team)?|trainer(team)?|staff|funktionäre|halle|kontakt|news|statistik(en)?)$/i;
+function parseRoster(txt){
+  /* zusammenkopierte Linktexte trennen, z. B. „Max MusterDiagonal7“ */
+  const GLUE=/(\p{Ll})(Zuspieler(?:in)?|Außenangreifer(?:in)?|Aussenangreifer(?:in)?|Mittelblocker(?:in)?|Diagonal(?:angreifer(?:in)?)?|Libero|Universal)/u;
+  let L=String(txt||'').slice(0,100000).split(/\r?\n/).map(l=>l.replace(/[\u0000-\u0008\u000b-\u001f\u007f ]/g,' ').trim().replace(GLUE,'$1 $2').replace(/(\p{L})(\d{1,2})$/u,'$1 $2')).filter(Boolean);
+  /* Abschnitt „Kader“ bevorzugen (kann auch als Menüpunkt vorkommen: den ergiebigsten nehmen), sonst ganzer Text */
+  let best=null;L.forEach((l,k)=>{if(!/^kader$/i.test(l))return;let S=L.slice(k+1);const e=S.findIndex(x=>SECEND.test(x));if(e>=0)S=S.slice(0,e);const r=rosterCore(S);if(!best||r.length>best.length)best=r});
+  return(best&&best.length?best:rosterCore(L)).slice(0,60).map(x=>({on:true,no:x.no==null?'':String(x.no),name:x.name,pos:x.pos}))}
+function rosterCore(L){
+  const out=[];let cur=null,pend=null;
+  const push=(name,no,pos)=>{cur={name,no:no??pend,pos};pend=null;out.push(cur)};
+  const rec=s=>{/* eine Zeile mit allen Angaben? */
+    let f=s.split(/\t|;|\s{2,}/).map(x=>x.trim()).filter(Boolean);if(f.length===1&&/,/.test(s)&&/\d/.test(s))f=s.split(',').map(x=>x.trim()).filter(Boolean);
+    if(f.length>1){let no=null,pos,nm=[];f.forEach(x=>{const m=x.match(NUMRX),p=posOf(x);if(m&&no==null)no=+m[1];else if(p!==undefined&&pos===undefined)pos=p;else if(isName(x))nm.push(x)});
+      if(nm.length&&(no!=null||pos!==undefined))return{name:nm.join(' '),no,pos};if(f.every(x=>STOPW.has(x.toLowerCase())))return false;return null}
+    let m=s.match(/^(?:#|nr\.?\s*)?(\d{1,2})[.):]?\s+(.+)$/i)||null,no=null,rest=s;
+    if(m){no=+m[1];rest=m[2]}else if((m=s.match(/^(.+?)\s+(?:#|nr\.?\s*)?(\d{1,2})$/i))){no=+m[2];rest=m[1]}
+    let pos;const w=rest.split(' ');if(w.length>2&&posOf(w[w.length-1])!==undefined){pos=posOf(w.pop());rest=w.join(' ')}
+    if((no!=null||pos!==undefined)&&isName(rest))return{name:rest,no,pos};return null};
+  for(const l of L){
+    const nm=l.match(NUMRX);if(nm){const n=+nm[1];if(cur&&cur.no==null)cur.no=n;else pend=n;continue}
+    const p=posOf(l);if(p!==undefined&&(l.length>1||cur&&cur.pos===undefined)){if(cur&&cur.pos===undefined)cur.pos=p;continue}
+    const r=rec(l);if(r===false)continue;if(r){push(r.name,r.no,r.pos);cur=r.no!=null&&r.pos!==undefined?null:cur;continue}
+    if(isName(l)&&l.split(' ').length<=5)push(l,null,undefined)}
+  /* Duplikate (z. B. Spieler doppelt auf der Seite) zusammenführen */
+  const res=[];out.forEach(x=>{const name=cleanName(x.name),o=res.find(y=>y.key===x.name.toLowerCase());
+    if(o){if(o.no==null&&x.no!=null)o.no=x.no;if(!o.pos&&x.pos)o.pos=x.pos;return}
+    res.push({key:x.name.toLowerCase(),name,no:x.no,pos:x.pos||''})});
+  return res}
+
+let TIMP=null,TIMPfrom='teams';/* {txt, rows:null|[...], name, target:'new'|teamId} */
+function viewTImp(){const s=TIMP||(TIMP={txt:'',rows:null,name:'',target:'new'});
+  if(!s.rows)return `<div class="sec"><h2>Volleynet (ÖVV)</h2><p class="hint" style="margin-top:0">Teamseite auf volleynet.at öffnen (z. B. volleynet.at/teams/…), Seite komplett markieren und kopieren, hier einfügen. Es werden nur Nummer, Name und Position übernommen; vor dem Speichern siehst du eine Vorschau.</p>
+    <textarea id="timptxt" class="ta" rows="8" maxlength="100000" placeholder="Hier einfügen …&#10;&#10;Auch möglich: eine Zeile pro Spieler, z. B.&#10;7 Max Muster Zuspieler">${esc(s.txt)}</textarea>
+    <div class="grid2" style="margin-top:10px"><button data-a="timpparse" style="background:var(--acc);color:var(--acc-ink)">Auswerten</button><button data-a="timpfile">Datei wählen …</button></div>
+    <input type="file" id="timpfile" accept=".json,.csv,.txt,application/json,text/csv,text/plain" hidden>
+    <p class="hint">Datei: Kader-Export dieser App (.json), Backup oder CSV (Nr;Name;Position). Die App ruft volleynet.at nicht selbst ab, es gehen keine Daten an Dritte.</p></div>`;
+  const R=s.rows,on=R.filter(r=>r.on).length;
+  return `<div class="sec"><h2>Übernehmen in</h2><div class="chips"><button class="chip ${s.target==='new'?'on':''}" data-a="timptgt" data-v="new">Neues Team</button>${TEAMS.map(t=>`<button class="chip ${s.target===t.id?'on':''}" data-a="timptgt" data-v="${esc(t.id)}">${esc(t.name)}<small>${t.players.length} Spieler</small></button>`).join('')}</div>
+    ${s.target==='new'?`<input id="timpname" style="margin-top:10px" value="${esc(s.name)}" placeholder="Teamname, z. B. Herren 1" maxlength="24" aria-label="Teamname">`:'<p class="hint">Gleiche Nummer: Name und Position werden aktualisiert. Neue Nummern werden ergänzt, bestehende Spieler bleiben.</p>'}</div>
+  <div class="sec"><h2 id="timpcnt">Erkannte Spieler (${on} von ${R.length} ausgewählt)</h2>
+  ${R.map((r,i)=>`<div class="prow irow"><input type="checkbox" data-ri="${i}" data-rk="on" ${r.on?'checked':''} aria-label="Übernehmen"><input data-ri="${i}" data-rk="no" value="${esc(r.no)}" type="number" inputmode="numeric" min="0" max="99" placeholder="Nr." aria-label="Nummer"><input data-ri="${i}" data-rk="name" value="${esc(r.name)}" maxlength="20" aria-label="Name"><select data-ri="${i}" data-rk="pos" aria-label="Position">${Object.entries(POS).map(([k,l])=>`<option value="${k}" ${r.pos===k?'selected':''}>${l}</option>`).join('')}</select></div>`).join('')||'<p class="hint">Keine Spieler erkannt. Zurück und Text prüfen.</p>'}
+  <p class="hint">Spieler ohne Nummer bitte ergänzen oder abwählen. Namen über 20 Zeichen werden gekürzt.</p></div>
+  <div class="grid2"><button data-a="timpback">Zurück zum Text</button><button data-a="timpok" style="background:var(--acc);color:var(--acc-ink)" ${on?'':'disabled'}>Übernehmen</button></div>`}
+function timpCommit(){const s=TIMP;if(!s||!s.rows)return;const sel=s.rows.filter(r=>r.on);
+  const bad=sel.find(r=>!/^\d{1,2}$/.test(String(r.no).trim()));if(bad){toast('Nummer fehlt: '+(bad.name||'Spieler'));return}
+  const P=sel.map(r=>({no:+r.no,name:cleanName(r.name),pos:Object.prototype.hasOwnProperty.call(POS,r.pos)?r.pos:''}));
+  const dup=P.find((p,i)=>P.findIndex(q=>q.no===p.no)!==i);if(dup){toast('Nummer '+dup.no+' doppelt');return}
+  if(s.target==='new'){const name=cleanName(s.name).slice(0,24).trim()||str(s.name,24).trim();if(!name){toast('Teamname eingeben');const i=document.getElementById('timpname');i&&i.focus();return}
+    if(TEAMS.length>=20){toast('Max. 20 Teams');return}if(P.length>30){toast('Max. 30 Spieler pro Team');return}
+    const id=uid();TEAMS.push({id,name,players:P.sort((x,y)=>x.no-y.no)});saveTeams();TIMP=null;TE=id;go('team');toast(P.length+' Spieler importiert');render();return}
+  const tm=teamById(s.target);if(!tm){s.target='new';render();return}let a=0,u=0;
+  for(const p of P){const o=tm.players.find(q=>+q.no===p.no);if(o){if(p.name&&o.name!==p.name||p.pos&&o.pos!==p.pos){if(p.name)o.name=p.name;if(p.pos)o.pos=p.pos;u++}}else{if(tm.players.length>=30){toast('Max. 30 Spieler – Rest nicht übernommen');break}tm.players.push(p);a++}}
+  tm.players.sort((x,y)=>x.no-y.no);saveTeams();TIMP=null;TE=tm.id;go('team');toast(a+' neu, '+u+' aktualisiert');render()}
+function timpFile(file){if(!file)return;if(file.size>2*1024*1024){toast('Datei zu groß (max. 2 MB)');return}
+  const rd=new FileReader();rd.onerror=()=>toast('Datei konnte nicht gelesen werden');
+  rd.onload=()=>{const txt=String(rd.result||'');let o=null;if(/^\s*\{/.test(txt)){try{o=JSON.parse(txt)}catch(_){toast('Ungültige JSON-Datei');return}}
+    if(!o){TIMP.txt=txt.slice(0,100000);TIMP.rows=parseRoster(txt);TIMP.name=TIMP.name||str(file.name.replace(/\.[^.]*$/,'').replace(/^Kader_/,'').replace(/_\d{8}$/,'').replace(/_/g,' '),24);render();return}
+    const list=o&&o.app==='volleyball-coaching'?(Array.isArray(o.teams)?o.teams:o.data&&Array.isArray(o.data['vbc.teams'])?o.data['vbc.teams']:null):null;
+    if(!list||!list.length){dlg('<p><b>Import nicht möglich</b><br>Keine Kader-Datei von Volleyball Coaching.</p>',[{t:'OK'}]);return}
+    const T=list.slice(0,20).filter(t=>t&&typeof t==='object').map(normTeam);
+    if(T.length===1){TIMP.rows=T[0].players.map(p=>({on:true,no:String(p.no),name:p.name,pos:p.pos}));TIMP.name=T[0].name;render();return}
+    const free=20-TEAMS.length;if(free<=0){toast('Max. 20 Teams');return}
+    dlg(`<p><b>${T.length} Teams importieren?</b><br>${esc(T.map(t=>t.name+' ('+t.players.length+')').join(', '))}<br><span class="hint">Werden als neue Teams angelegt${T.length>free?', nur die ersten '+free+' (max. 20 Teams)':''}. Bestehende Teams bleiben unverändert.</span></p>`,
+      [{t:'Abbrechen'},{t:'Importieren',p:1,f:()=>{T.slice(0,free).forEach(t=>TEAMS.push(t));saveTeams();TIMP=null;go('teams');toast('Teams importiert');render()}}])};
+  rd.readAsText(file)}
+document.addEventListener('change',e=>{if(e.target.id==='timpfile'){timpFile(e.target.files&&e.target.files[0]);e.target.value=''}});
+document.addEventListener('input',e=>{const el=e.target;if(view!=='timp'||!TIMP)return;
+  if(el.id==='timptxt'){TIMP.txt=el.value.slice(0,100000);return}if(el.id==='timpname'){TIMP.name=el.value.slice(0,24);return}
+  const r=el.dataset.ri!==undefined&&TIMP.rows&&TIMP.rows[+el.dataset.ri];if(!r)return;const k=el.dataset.rk;
+  if(k==='on'){r.on=el.checked;const h=document.getElementById('timpcnt');if(h)h.textContent=`Erkannte Spieler (${TIMP.rows.filter(x=>x.on).length} von ${TIMP.rows.length} ausgewählt)`;const b=document.querySelector('[data-a=timpok]');if(b)b.disabled=!TIMP.rows.some(x=>x.on)}
+  else if(k==='no')r.no=String(el.value).replace(/\D/g,'').slice(0,2);else if(k==='name')r.name=el.value.slice(0,20);else if(k==='pos'&&Object.prototype.hasOwnProperty.call(POS,el.value))r.pos=el.value});
 
 /* ---------- Offizielle & Spielvorbereitung (Quelle: DiSK, CC BY-NC-SA 4.0, zusammengefasst) ---------- */
 let OFS=LS.get('vbc.off',null);if(!OFS||typeof OFS!=='object')OFS={t:'19:00',bl:false};delete OFS.chk;
@@ -1120,10 +1220,10 @@ function viewSetupVB(){const k=sv.kind;
   return h+`<button class="cta" data-a="startvb">Spiel starten</button>`}
 
 /* ---------- Navigation: jede Ansicht hat genau einen Elternknoten (Header-Zurück = Android-Zurück) ---------- */
-const parentOf=v=>({svb:'home',play:'home',hist:'home',old:'hist',teams:teamsFrom,team:'teams',coachhub:'home',coach:'coachhub',tp:'coachhub',tplib:TPK?'tpu':'tp',tpu:'tp',tpex:exFrom==='tpex'?'tp':exFrom,rules:'home',off:'home',info:'home',za:'coachhub',zas:'za',zap:'za'})[v]||'home';
-const TITLE={info:'Info & Backup',svb:'Neues Spiel',hist:'Verlauf',old:'Gespeichertes Spiel',teams:'Kader',team:'Team bearbeiten',coachhub:'Coaching',coach:'Taktikboard',tp:'Training',tplib:'Übungen',tpu:'Einheit',tpex:'Eigene Übung',rules:'Regelkunde',off:'Offizielle',za:'Zuspieler',zas:'Neue Analyse',zap:'Zuspieler'};
-const BACKL={home:'Dashboard',tp:'Training',tplib:'Übungen',tpu:'Einheit',svb:'Spiel',hist:'Verlauf',teams:'Kader',coachhub:'Coaching',za:'Analysen'};
-function goBack(){const up=parentOf(view);if(view==='old')RO=null;if(view==='tplib'){if(TPK)TU=TPK.u;TPK=null}if(view==='tpex')TX=null;if(view==='tp'){profEdit=false;profDraft=null}if(view==='teams')teamsFrom='home';if(view==='zap')ZAsw=false;go(up)}
+const parentOf=v=>({svb:'home',play:'home',hist:'home',old:'hist',teams:teamsFrom,team:'teams',timp:TIMPfrom,coachhub:'home',coach:'coachhub',tp:'coachhub',tplib:TPK?'tpu':'tp',tpu:'tp',tpex:exFrom==='tpex'?'tp':exFrom,rules:'home',off:'home',info:'home',za:'coachhub',zas:'za',zap:'za'})[v]||'home';
+const TITLE={info:'Info & Backup',svb:'Neues Spiel',hist:'Verlauf',old:'Gespeichertes Spiel',teams:'Kader',team:'Team bearbeiten',timp:'Kader importieren',coachhub:'Coaching',coach:'Taktikboard',tp:'Training',tplib:'Übungen',tpu:'Einheit',tpex:'Eigene Übung',rules:'Regelkunde',off:'Offizielle',za:'Zuspieler',zas:'Neue Analyse',zap:'Zuspieler'};
+const BACKL={home:'Dashboard',team:'Team',tp:'Training',tplib:'Übungen',tpu:'Einheit',svb:'Spiel',hist:'Verlauf',teams:'Kader',coachhub:'Coaching',za:'Analysen'};
+function goBack(){const up=parentOf(view);if(view==='old')RO=null;if(view==='tplib'){if(TPK)TU=TPK.u;TPK=null}if(view==='tpex')TX=null;if(view==='tp'){profEdit=false;profDraft=null}if(view==='teams')teamsFrom='home';if(view==='zap')ZAsw=false;if(view==='timp')TIMP=null;go(up)}
 function header(){const home=view==='home',up=parentOf(view);
   document.getElementById('ttl').innerHTML=home?'Volleyball Coaching':`<small>Volleyball Coaching</small>${esc(view==='play'&&M?KL[M.kind]||'Spiel':TITLE[view]||'')}`;
   document.getElementById('backBtn').hidden=home;document.getElementById('backLbl').textContent=BACKL[up]||'Zurück';
@@ -1133,7 +1233,7 @@ function header(){const home=view==='home',up=parentOf(view);
 let offTimer=null;
 function render(){let h='';
   if(view==='home')h=viewHome();else if(view==='svb')h=viewSetupVB();
-  else if(view==='hist')h=viewHist();else if(view==='teams')h=viewTeams();else if(view==='team')h=viewTeam();
+  else if(view==='hist')h=viewHist();else if(view==='teams')h=viewTeams();else if(view==='team')h=viewTeam();else if(view==='timp')h=viewTImp();
   else if(view==='coachhub')h=viewHub();else if(view==='coach')h=viewCoach();
   else if(view==='tp')h=viewTP();else if(view==='tplib')h=viewLib();else if(view==='tpu')h=viewUnit();else if(view==='tpex')h=viewExEd();else if(view==='rules')h=viewRules();
   else if(view==='za')h=viewZA();else if(view==='zas')h=viewZAS();else if(view==='zap')h=viewZAP();
@@ -1168,6 +1268,13 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
   case'obl':OFS.bl=v==='1';offSave();break;
   case'coachhub':go('coachhub');break;case'coach':go('coach');break;
   case'teams':if(view==='svb')teamsFrom='svb';else if(view!=='team')teamsFrom='home';go('teams');break;
+  case'timp':TIMP={txt:'',rows:null,name:'',target:v&&teamById(v)?v:'new'};TIMPfrom=view==='team'?'team':'teams';go('timp');break;
+  case'timpfile':{const f=document.getElementById('timpfile');if(f)f.click();return}
+  case'timpparse':{if(!TIMP)return;const ta=document.getElementById('timptxt');if(ta)TIMP.txt=ta.value.slice(0,100000);if(!TIMP.txt.trim()){toast('Zuerst Text einfügen');return}TIMP.rows=parseRoster(TIMP.txt);if(!TIMP.rows.length){toast('Keine Spieler erkannt');return}go('timp');break}
+  case'timpback':if(TIMP)TIMP.rows=null;break;
+  case'timptgt':if(TIMP&&(v==='new'||teamById(v)))TIMP.target=v;{const y=scrollY;render();scrollTo(0,y)}return;
+  case'timpok':timpCommit();return;
+  case'texp':{if(view==='team'){const tm=teamById(TE);if(tm)teamExport(v==='csv'?'csv':'json',tm)}else if(TEAMS.length)teamExport('json',null);return}
   case'topen':if(teamById(v)){TE=v;go('team')}break;
   case'tnew':{const i=document.getElementById('tnm'),n=i.value.trim().slice(0,24);if(!n){i.focus();toast('Teamname eingeben');return}
     if(TEAMS.length>=20){toast('Max. 20 Teams');return}const id=String(Date.now());TEAMS.push({id,name:n,players:[]});saveTeams();TE=id;go('team');break}
