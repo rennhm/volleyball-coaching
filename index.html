@@ -222,6 +222,8 @@ input,select{font-size:16px;min-height:44px;padding:0 12px;border:1px solid var(
 .zcourt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:10px;padding:8px;border-radius:14px;background:#e8c59a}.znet{grid-column:1/-1;background:#10223a;color:#fff;text-align:center;font:700 11px system-ui;letter-spacing:.2em;border-radius:4px;padding:2px 0;text-transform:uppercase}
 .zp{min-height:84px;background:#fff;color:#10223a;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1;box-shadow:0 1px 2px rgba(0,0,0,.2)}.zp b{font:800 30px var(--fd)}.zp small{font:600 11px system-ui;color:#5b6b80;margin-top:4px}.zp.f{background:#0288d1;color:#fff}.zp.f small{color:#d7eefc}.zp.z{background:#1e2123;color:#ffd23f}.zp.z small{color:#ffd23f}.zp:active{transform:scale(.97)}.zcourt.sw .zp{opacity:.5}
 .zres{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px;padding:8px 10px;border-radius:12px;background:var(--card);font-size:14px}.zres span{flex:1 1 100%}.zres div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;flex:1}.zres button{background:var(--bg);border:2px solid var(--line);font-size:14px}.zres .xk.on{border-color:var(--ok);color:var(--ok)}.zres .xe.on{border-color:var(--b);color:var(--b)}.zres .xi.on{border-color:var(--acc)}
+.zres>div{flex:1 1 100%}.zres .zzl{flex:1 1 100%;font-size:13px;color:var(--mut);margin-top:2px}.zres .zz{grid-template-columns:repeat(4,minmax(0,1fr))}.zres .zz button b{font:800 18px var(--fd);margin-right:3px}.zres .zz button.on{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 20%,var(--card))}.zres .zz .zz3.on{border-color:var(--b);color:var(--b)}
+.zmr.z4{grid-template-columns:96px repeat(4,minmax(0,1fr))}.zhelp{margin-top:12px}.zhelp ol,.zhelp ul{margin:0;padding:0 14px 12px 32px;font-size:14px;line-height:1.5}.zhelp li{margin:3px 0}
 .zlive{margin-top:10px;padding:10px 12px;border-radius:12px;border-left:5px solid var(--acc);background:color-mix(in srgb,var(--acc) 10%,var(--card));font-size:14px;line-height:1.45}.zlive .hint{margin:0}
 .zview{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:13px;color:var(--mut)}.zview span{flex:1}.zview button{flex:none;min-height:36px;font-size:13px;padding:0 10px}
 .zlu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}.zlu label{display:grid;gap:4px}.zlu select{padding:0 6px}
@@ -241,7 +243,7 @@ input,select{font-size:16px;min-height:44px;padding:0 12px;border:1px solid var(
 
 <script>
 {
-const VERSION='3.5.3 · Dez 2026';
+const VERSION='3.6.0 · Dez 2026';
 const app=document.getElementById('app'),bar=document.getElementById('bar');
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
@@ -1078,10 +1080,12 @@ const ZAC=[['A','Außen'],['M','Mitte'],['D','Diag.'],['H','Hinten'],['Z','2. Ba
 const ZACL={A:'Außen',M:'Mitte',D:'Diagonal',H:'Hinterfeld',Z:'2. Ball Z'};
 const RN=['I','II','III','IV','V','VI'];
 const ZAMAX=30,ZAACT=1500;
+/* Zuspielqualität (optional je Angriff): # perfekt, + gut (spielbar), − schlecht (nur Notangriff), = Fehler (Doppel/Netz/unspielbar) */
+const ZAZ=[['#','Perfekt'],['+','Gut'],['-','Schlecht'],['=','Fehler']];const ZAZL={'#':'perfekt','+':'gut','-':'schlecht','=':'Fehler'};const zaZs=k=>k==='-'?'−':k;
 const zaLu0=()=>[['','Z'],['','A'],['','M'],['','D'],['','A'],['','M']].map(([no,r])=>({no,r}));
 function normZAa(a){if(!a||typeof a!=='object'||!Array.isArray(a.lu)||a.lu.length!==6)return null;
   const lu=a.lu.map(p=>({no:/^\d{1,2}$/.test(String(p&&p.no))?String(+p.no):'',r:Object.prototype.hasOwnProperty.call(ZAR,p&&p.r)?p.r:'A'}));
-  const acts=(Array.isArray(a.acts)?a.acts:[]).slice(-ZAACT).map(x=>x&&typeof x==='object'?{s:clampInt(x.s,1,5,1),r:clampInt(x.r,0,6,0),q:ZAQL[x.q]!=null?x.q:'',n:/^\d{1,2}$/.test(String(x.n))?String(+x.n):'',c:ZACL[x.c]?x.c:'',x:['k','i','e'].includes(x.x)?x.x:'i',t:x.t?1:0}:null).filter(Boolean);
+  const acts=(Array.isArray(a.acts)?a.acts:[]).slice(-ZAACT).map(x=>x&&typeof x==='object'?{s:clampInt(x.s,1,5,1),r:clampInt(x.r,0,6,0),q:ZAQL[x.q]!=null?x.q:'',n:/^\d{1,2}$/.test(String(x.n))?String(+x.n):'',c:ZACL[x.c]?x.c:'',x:['k','i','e'].includes(x.x)?x.x:'i',z:ZAZL[x.z]&&x.c?x.z:'',t:x.t?1:0}:null).filter(Boolean);
   return{id:str(a.id,24)||uid(),ts:typeof a.ts==='number'?a.ts:Date.now(),side:a.side==='own'?'own':'opp',ctx:a.ctx==='train'?'train':'match',name:str(a.name,24)||'Analyse',teamId:a.teamId?str(a.teamId,24):null,lu,set:clampInt(a.set,1,5,1),tight:!!a.tight,acts}}
 let ZA=LS.get('vbc.za',null);if(!ZA||typeof ZA!=='object'||!Array.isArray(ZA.list))ZA={list:[]};ZA.list=ZA.list.map(normZAa).filter(Boolean).slice(0,ZAMAX);
 const zaSave=()=>LS.set('vbc.za',ZA);
@@ -1114,10 +1118,15 @@ const heat=p=>`background:color-mix(in srgb,var(--acc) ${Math.round(p*0.75)}%,va
 function zaRow(lbl,sub,d,a){return `<div class="zmr"><div class="zml"><b>${esc(lbl)}</b><small>${esc(sub)}</small></div>${ZAC.map(([k])=>{const p=pct(d.c[k],d.n);
   return `<div class="zmc" style="${d.n?heat(p):''}">${d.n?`<b>${p}%</b><small>${d.c[k]?esc(k==='Z'?'Z':d.top[k]?'#'+d.top[k]:''):''}</small>`:'<small>–</small>'}</div>`}).join('')}</div>`}
 const zaHead=()=>`<div class="zmr zmh"><span></span>${ZAC.map(([,l])=>`<span>${l}</span>`).join('')}</div>`;
+function zaZD(L){const o={n:0,c:{}};ZAZ.forEach(([k])=>o.c[k]=0);L.forEach(x=>{if(x.z){o.n++;o.c[x.z]++}});return o}
+function zaZRow(lbl,sub,d){return `<div class="zmr z4"><div class="zml"><b>${esc(lbl)}</b><small>${esc(sub)}</small></div>${ZAZ.map(([k])=>{const p=pct(d.c[k],d.n);return `<div class="zmc" style="${d.n?heat(k==='='||k==='-'?0:p):''}">${d.n?`<b>${p}%</b><small>${d.c[k]||''}</small>`:'<small>–</small>'}</div>`}).join('')}</div>`}
+const zaKE=L=>{const n=L.length,k=L.filter(x=>x.x==='k').length,e=L.filter(x=>x.x==='e').length;return{n,k,e,kp:pct(k,n),eff:n?Math.round(100*(k-e)/n):0}};
 function zaSummary(a,f){const L=zaAtt(a,f);
   const byR=[1,2,3,4,5,6].map(r=>[r,zaDist(L.filter(x=>x.r===r))]),byQ=['#','+','-','T'].map(q=>[q,zaDist(L.filter(x=>x.q===q))]);
   const recv=a.acts.filter(x=>(f.s==='all'||x.s===+f.s)&&(!f.t||x.t)&&x.q&&x.q!=='T'),rc={};recv.forEach(x=>rc[x.q]=(rc[x.q]||0)+1);
-  return{L,all:zaDist(L),byR,byQ,pl:zaPlayers(L),recv:recv.length,rc}}
+  const LZ=L.filter(x=>x.c!=='Z');
+  const z={all:zaZD(LZ),byQ:['#','+','-','T'].map(q=>[q,zaZD(LZ.filter(x=>x.q===q))]),byC:['A','M','D','H'].map(c=>[c,zaZD(LZ.filter(x=>x.c===c))]),byR:[1,2,3,4,5,6].map(r=>[r,zaZD(LZ.filter(x=>x.r===r))]),att:ZAZ.map(([k])=>[k,zaKE(LZ.filter(x=>x.z===k))]),ns:LZ.length};
+  return{L,all:zaDist(L),byR,byQ,pl:zaPlayers(L),recv:recv.length,rc,z}}
 function zaLive(a){const r=zaRot(a),L=a.acts.filter(x=>x.c&&x.r===r),d=zaDist(L),bad=zaDist(L.filter(x=>x.q==='-'));
   const line=d=>ZAC.filter(([k])=>d.c[k]).sort((p,q)=>d.c[q[0]]-d.c[p[0]]).map(([k,l])=>`${l} ${pct(d.c[k],d.n)}%${k!=='Z'&&d.top[k]?' (#'+d.top[k]+')':''}`).join(' · ');
   return `<div class="zlive"><b>${esc(zaRotL(r))}</b> · ${d.n} Angriffe${d.n?'<br>'+esc(line(d)):''}${bad.n?`<br><span class="hint">Bei schlechter Annahme (${bad.n}): ${esc(line(bad))}</span>`:''}</div>`}
@@ -1150,17 +1159,31 @@ function zaRec(a){const r=zaRot(a),last=a.acts[a.acts.length-1],ord=zaForm(a);
   <div class="zview"><span>${ZAv==='att'?'Angriffsformation (nach Positionswechsel)':'Grundaufstellung (Rotation)'}</span><button data-a="zaview">${ZAv==='att'?'⇄ Grundaufstellung':'⇄ Angriff'}</button></div>
   <div class="zcourt${ZAsw?' sw':''}"><div class="znet">Netz</div>${ord.map((i,k)=>{const p=a.lu[i],front=i>=1&&i<=3;
     return `<button class="zp${p.r==='Z'?' z':''}${front?' f':''}" data-a="zatap" data-v="${i}" ${ZAsw?'disabled':''}><b>${p.no?'#'+esc(p.no):'?'}</b>${zaPN(a,p.no)?`<small>${esc(zaPN(a,p.no))}</small>`:''}<small>${ZAv==='base'?RN[i]+' · ':''}${esc(zaCell(k,p,front))}</small></button>`}).join('')}</div>`;
-  if(last&&last.c)h+=`<div class="zres"><span>Letzter: <b>${esc(last.c==='Z'?'2. Ball Z':zaName(a,last.n)||ZACL[last.c])}</b> ${esc(ZACL[last.c])}${last.q?' · '+esc(ZAQ.find(q=>q[0]===last.q)[2]):''}</span><div>${Object.entries(ZAX).map(([k,l])=>`<button class="${last.x===k?'on':''} x${k}" data-a="zax" data-v="${k}">${l}</button>`).join('')}</div></div>`;
+  if(last&&last.c)h+=`<div class="zres"><span>Letzter: <b>${esc(last.c==='Z'?'2. Ball Z':zaName(a,last.n)||ZACL[last.c])}</b> ${esc(ZACL[last.c])}${last.q?' · '+esc(ZAQ.find(q=>q[0]===last.q)[2]):''}</span><div>${Object.entries(ZAX).map(([k,l])=>`<button class="${last.x===k?'on':''} x${k}" data-a="zax" data-v="${k}">${l}</button>`).join('')}</div>${last.c==='Z'?'':`<span class="zzl">Zuspiel</span><div class="zz">${ZAZ.map(([k,l],j)=>`<button class="${last.z===k?'on':''} zz${j}" data-a="zaz" data-v="${esc(k)}" aria-pressed="${last.z===k}"><b>${esc(zaZs(k))}</b>${l}</button>`).join('')}</div>`}</div>`;
   else if(last&&last.q==='=')h+=`<div class="zres"><span>Letzter: <b>Annahmefehler</b> (${esc(zaRotL(last.r))})</span></div>`;
   h+=zaLive(a);
   h+=`<div class="row" style="margin-top:10px"><button data-a="zasw" class="${ZAsw?'on':''}" style="${ZAsw?'background:var(--acc);color:var(--acc-ink)':''}">${ZAsw?'✓ Wechsel fertig':'⇄ Wechsel / Aufstellung'}</button></div>`;
   if(ZAsw)h+=zaLuEd(a.lu,'zp',a.teamId&&teamById(a.teamId))+'<p class="hint">Änderungen gelten ab sofort. Rotation über ↺ ↻.</p>';
   const rec=a.acts.slice(-6).reverse();
-  if(rec.length)h+=`<div class="sec"><h2>Letzte Eingaben</h2>${rec.map((x,j)=>{const i=a.acts.length-1-j;return `<div class="zlog"><span>S${x.s} · ${esc(zaRotL(x.r))} · ${esc(x.q?ZAQ.find(q=>q[0]===x.q)[2]:'–')} → <b>${esc(x.c?(x.c==='Z'?'2. Ball Z':(zaName(a,x.n)||'?')+' '+ZACL[x.c]):'Annahmefehler')}</b>${x.c?' · '+esc(ZAX[x.x]):''}${x.t?' · eng':''}</span><button data-a="zadela" data-v="${i}" aria-label="Eingabe löschen">×</button></div>`}).join('')}</div>`;
-  h+=`<p class="hint">Ablauf: Annahme antippen (# perfekt, + gut, − schlecht, = Fehler, Abw. = Angriff nach Abwehr/Freeball), dann den Angreifer. Tipp auf den Z = 2. Ball. Ergebnis optional, Standard „im Spiel“. Rotation weiterschalten, wenn das beobachtete Team rotiert. Das Feld zeigt die Angriffsformation nach dem Positionswechsel (vorne Außen links, Mitte, Diagonal bzw. Z rechts; hinten Pipe in der Mitte), umschaltbar auf die Grundaufstellung.</p>`;
+  if(rec.length)h+=`<div class="sec"><h2>Letzte Eingaben</h2>${rec.map((x,j)=>{const i=a.acts.length-1-j;return `<div class="zlog"><span>S${x.s} · ${esc(zaRotL(x.r))} · ${esc(x.q?ZAQ.find(q=>q[0]===x.q)[2]:'–')} → <b>${esc(x.c?(x.c==='Z'?'2. Ball Z':(zaName(a,x.n)||'?')+' '+ZACL[x.c]):'Annahmefehler')}</b>${x.c?' · '+esc(ZAX[x.x]):''}${x.z?' · Zsp. '+esc(zaZs(x.z)):''}${x.t?' · eng':''}</span><button data-a="zadela" data-v="${i}" aria-label="Eingabe löschen">×</button></div>`}).join('')}</div>`;
+  h+=`<div class="rules zhelp"><details><summary>Anleitung: so erfasst du</summary><ol>
+   <li><b>Annahme</b> des beobachteten Teams antippen: # perfekt (Z hat alle Optionen), + gut (Z kommt hin, Mitte schwierig), − schlecht (Z muss laufen, meist nur Außen), = Annahmefehler (wird sofort gespeichert), Abw. = Angriff nach Abwehr oder Freeball.</li>
+   <li><b>Angreifer</b> im Feld antippen, der den Ball bekommt. Tipp auf den Z = 2. Ball (Angriff oder Finte des Z).</li>
+   <li>Optional <b>Ergebnis</b> (Punkt, im Spiel, Fehler/Block) und <b>Zuspiel</b> bewerten: # perfekt (Angreifer hat alle Möglichkeiten), + gut (angreifbar, kleine Abweichung), − schlecht (nur Notangriff oder Lob), = Fehler (Doppel, Netz, unspielbar). Nochmal tippen hebt die Wertung auf.</li>
+   <li><b>Rotation</b> mit ↻ weiterschalten, wenn das beobachtete Team rotiert. „Satz“ antippen = nächster Satz, „Eng“ ab 20 Punkten einschalten.</li>
+   <li>Auswechslungen über „Wechsel / Aufstellung“. Falsch erfasst: × bei „Letzte Eingaben“ oder Rückgängig.</li></ol>
+   <p class="hint" style="padding:0 14px 12px;margin:0">Das Feld zeigt die Angriffsformation nach dem Positionswechsel (vorne Außen links, Mitte, Diagonal bzw. Z rechts; hinten Pipe in der Mitte), umschaltbar auf die Grundaufstellung.</p></details></div>`;
   return h}
 function zaSum(a){const f=ZAf,S=zaSummary(a,f),sets=Math.max(1,...a.acts.map(x=>x.s),a.set);
   let h=`<div class="chips" style="margin-top:12px"><button class="chip ${f.s==='all'?'on':''}" data-a="zafs" data-v="all">Gesamt</button>${Array.from({length:sets},(_,i)=>`<button class="chip ${String(f.s)===String(i+1)?'on':''}" data-a="zafs" data-v="${i+1}">Satz ${i+1}</button>`).join('')}<button class="chip ${f.t?'on':''}" data-a="zaft">Nur eng</button></div>`;
+  h+=`<div class="rules zhelp"><details><summary>So liest du die Auswertung</summary><ul>
+   <li><b>Verteilung:</b> Jede Zeile zeigt, wohin der Zuspieler verteilt hat, in Prozent der Angriffe dieser Zeile (Summe 100 %). Je dunkler die Zelle, desto häufiger. Darunter steht der häufigste Angreifer dieser Kategorie.</li>
+   <li><b>Spalten:</b> Außen, Mitte und Diag. = Angriff aus dem Vorderfeld nach Funktion; Hinten = Hinterfeldangriff (z. B. Pipe); 2. Ball = Angriff oder Finte des Z.</li>
+   <li><b>Nach Rotation:</b> „Z I“ = Zuspieler steht auf Pos. I. Zeigt, ob der Z in bestimmten Rotationen Vorlieben hat, z. B. wenn er vorne steht (Z II–IV) nur zwei Angreifer vorne.</li>
+   <li><b>Nach Annahmequalität:</b> Bei schlechter Annahme bleibt dem Z meist nur Außen oder hinten. Diese Zeile ist für den Block am wichtigsten.</li>
+   <li><b>Zuspielqualität:</b> Anteil der bewerteten Zuspiele je Stufe (2. Bälle des Z zählen nicht). Darunter: wie erfolgreich die Angriffe je Zuspielqualität waren.</li>
+   <li><b>Angreifer:</b> Anteil = Anteil an allen Angriffen, Punkt/Fehler aus dem optionalen Ergebnis, Eff. = (Punkte − Fehler) ÷ Angriffe.</li>
+   <li><b>Filter:</b> Satz wählen oder „Nur eng“ = nur Aktionen ab 20 Punkten (Crunch-Time). Aussagekräftig ab etwa 10 Angriffen je Zeile.</li></ul></details></div>`;
   if(!S.L.length)return h+'<p class="hint" style="margin-top:14px">Noch keine Angriffe erfasst.</p>'+zaExport(a);
   h+=`<div class="sec"><h2>Verteilung gesamt (${S.all.n} Angriffe)</h2><div class="zm">${zaHead()}${zaRow('Alle','',S.all,a)}</div></div>
   <div class="sec"><h2>Nach Rotation</h2><div class="zm">${zaHead()}${S.byR.map(([r,d])=>zaRow('Z '+RN[r-1],d.n+' Angr.',d,a)).join('')}</div></div>
@@ -1168,6 +1191,16 @@ function zaSum(a){const f=ZAf,S=zaSummary(a,f),sets=Math.max(1,...a.acts.map(x=>
   <div class="sec"><h2>Angreifer</h2><div class="zpl"><div class="zplh"><span>Spieler</span><span>Anteil</span><span>Punkt</span><span>Fehler</span><span>Eff.</span></div>
   ${S.pl.map(p=>{const eff=p.n?Math.round(100*(p.kk-p.e)/p.n):0;return `<div class="zplr"><span><b>${esc(p.k==='Z'?'2. Ball Z':zaName(a,p.no)||'?')}</b><small>${esc(Object.entries(p.c).map(([c,n])=>ZACL[c]+' '+n).join(' · '))}</small></span><span class="num">${pct(p.n,S.all.n)}%<small>${p.n}</small></span><span class="num g">${p.kk}</span><span class="num r">${p.e}</span><span class="num ${eff>0?'pos':eff<0?'neg':''}">${eff}%</span></div>`}).join('')}</div>
   <p class="hint">Prozent = Anteil der Zuspiele je Zeile, darunter der häufigste Angreifer. Eff. = (Punkte − Fehler) ÷ Angriffe. Hinten = Hinterfeldangriff, 2. Ball = Angriff/Finte des Z.</p></div>`;
+  const Z=S.z;h+=`<div class="sec"><h2>Zuspielqualität (${Z.all.n} von ${Z.ns} bewertet)</h2>`;
+  if(!Z.all.n)h+='<p class="hint">Noch keine Zuspiele bewertet. Beim Erfassen nach dem Angreifer unter „Zuspiel“ # + − = antippen.</p>';
+  else{const hd=`<div class="zmr z4 zmh"><span></span>${ZAZ.map(([k,l])=>`<span>${esc(zaZs(k))} ${l}</span>`).join('')}</div>`;
+    h+=`<div class="zm">${hd}${zaZRow('Alle',Z.all.n+' bew.',Z.all)}</div>
+    <h3 style="margin:12px 0 4px;font-size:14px">Nach Annahme</h3><div class="zm">${Z.byQ.filter(([,d])=>d.n).map(([q,d])=>zaZRow(ZAQL[q].replace(/ \(.\)$/,''),d.n+' bew.',d)).join('')}</div>
+    <h3 style="margin:12px 0 4px;font-size:14px">Nach Angriffsart</h3><div class="zm">${Z.byC.filter(([,d])=>d.n).map(([c,d])=>zaZRow(ZACL[c],d.n+' bew.',d)).join('')}</div>
+    <h3 style="margin:12px 0 4px;font-size:14px">Nach Rotation</h3><div class="zm">${Z.byR.filter(([,d])=>d.n).map(([r,d])=>zaZRow('Z '+RN[r-1],d.n+' bew.',d)).join('')}</div>
+    <h3 style="margin:12px 0 4px;font-size:14px">Angriffserfolg je Zuspiel</h3><div class="zpl"><div class="zplh"><span>Zuspiel</span><span>Angr.</span><span>Punkt</span><span>Fehler</span><span>Eff.</span></div>
+    ${Z.att.filter(([,o])=>o.n).map(([k,o])=>`<div class="zplr"><span><b>${esc(zaZs(k))} ${esc(ZAZL[k])}</b></span><span class="num">${o.n}</span><span class="num g">${o.k}<small>${o.kp}%</small></span><span class="num r">${o.e}</span><span class="num ${o.eff>0?'pos':o.eff<0?'neg':''}">${o.eff}%</span></div>`).join('')}</div>`}
+  h+='</div>';
   if(S.recv)h+=`<div class="opp"><b>Annahme (${S.recv}):</b> ${['#','+','-','='].map(q=>`${esc(ZAQ.find(x=>x[0]===q)[2])} ${pct(S.rc[q]||0,S.recv)}%`).join(' · ')}</div>`;
   return h+zaExport(a)}
 
@@ -1176,11 +1209,15 @@ function zaText(a){const f=ZAf,S=zaSummary(a,f),L=[`*Zuspieler-Analyse: ${a.name
   const ln=d=>ZAC.filter(([k])=>d.c[k]).sort((p,q)=>d.c[q[0]]-d.c[p[0]]).map(([k,l])=>`${l} ${pct(d.c[k],d.n)}%${k!=='Z'&&d.top[k]?' (#'+d.top[k]+')':''}`).join(', ');
   L.push('Gesamt: '+ln(S.all),'','*Nach Rotation*');S.byR.forEach(([r,d])=>{if(d.n)L.push(`Z ${RN[r-1]} (${d.n}): ${ln(d)}`)});
   L.push('','*Nach Annahme*');S.byQ.forEach(([q,d])=>{if(d.n)L.push(`${ZAQL[q]} (${d.n}): ${ln(d)}`)});
-  L.push('','*Angreifer*');S.pl.forEach(p=>L.push(`${p.k==='Z'?'2. Ball Z':zaName(a,p.no)||'?'}: ${pct(p.n,S.all.n)}% (${p.n}), Punkte ${p.kk}, Fehler ${p.e}`));return L.join('\n')}
-function zaCSV(a){const q=v=>'"'+String(v).replace(/"/g,'""')+'"';const L=['Nr;Satz;Rotation;Annahme;Angreifer;Kategorie;Ergebnis;Eng'];
-  a.acts.forEach((x,i)=>L.push([i+1,x.s,x.r?'Z '+RN[x.r-1]:'',q(ZAQL[x.q]),x.c==='Z'?'Z':x.n?'#'+x.n:'',q(x.c?ZACL[x.c]:''),q(x.c?ZAX[x.x]:''),x.t?'ja':''].join(';')));return L.join('\n')}
+  L.push('','*Angreifer*');S.pl.forEach(p=>L.push(`${p.k==='Z'?'2. Ball Z':zaName(a,p.no)||'?'}: ${pct(p.n,S.all.n)}% (${p.n}), Punkte ${p.kk}, Fehler ${p.e}`));
+  const Z=S.z;if(Z.all.n){L.push('',`*Zuspielqualität* (${Z.all.n} von ${Z.ns} bewertet)`,ZAZ.map(([k,l])=>`${l} ${pct(Z.all.c[k],Z.all.n)}%`).join(', '));
+    Z.byQ.forEach(([q,d])=>{if(d.n)L.push(`${ZAQL[q]} (${d.n}): ${ZAZ.map(([k,l])=>`${l} ${pct(d.c[k],d.n)}%`).join(', ')}`)});
+    Z.att.forEach(([k,o])=>{if(o.n)L.push(`Angriff nach Zuspiel ${ZAZL[k]} (${o.n}): Punkte ${o.kp}%, Eff. ${o.eff}%`)})}
+  return L.join('\n')}
+function zaCSV(a){const q=v=>'"'+String(v).replace(/"/g,'""')+'"';const L=['Nr;Satz;Rotation;Annahme;Angreifer;Kategorie;Ergebnis;Zuspiel;Eng'];
+  a.acts.forEach((x,i)=>L.push([i+1,x.s,x.r?'Z '+RN[x.r-1]:'',q(ZAQL[x.q]),x.c==='Z'?'Z':x.n?'#'+x.n:'',q(x.c?ZACL[x.c]:''),q(x.c?ZAX[x.x]:''),q(x.z?ZAZL[x.z]:''),x.t?'ja':''].join(';')));return L.join('\n')}
 function zaCanvas(a){const f=ZAf,S=zaSummary(a,f),W=1080,X0=36,RH=50,rows=[['Alle',S.all],...S.byR.filter(([,d])=>d.n).map(([r,d])=>['Z '+RN[r-1],d]),null,...S.byQ.filter(([,d])=>d.n).map(([q,d])=>[ZAQ.find(x=>x[0]===q)[2]+' Annahme',d])];
-  const H=230+RH*(rows.length+1)+60+RH*(S.pl.length+1)+80;const cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');const F=(w,s)=>`${w} ${s}px system-ui, sans-serif`;c.textBaseline='middle';
+  const ZQ=S.z.att.filter(([,o])=>o.n),H=230+RH*(rows.length+1)+60+RH*(S.pl.length+1)+80+(ZQ.length?60+RH*(ZQ.length+1):0);const cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');const F=(w,s)=>`${w} ${s}px system-ui, sans-serif`;c.textBaseline='middle';
   c.fillStyle='#fff';c.fillRect(0,0,W,H);c.fillStyle='#1e2123';c.fillRect(0,0,W,150);c.fillStyle='#03a9f4';c.fillRect(0,150,W,6);
   c.fillStyle='#fff';c.font=F(800,42);c.fillText(('Zuspieler-Analyse: '+a.name).slice(0,44),X0,58);c.font=F(500,26);c.fillText(`${a.side==='own'?'Eigener Z':'Gegner-Z'} · ${a.ctx==='train'?'Training':'Match'} · ${f.s==='all'?'Gesamt':'Satz '+f.s}${f.t?' · nur eng':''} · ${S.all.n} Angriffe`,X0,110);
   const cw=(W-2*X0-220)/5;let y=196;c.font=F(600,22);c.fillStyle='#5b6b80';c.textAlign='center';ZAC.forEach(([,l],i)=>c.fillText(l,X0+220+cw*i+cw/2,y));y+=26;
@@ -1190,6 +1227,8 @@ function zaCanvas(a){const f=ZAf,S=zaSummary(a,f),W=1080,X0=36,RH=50,rows=[['All
   y+=40;c.textAlign='left';c.fillStyle='#10223a';c.font=F(800,26);c.fillText('Angreifer',X0,y);y+=34;c.font=F(600,20);c.fillStyle='#5b6b80';[['Spieler',X0+8],['Anteil',X0+560],['Punkte',X0+700],['Fehler',X0+840]].forEach(([t,x])=>c.fillText(t,x,y));y+=10;
   S.pl.forEach((p,i)=>{if(i%2===0){c.fillStyle='#f2f6fb';c.fillRect(X0,y,W-2*X0,RH)}const cy=y+RH/2;c.fillStyle='#10223a';c.font=F(700,24);c.fillText((p.k==='Z'?'2. Ball Z':zaName(a,p.no)||'?').slice(0,30),X0+8,cy);
     c.font=F(600,24);c.fillText(pct(p.n,S.all.n)+'% ('+p.n+')',X0+560,cy);c.fillStyle='#11865a';c.fillText(String(p.kk),X0+700,cy);c.fillStyle='#d9443d';c.fillText(String(p.e),X0+840,cy);y+=RH});
+  if(ZQ.length){y+=40;c.fillStyle='#10223a';c.font=F(800,26);c.fillText(`Zuspielqualität (${S.z.all.n} von ${S.z.ns} bewertet)`,X0,y);y+=34;c.font=F(600,20);c.fillStyle='#5b6b80';[['Zuspiel',X0+8],['Anteil',X0+420],['Angriffe',X0+560],['Punkte',X0+700],['Eff.',X0+840]].forEach(([t,x])=>c.fillText(t,x,y));y+=10;
+    ZQ.forEach(([k,o],i)=>{if(i%2===0){c.fillStyle='#f2f6fb';c.fillRect(X0,y,W-2*X0,RH)}const cy=y+RH/2;c.fillStyle='#10223a';c.font=F(700,24);c.fillText(zaZs(k)+' '+ZAZL[k],X0+8,cy);c.font=F(600,24);c.fillText(pct(o.n,S.z.all.n)+'%',X0+420,cy);c.fillText(String(o.n),X0+560,cy);c.fillStyle='#11865a';c.fillText(o.kp+'%',X0+700,cy);c.fillStyle=o.eff<0?'#d9443d':'#10223a';c.fillText(o.eff+'%',X0+840,cy);y+=RH})}
   c.fillStyle='#9aa7b8';c.font=F(500,20);c.fillText(new Date().toLocaleString('de-AT',{dateStyle:'short',timeStyle:'short'})+' · Volleyball Coaching',X0,H-28);return cv}
 const zaFname=(a,ext)=>{const d=new Date(),ds=d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0');return ('Zuspieler_'+a.name).normalize('NFKD').replace(/[^\w-]+/g,'_').replace(/_+/g,'_').slice(0,60)+'_'+ds+'.'+ext};
 function zaExportAs(k,a){if(k==='txt')return shareTxt(zaText(a));
@@ -1225,6 +1264,7 @@ function zaAction(a,v){const A=zaCur();
     case'zatap':{const i=clampInt(v,0,5,-1),p=A.lu[i];if(!p||ZAsw)return true;const front=i>=1&&i<=3,c=p.r==='Z'?'Z':front?p.r:'H';
       zaSnap(A);A.acts.push({s:A.set,r:zaRot(A),q:ZAq||'',n:p.no,c,x:'i',t:A.tight?1:0});if(A.acts.length>ZAACT)A.acts.shift();ZAq=null;break}
     case'zax':{const l=A.acts[A.acts.length-1];if(!l||!l.c||!ZAX[v])return true;zaSnap(A);l.x=v;break}
+    case'zaz':{const l=A.acts[A.acts.length-1];if(!l||!l.c||l.c==='Z'||!ZAZL[v])return true;zaSnap(A);l.z=l.z===v?'':v;break}
     case'zarot':zaSnap(A);if(v==='1')A.lu.push(A.lu.shift());else A.lu.unshift(A.lu.pop());break;
     case'zaset':zaSnap(A);A.set=A.set>=5?1:A.set+1;toast('Satz '+A.set);break;
     case'zatight':A.tight=!A.tight;break;
