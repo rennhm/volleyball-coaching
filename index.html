@@ -65,7 +65,7 @@ input,select{font-size:16px;min-height:44px;padding:0 12px;border:1px solid var(
 .pl button{min-height:34px;width:34px;padding:0;border-radius:50%;background:transparent;color:var(--mut)}
 .cta{width:100%;background:var(--acc);color:var(--acc-ink);font-size:18px;min-height:56px;margin-top:22px;font-family:var(--fd);font-weight:800}
 .hint{font-size:13px;color:var(--mut);margin:6px 0 0}
-.resume{margin-top:16px;padding:14px;border-radius:14px;background:var(--card);display:flex;gap:10px;align-items:center;border-left:5px solid var(--acc)}.resume div{flex:1}
+.resume{margin-top:16px;padding:14px;border-radius:14px;background:var(--card);display:flex;gap:10px;align-items:center;border-left:5px solid var(--acc)}.resume>div:first-child{flex:1}.rsb{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}.rsb button:not([style]){background:var(--bg);border:1px solid var(--line)}
 </style>
 <style>
 .board{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
@@ -280,7 +280,7 @@ body.cmp .top{min-height:46px;padding:4px 12px}body.cmp .top h1{font-size:16px}b
 
 <script>
 {
-const VERSION='3.8.2 · Dez 2026';
+const VERSION='3.8.3 · Dez 2026';
 const app=document.getElementById('app'),bar=document.getElementById('bar');
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
@@ -333,10 +333,10 @@ const sv={kind:'both',mode:'bo5',stw:3,pts:25,dec:15,names:['Heim','Gast'],teamI
 let tt;function toast(t){const e=document.getElementById('toast');e.textContent=t;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),2200)}
 /* Abschluss (Martin 12.12.): nach Spielende bzw. „Beenden“ fragen, ob gespeichert oder verworfen wird; Verwerfen mit Sicherheitsabfrage */
 function discardAsk(what,detail,f){dlg(`<p><b>${esc(what)} wirklich verwerfen?</b><br>${esc(detail)}<br><span class="hint">Alle Eingaben gehen verloren. Das kann nicht rückgängig gemacht werden.</span></p>`,[{t:'Abbrechen'},{t:'Endgültig verwerfen',f}])}
-function endAsk(early){if(!M)return;const w=vbWins(M),res=M.kind==='stat'?'':' · Sätze '+w[0]+':'+w[1];
+function endAsk(early,dash){if(!M)return;const w=vbWins(M),res=M.kind==='stat'?'':' · Sätze '+w[0]+':'+w[1];
   const done=()=>{M.done=true;M.ann=null},disc=()=>discardAsk('Spiel',M.names[0]+' – '+M.names[1],()=>{M=null;H=[];go('home');render();toast('Spiel verworfen')});
   dlg(`<p><b>${early?'Spiel beenden?':'Spiel beendet'}</b><br>${esc(M.names[0])} – ${esc(M.names[1])}${esc(res)}<br><span class="hint">Im Verlauf speichern oder verwerfen?</span></p>`,
-    [{t:early?'Weiter erfassen':'Später'},{t:'Verwerfen',f:disc},{t:'Speichern',p:1,f:()=>{done();archive();render();}}])}
+    [{t:dash?'Abbrechen':early?'Weiter erfassen':'Später'},{t:'Verwerfen',f:disc},{t:'Speichern',p:1,f:()=>{done();archive();render();}}])}
 function dlg(html,btns){const d=document.getElementById('dlg');d.innerHTML=`<div class="dlg"><div>${html}<div class="row">${btns.map((b,i)=>`<button data-dlg="${i}" ${b.p?'style="background:var(--acc);color:var(--acc-ink)"':''}>${esc(b.t)}</button>`).join('')}</div></div></div>`;d.onclick=e=>{const b=e.target.closest('[data-dlg]');if(!b)return;d.innerHTML='';const f=btns[+b.dataset.dlg].f;f&&f()}}
 const NATIVE=typeof window.Android==='object'&&window.Android!==null;
 function copyText(txt){if(NATIVE){try{Android.copy(txt);return}catch(_){}}const show=()=>dlg(`<p>Text markieren und kopieren:</p><textarea readonly>${esc(txt)}</textarea>`,[{t:'Schließen'}]);try{navigator.clipboard.writeText(txt).then(()=>toast('Kopiert'),show)}catch(e){show()}}
@@ -1400,7 +1400,8 @@ const IC={
  off:'<svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="2.5"><rect x="9" y="6" width="14" height="20" rx="2" fill="#ffd23f" stroke="none"/><rect x="25" y="10" width="14" height="20" rx="2" fill="#e4002b" stroke="none"/><path d="M10 38c4-6 12-6 16 0M30 40l8-4"/><circle cx="18" cy="34" r="3"/></svg>',
  coach:'<svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="2.5"><rect x="8" y="4" width="32" height="40" rx="3"/><path d="M8 24h32"/><circle cx="18" cy="14" r="3" fill="#fff"/><circle cx="30" cy="34" r="3" fill="#fff"/><path d="M20 16l8 14" stroke-dasharray="3 3"/></svg>'};
 /* ---------- Anleitung (Menüpunkt). REGEL: bei jedem Release mit neuer VERSION diesen Text prüfen und „Neu in dieser Version“ ersetzen. ---------- */
-const HELP_NEW=['Gesamtprüfung (3.8.2): vorzeitig beendete Spiele zeigen „Vorzeitig beendet“ statt eines falschen Siegers; Zuspieler-Analyse nennt den Filter jetzt einheitlich „Crunch Time“ (CT-Button); Zeitplan der Offiziellen passt auch auf schmale Handys; einheitliche Farben in Grafiken und Exporten; CSV-Export gegen Formel-Einschleusung in Excel geschützt',
+const HELP_NEW=['Dashboard: laufendes Spiel direkt auf der Karte „Beenden“ → Speichern oder Verwerfen (mit Sicherheitsabfrage), ohne es erst zu öffnen; gespeichertes Spiel per „Schließen“ von der Karte nehmen (bleibt im Verlauf) (3.8.3)',
+ 'Gesamtprüfung (3.8.2): vorzeitig beendete Spiele zeigen „Vorzeitig beendet“ statt eines falschen Siegers; Zuspieler-Analyse nennt den Filter jetzt einheitlich „Crunch Time“ (CT-Button); Zeitplan der Offiziellen passt auch auf schmale Handys; einheitliche Farben in Grafiken und Exporten; CSV-Export gegen Formel-Einschleusung in Excel geschützt',
  'Info: Offenlegung nach Mediengesetz und Hinweis zum Hosting (GitHub Pages) ergänzt; Quellenangaben vervollständigt (3.8.2)',
  'Regelkunde: Annahme-Aufstellung nach FIVB-Richtlinie 2025 (Positionen bis zum Aufwurf, danach Bewegung frei) und neue Auslegung der Doppelberührung präzisiert (3.8.1)',
  'Regelkunde mit Reitern Halle | Beach | Änderungen (Regeländerungen der neuen Saison, Halle und Beach, Österreich)',
@@ -1414,7 +1415,7 @@ const HELP=[
  ['Schnellstart',`<ol><li><b>Kader</b> anlegen (Dashboard → Kader): Team, Rückennummern, Namen, Positionen. Oder importieren (Datei oder kopierte Teamseite von volleynet.at).</li>
   <li><b>Neues Spiel</b> → wählen: Nur Scoren, Scoren + Statistik oder Nur Statistik. Modus (Best of 3/5, Beach, 1 Satz, eigener) und Punkte einstellen.</li>
   <li>Team aus dem Kader wählen, Startspieler mit ★ markieren, <b>Spiel starten</b>.</li>
-  <li>Laufendes Spiel jederzeit über die Karte „Fortsetzen“ am Dashboard wieder öffnen.</li><li>Am Spielende (oder mit <b>Beenden</b> unten) fragt die App: <b>Speichern</b> (in den Verlauf) oder <b>Verwerfen</b> (mit Sicherheitsabfrage, Daten gehen verloren).</li></ol>`],
+  <li>Laufendes Spiel jederzeit über die Karte am Dashboard <b>Fortsetzen</b> oder dort gleich <b>Beenden</b> (Speichern oder Verwerfen). Ein gespeichertes Spiel nimmt „Schließen“ von der Karte, es bleibt im Verlauf.</li><li>Am Spielende (oder mit <b>Beenden</b> unten) fragt die App: <b>Speichern</b> (in den Verlauf) oder <b>Verwerfen</b> (mit Sicherheitsabfrage, Daten gehen verloren).</li></ol>`],
  ['Spielstand (Scoren)',`<ul><li>Auf die Teamhälfte tippen = Punkt. − nimmt einen Punkt zurück, „Rückgängig“ die letzte Eingabe.</li>
   <li>Satz- und Matchball werden angezeigt, Satzgewinn immer mit 2 Punkten Vorsprung.</li>
   <li>Oben wechselst du zwischen <b>Spielstand | Erfassen | Auswertung</b>.</li></ul>`],
@@ -1451,7 +1452,7 @@ function viewHelp(){return `<p class="hint" style="margin-top:12px">Stand: Versi
   <div class="sec"><h2>Neu in dieser Version</h2><ul class="hnew">${HELP_NEW.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
   <div class="rules">${HELP.map(([t,b],i)=>`<details ${i===0?'open':''}><summary>${esc(t)}</summary><div class="hbody">${b}</div></details>`).join('')}</div>`}
 function viewHome(){let h='';
-  if(M)h+=`<div class="resume"><div><b>${M.done?'Letztes Spiel':'Laufendes Spiel'}</b><br><span class="hint">${esc(M.names[0])} – ${esc(M.names[1])} · ${esc(KL[M.kind]||'')}</span></div><button data-a="resume" ${M.done?'':'style="background:var(--acc);color:var(--acc-ink)"'}>${M.done?'Ansehen':'Fortsetzen'}</button></div>`;
+  if(M)h+=`<div class="resume"><div><b>${M.done?'Letztes Spiel':'Laufendes Spiel'}</b><br><span class="hint">${esc(M.names[0])} – ${esc(M.names[1])} · ${esc(KL[M.kind]||'')}</span></div><div class="rsb"><button data-a="resume" ${M.done?'':'style="background:var(--acc);color:var(--acc-ink)"'}>${M.done?'Ansehen':'Fortsetzen'}</button>${M.done&&isSaved(M)?'<button data-a="hclose" aria-label="Karte schließen (Spiel ist im Verlauf)">Schließen</button>':'<button data-a="hfin">Beenden</button>'}</div></div>`;
   h+=`<div class="dash">
   <button class="tile t1" data-a="go">${IC.both}<b>Neues Spiel</b>Scoren, Statistik oder beides</button>
   <button class="tile t2" data-a="coachhub">${IC.coach}<b>Coaching</b>Taktikboard, Trainingsplanung, Zuspieler-Analyse</button>
@@ -1551,6 +1552,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
   case'cbrot':{if(CB.n!==6)return;cbSnap();CB.own.forEach(x=>{x.s=(x.s+5)%6;[x.x,x.y]=SLOT6.own[x.s]});CB.pi=null;cbSave();break}
   case'shapp':if(NATIVE){try{Android.shareApp()}catch(_){toast('Weitergabe nicht möglich')}}return;
   case'resume':view='play';wake();break;
+  case'hfin':if(M)endAsk(!M.done,true);return;
+  case'hclose':if(M&&M.done&&isSaved(M)){M=null;H=[];save();toast('Spiel bleibt im Verlauf')}break;
   case'go':if(KL[v])sv.kind=v;go('svb');break;
   case'kind':if(KL[v])sv.kind=v;break;
   case'vbmode':{const o=VBM[v];sv.mode=v;sv.stw=o.stw;sv.pts=o.pts;sv.dec=o.dec;break}
