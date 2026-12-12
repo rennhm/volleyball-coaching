@@ -143,6 +143,7 @@ input,select{font-size:16px;min-height:44px;padding:0 12px;border:1px solid var(
 .prow{display:grid;grid-template-columns:56px minmax(0,1fr) 112px 44px;gap:6px;align-items:center;margin-top:6px}
 .prow b{font:800 20px var(--fd);text-align:center;background:var(--card);border-radius:10px;min-height:44px;display:grid;place-items:center}
 .prow button{padding:0;font-size:20px;color:var(--mut)}
+.prow input{min-width:0;width:100%}
 .tcard{width:100%;text-align:left;margin-top:8px;padding:12px 14px;display:flex;flex-direction:column;gap:2px;min-height:60px}.tcard span{font-weight:400;font-size:14px;color:var(--mut)}
 .danger{background:color-mix(in srgb,var(--b) 16%,var(--card));color:var(--b)}
 .cbbar{display:grid;gap:8px;margin-top:12px}
@@ -228,7 +229,7 @@ input,select{font-size:16px;min-height:44px;padding:0 12px;border:1px solid var(
 
 <script>
 {
-const VERSION='3.2.0 · Dez 2026';
+const VERSION='3.2.1 · Dez 2026';
 const app=document.getElementById('app'),bar=document.getElementById('bar');
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
@@ -457,7 +458,7 @@ function viewTeams(){
 function viewTeam(){const t=teamById(TE);if(!t)return viewTeams();
   return `<div class="sec"><h2>Teamname</h2><input data-tf="name" value="${esc(t.name)}" maxlength="24" aria-label="Teamname"></div>
   <div class="sec"><h2>Spieler (${t.players.length})</h2>
-  ${t.players.map((p,i)=>`<div class="prow"><b>${esc(p.no)}</b><span>${esc(p.name)||'<span class="hint">ohne Name</span>'}</span><select data-tp="${i}" aria-label="Position">${Object.entries(POS).map(([k,l])=>`<option value="${k}" ${p.pos===k?'selected':''}>${l}</option>`).join('')}</select><button data-a="tpdel" data-i="${i}" aria-label="Spieler entfernen">×</button></div>`).join('')||'<p class="hint">Noch keine Spieler.</p>'}
+  ${t.players.map((p,i)=>`<div class="prow"><b>${esc(p.no)}</b><input data-tpn="${i}" value="${esc(p.name)}" placeholder="Name nachtragen" maxlength="20" autocomplete="off" aria-label="Name Nr. ${esc(p.no)}"><select data-tp="${i}" aria-label="Position">${Object.entries(POS).map(([k,l])=>`<option value="${k}" ${p.pos===k?'selected':''}>${l}</option>`).join('')}</select><button data-a="tpdel" data-i="${i}" aria-label="Spieler entfernen">×</button></div>`).join('')||'<p class="hint">Noch keine Spieler.</p>'}
   <div class="row" style="margin-top:12px"><input id="tno" style="flex:0 0 76px" type="number" inputmode="numeric" placeholder="Nr." min="0" max="99"><input id="tpn" placeholder="Name" maxlength="20"><button data-a="tpadd" style="flex:0 0 auto">+ Spieler</button></div></div>
   <button class="danger" style="width:100%;margin-top:28px" data-a="tdel">Team löschen</button>`}
 function addPlayer(list,noEl,nmEl,max,extra){const n=clampInt(noEl.value,0,99,NaN);
@@ -1217,7 +1218,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
   case'sadd':{const tmp=[...M.players];if(!addPlayer(tmp,document.getElementById('sno'),document.getElementById('snm'),30,{pos:''}))return;const np=tmp.find(p=>!M.players.includes(p));snap();M.players.push(np);break}
   case'ex':if(['txt','png','pdf','csv'].includes(v))exportAs(v,CM);return;
   case'ack':if(M)M.ann=null;break;
-  case'undo':if(H.length){try{M=JSON.parse(H.pop())}catch(_){}}break;
+  case'undo':if(H.length){try{M=JSON.parse(H.pop());const tm=M.teamId&&teamById(M.teamId);if(tm)M.players.forEach(q=>{const k=tm.players.find(x=>+x.no===+q.no);if(k&&k.name&&!q.name)q.name=k.name})}catch(_){}}break;
   case'new':{const goH=()=>{sv.kind=M.kind;M=null;H=[];go('svb');render()};
     if(isSaved(M))dlg('<p><b>Neues Spiel starten?</b><br>Dieses Spiel ist im Verlauf gespeichert.</p>',[{t:'Abbrechen'},{t:'Neues Spiel',p:1,f:goH}]);
     else dlg('<p><b>Neues Spiel starten?</b><br>Aktuelles Spiel im Verlauf speichern?</p>',[{t:'Abbrechen'},{t:'Nicht speichern',f:goH},{t:'Speichern',p:1,f:()=>{archive();goH()}}]);return}
@@ -1229,6 +1230,11 @@ document.addEventListener('change',e=>{const el=e.target;
   if((view==='zas'||view==='zap')&&zaChange(el))return;
   if(el.id==='offT'){if(/^\d{2}:\d{2}$/.test(el.value)){OFS.t=el.value;offSave();render()}return}
   if(el.dataset.tf==='name'){const tm=teamById(TE);if(tm){tm.name=el.value.trim().slice(0,24)||tm.name;saveTeams()}return}
+  if(el.dataset.tpn!==undefined){const tm=teamById(TE),p=tm&&tm.players[+el.dataset.tpn];if(!p)return;const old=p.name,nm=el.value.replace(/[\u0000-\u001f\u007f]/g,'').trim().slice(0,20);el.value=nm;if(nm===old)return;p.name=nm;saveTeams();
+    /* Name auch im Setup und im laufenden Spiel desselben Teams nachziehen (gleiche Nr., dort leer oder alter Name) */
+    const upd=l=>(l||[]).forEach(q=>{if(+q.no===+p.no&&(!q.name||q.name===old))q.name=nm});
+    if(sv.teamId===tm.id)upd(sv.players);if(M&&M.teamId===tm.id){upd(M.players);save()}
+    toast(nm?'Name gespeichert':'Name entfernt');return}
   if(el.dataset.tp!==undefined){const tm=teamById(TE),p=tm&&tm.players[+el.dataset.tp];if(p&&Object.prototype.hasOwnProperty.call(POS,el.value)){p.pos=el.value;saveTeams()}return}
   const f=el.dataset.f;if(!f||view!=='svb')return;
   if(f==='n0'||f==='n1'){sv.names[+f[1]]=el.value.trim().slice(0,24);return}
