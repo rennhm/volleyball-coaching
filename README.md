@@ -14,7 +14,7 @@ Volleyball-App für Trainer: Punkte zählen, Spielerstatistik, Kader, Regelkunde
 | **Export** | Ganzes Spiel oder einzelner Spieler als WhatsApp-Text, Teilen-Menü, Bild (PNG), PDF (A4) oder CSV (Excel) |
 | **Kader** | Mehrere Teams mit Rückennummer, Name und Position · Team beim Spielstart wählen, Spieler pro Spiel ergänzen oder entfernen · Export als JSON/CSV, Import aus Datei oder eingefügtem Text (z. B. Teamseite von volleynet.at) |
 | **Verlauf** | Bis zu 30 gespeicherte Spiele mit Statistik |
-| **Regelkunde** | Kurzfassung FIVB-Regeln 2025–2028 und NÖVV-Bestimmungen, Neuerungen markiert |
+| **Regelkunde** | Kurzfassung FIVB-Regeln 2025–2028 und NÖVV-Bestimmungen, Neuerungen 2025 markiert, FIVB-Tests 2026 getrennt · Suche über Regelkunde und Offizielle mit Trefferhervorhebung |
 | **Offizielle** | Zeitplan vor dem Spiel ab Anpfiffzeit (Standard/Bundesliga) · Aufgaben von 1. SR, 2. SR, Schreiber, Linienrichter, Coach und Team |
 | **Taktikboard** | 3 gg 3, 4 gg 4, 6 gg 6 · Spieler und Ball verschieben, Laufwege zeichnen · 5:1-Annahme im Dreierriegel (Z1–Z2), 4 Abwehrvarianten mit Libero auf Pos. 5, Spielsituationen · Kurzüberblick Spielsysteme |
 | **Trainingsplanung** | Zielgruppe nach Altersklasse und Niveau · 54 Übungen in 10 Kategorien mit Suche und Filter · Einheit mit Phasen, Minuten, Notizen und Zeitsumme · Als Vorlage duplizieren · Eigene Übungen mit Skizze vom Taktikboard · Teilen per WhatsApp |
