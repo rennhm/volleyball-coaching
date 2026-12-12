@@ -231,7 +231,7 @@ input,select{font-size:16px;min-height:44px;padding:0 12px;border:1px solid var(
 
 <script>
 {
-const VERSION='3.3.1 · Dez 2026';
+const VERSION='3.4.0 · Dez 2026';
 const app=document.getElementById('app'),bar=document.getElementById('bar');
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
@@ -1054,7 +1054,8 @@ let zs={side:'opp',ctx:'match',name:'',teamId:null,lu:zaLu0()};
 const zaCur=()=>ZA.list.find(a=>a.id===ZAid);
 const zaRot=a=>a.lu.findIndex(p=>p.r==='Z')+1;
 const zaSnap=a=>{ZAH.push(JSON.stringify(a));if(ZAH.length>100)ZAH.shift()};
-const zaName=(a,no)=>{if(!no)return '';const t=a.side==='own'&&a.teamId&&teamById(a.teamId),p=t&&t.players.find(x=>String(x.no)===String(no));return '#'+no+(p&&p.name?' '+p.name:'')};
+const zaPN=(a,no)=>{const t=no&&a.teamId&&teamById(a.teamId),p=t&&t.players.find(x=>String(x.no)===String(no));return p&&p.name?p.name.slice(0,14):''};
+const zaName=(a,no)=>{if(!no)return '';const t=a.teamId&&teamById(a.teamId),p=t&&t.players.find(x=>String(x.no)===String(no));return '#'+no+(p&&p.name?' '+p.name:'')};
 const zaCell=(k,p,front)=>p.r==='Z'?'Z (2. Ball)':!front?(ZAv==='att'&&k===4?'Hinten · Pipe':'Hinten'):ZAR[p.r];
 const zaRotL=r=>r?'Z auf '+RN[r-1]:'ohne Z';
 const pct=(n,d)=>d?Math.round(100*n/d):0;
@@ -1084,14 +1085,18 @@ function viewZA(){const L=[...ZA.list].sort((p,q)=>q.ts-p.ts);
   return `<button class="cta" style="margin-top:16px" data-a="zanew">+ Neue Analyse</button>
   <div class="sec"><h2>Gespeicherte Analysen (${L.length}/${ZAMAX})</h2>${L.map(a=>`<div class="hrow"><button class="hopen" data-a="zaopen" data-v="${esc(a.id)}"><b>${esc(a.name)}</b><span>${a.side==='own'?'Eigener Z':'Gegner-Z'} · ${a.ctx==='train'?'Training':'Match'} · ${a.acts.filter(x=>x.c).length} Angriffe</span><small>${esc(fmtD(a.ts))}</small></button><button class="hdel" data-a="zadel" data-v="${esc(a.id)}" aria-label="Analyse löschen">×</button></div>`).join('')||'<p class="hint">Noch keine Analyse.</p>'}</div>
   <p class="hint" style="margin-top:16px">Methode „Setter Distribution“ wie in Data Volley/VolleyStation, vereinfacht für eine Person: je Angriffsaufbau Annahmequalität und Angreifer antippen. Daraus ergibt sich, wen der Zuspieler je Rotation und Annahme bevorzugt. Gegner nur mit Rückennummern, alles bleibt auf diesem Gerät.</p>`}
-function zaLuEd(lu,key){const ord=[3,2,1,4,5,0];/* Feldansicht: vorne IV III II, hinten V VI I */
-  return `<div class="zlu">${ord.map(i=>`<label><span class="lbl">Pos. ${RN[i]}</span><input type="number" inputmode="numeric" min="0" max="99" placeholder="Nr." data-${key}n="${i}" value="${esc(lu[i].no)}"><select data-${key}r="${i}" aria-label="Funktion Pos. ${RN[i]}">${Object.entries(ZAR).map(([k,l])=>`<option value="${k}" ${lu[i].r===k?'selected':''}>${l}</option>`).join('')}</select></label>`).join('')}</div>`}
+/* Spielerfeld je Position: mit Kader-Team Auswahl aus dem Kader, sonst Rückennummer frei */
+function zaPlSel(lu,i,key,t){const cur=lu[i].no,inT=t.players.some(p=>String(p.no)===cur);
+  return `<select data-${key}n="${i}" aria-label="Spieler Pos. ${RN[i]}"><option value="">– Spieler –</option>${cur&&!inT?`<option value="${esc(cur)}" selected>#${esc(cur)} (nicht im Kader)</option>`:''}${t.players.map(p=>{const v=String(p.no),o=lu.findIndex(x=>x.no===v);
+    return `<option value="${esc(v)}" ${cur===v?'selected':''}>#${esc(v)}${p.name?' '+esc(p.name):''}${POS[p.pos]&&p.pos?' · '+esc(POS[p.pos]):''}${o>=0&&o!==i?' (Pos. '+RN[o]+')':''}</option>`}).join('')}</select>`}
+function zaLuEd(lu,key,t){const ord=[3,2,1,4,5,0];/* Feldansicht: vorne IV III II, hinten V VI I */
+  return `<div class="zlu">${ord.map(i=>`<label><span class="lbl">Pos. ${RN[i]}</span>${t&&t.players.length?zaPlSel(lu,i,key,t):`<input type="number" inputmode="numeric" min="0" max="99" placeholder="Nr." data-${key}n="${i}" value="${esc(lu[i].no)}">`}<select data-${key}r="${i}" aria-label="Funktion Pos. ${RN[i]}">${Object.entries(ZAR).map(([k,l])=>`<option value="${k}" ${lu[i].r===k?'selected':''}>${l}</option>`).join('')}</select></label>`).join('')}</div>`}
 function viewZAS(){
   return `<div class="sec"><h2>Welcher Zuspieler?</h2><div class="chips"><button class="chip ${zs.side==='opp'?'on':''}" data-a="zaside" data-v="opp">Gegner</button><button class="chip ${zs.side==='own'?'on':''}" data-a="zaside" data-v="own">Eigenes Team</button></div></div>
   <div class="sec"><h2>Anlass</h2><div class="chips"><button class="chip ${zs.ctx==='match'?'on':''}" data-a="zactx" data-v="match">Match</button><button class="chip ${zs.ctx==='train'?'on':''}" data-a="zactx" data-v="train">Training</button></div></div>
-  ${zs.side==='own'&&TEAMS.length?`<div class="sec"><h2>Team aus dem Kader (für Namen und Funktionen)</h2><div class="chips"><button class="chip ${!zs.teamId?'on':''}" data-a="zateam" data-v="">Ohne</button>${TEAMS.map(t=>`<button class="chip ${zs.teamId===t.id?'on':''}" data-a="zateam" data-v="${esc(t.id)}">${esc(t.name)}</button>`).join('')}</div></div>`:''}
+  ${TEAMS.length?`<div class="sec"><h2>Team aus dem Kader (Spieler, Namen, Funktionen)</h2><div class="chips"><button class="chip ${!zs.teamId?'on':''}" data-a="zateam" data-v="">Ohne</button>${TEAMS.map(t=>`<button class="chip ${zs.teamId===t.id?'on':''}" data-a="zateam" data-v="${esc(t.id)}">${esc(t.name)}</button>`).join('')}</div></div>`:''}
   <div class="sec"><h2>Bezeichnung</h2><input data-zsname value="${esc(zs.name)}" maxlength="24" placeholder="${zs.side==='opp'?'z. B. Gegner, Runde 5':'z. B. Training Di'}" aria-label="Bezeichnung"></div>
-  <div class="sec"><h2>Startaufstellung (Netz oben)</h2>${zaLuEd(zs.lu,'zs')}<p class="hint">Rückennummer und Funktion je Position. Genau ein Spieler muss Zuspiel sein. Libero nicht eintragen: Er greift nicht an.</p></div>
+  <div class="sec"><h2>Startaufstellung (Netz oben)</h2>${zaLuEd(zs.lu,'zs',zs.teamId&&teamById(zs.teamId))}<p class="hint">${zs.teamId&&teamById(zs.teamId)?'Spieler aus dem Kader und Funktion je Position; die Funktion wird aus dem Kader übernommen. Bereits gesetzte Spieler tauschen die Position.':'Rückennummer und Funktion je Position.'} Genau ein Spieler muss Zuspiel sein. Libero nicht eintragen: Er greift nicht an.</p></div>
   <button class="cta" data-a="zastart">Analyse starten</button>`}
 function viewZAP(){const a=zaCur();if(!a){view='za';return viewZA()}
   let h=`<div class="seg"><button class="${ZAtab==='rec'?'on':''}" data-a="zatab" data-v="rec">Erfassen</button><button class="${ZAtab==='sum'?'on':''}" data-a="zatab" data-v="sum">Auswertung</button></div>`;
@@ -1102,12 +1107,12 @@ function zaRec(a){const r=zaRot(a),last=a.acts[a.acts.length-1],ord=zaForm(a);
   <div class="zq">${ZAQ.map(([k,l,s])=>`<button class="${ZAq===k?'on':''} q${k==='-'?'m':k==='='?'e':k==='#'?'p':k==='+'?'g':'t'}" data-a="zaq" data-v="${esc(k)}" aria-pressed="${ZAq===k}"><b>${esc(s)}</b><small>${l}</small></button>`).join('')}</div>
   <div class="zview"><span>${ZAv==='att'?'Angriffsformation (nach Positionswechsel)':'Grundaufstellung (Rotation)'}</span><button data-a="zaview">${ZAv==='att'?'⇄ Grundaufstellung':'⇄ Angriff'}</button></div>
   <div class="zcourt${ZAsw?' sw':''}"><div class="znet">Netz</div>${ord.map((i,k)=>{const p=a.lu[i],front=i>=1&&i<=3;
-    return `<button class="zp${p.r==='Z'?' z':''}${front?' f':''}" data-a="zatap" data-v="${i}" ${ZAsw?'disabled':''}><b>${p.no?'#'+esc(p.no):'?'}</b><small>${ZAv==='base'?RN[i]+' · ':''}${esc(zaCell(k,p,front))}</small></button>`}).join('')}</div>`;
+    return `<button class="zp${p.r==='Z'?' z':''}${front?' f':''}" data-a="zatap" data-v="${i}" ${ZAsw?'disabled':''}><b>${p.no?'#'+esc(p.no):'?'}</b>${zaPN(a,p.no)?`<small>${esc(zaPN(a,p.no))}</small>`:''}<small>${ZAv==='base'?RN[i]+' · ':''}${esc(zaCell(k,p,front))}</small></button>`}).join('')}</div>`;
   if(last&&last.c)h+=`<div class="zres"><span>Letzter: <b>${esc(last.c==='Z'?'2. Ball Z':zaName(a,last.n)||ZACL[last.c])}</b> ${esc(ZACL[last.c])}${last.q?' · '+esc(ZAQ.find(q=>q[0]===last.q)[2]):''}</span><div>${Object.entries(ZAX).map(([k,l])=>`<button class="${last.x===k?'on':''} x${k}" data-a="zax" data-v="${k}">${l}</button>`).join('')}</div></div>`;
   else if(last&&last.q==='=')h+=`<div class="zres"><span>Letzter: <b>Annahmefehler</b> (${esc(zaRotL(last.r))})</span></div>`;
   h+=zaLive(a);
   h+=`<div class="row" style="margin-top:10px"><button data-a="zasw" class="${ZAsw?'on':''}" style="${ZAsw?'background:var(--acc);color:var(--acc-ink)':''}">${ZAsw?'✓ Wechsel fertig':'⇄ Wechsel / Aufstellung'}</button></div>`;
-  if(ZAsw)h+=zaLuEd(a.lu,'zp')+'<p class="hint">Änderungen gelten ab sofort. Rotation über ↺ ↻.</p>';
+  if(ZAsw)h+=zaLuEd(a.lu,'zp',a.teamId&&teamById(a.teamId))+'<p class="hint">Änderungen gelten ab sofort. Rotation über ↺ ↻.</p>';
   const rec=a.acts.slice(-6).reverse();
   if(rec.length)h+=`<div class="sec"><h2>Letzte Eingaben</h2>${rec.map((x,j)=>{const i=a.acts.length-1-j;return `<div class="zlog"><span>S${x.s} · ${esc(zaRotL(x.r))} · ${esc(x.q?ZAQ.find(q=>q[0]===x.q)[2]:'–')} → <b>${esc(x.c?(x.c==='Z'?'2. Ball Z':(zaName(a,x.n)||'?')+' '+ZACL[x.c]):'Annahmefehler')}</b>${x.c?' · '+esc(ZAX[x.x]):''}${x.t?' · eng':''}</span><button data-a="zadela" data-v="${i}" aria-label="Eingabe löschen">×</button></div>`}).join('')}</div>`;
   h+=`<p class="hint">Ablauf: Annahme antippen (# perfekt, + gut, − schlecht, = Fehler, Abw. = Angriff nach Abwehr/Freeball), dann den Angreifer. Tipp auf den Z = 2. Ball. Ergebnis optional, Standard „im Spiel“. Rotation weiterschalten, wenn das beobachtete Team rotiert. Das Feld zeigt die Angriffsformation nach dem Positionswechsel (vorne Außen links, Mitte, Diagonal bzw. Z rechts; hinten Pipe in der Mitte), umschaltbar auf die Grundaufstellung.</p>`;
@@ -1160,7 +1165,7 @@ function zaAction(a,v){const A=zaCur();
   case'zanew':zs={side:'opp',ctx:'match',name:'',teamId:null,lu:zaLu0()};go('zas');break;
   case'zaopen':if(!ZA.list.some(x=>x.id===v))return true;ZAid=v;ZAtab='rec';ZAq=null;ZAH=[];ZAsw=false;ZAf={s:'all',t:false};go('zap');break;
   case'zadel':{const x=ZA.list.find(z=>z.id===v);if(!x)return true;dlg(`<p><b>Analyse löschen?</b><br>${esc(x.name)}<br><span class="hint">${esc(fmtD(x.ts))}</span></p>`,[{t:'Abbrechen'},{t:'Löschen',p:1,f:()=>{ZA.list=ZA.list.filter(z=>z.id!==x.id);zaSave();render()}}]);return true}
-  case'zaside':zs.side=v==='own'?'own':'opp';if(zs.side==='opp')zs.teamId=null;break;
+  case'zaside':zs.side=v==='own'?'own':'opp';break;
   case'zactx':zs.ctx=v==='train'?'train':'match';break;
   case'zateam':{if(!v){zs.teamId=null;break}const t=teamById(v);if(!t)return true;zs.teamId=v;if(!zs.name)zs.name=t.name;
     zs.lu.forEach(p=>{const q=t.players.find(x=>String(x.no)===p.no);if(q&&ZAR[q.pos])p.r=q.pos});break}
@@ -1191,8 +1196,12 @@ function zaChange(el){const d=el.dataset;let lu=null,i=-1,k='';
   for(const [key,L] of [['zs',view==='zas'?zs.lu:null],['zp',view==='zap'&&zaCur()?zaCur().lu:null]]){if(!L)continue;
     if(d[key+'n']!==undefined){lu=L;i=+d[key+'n'];k='n'}else if(d[key+'r']!==undefined){lu=L;i=+d[key+'r'];k='r'}}
   if(!lu||!lu[i])return false;if(view==='zap')zaSnap(zaCur());
-  if(k==='n'){const n=String(el.value).trim();lu[i].no=/^\d{1,2}$/.test(n)?String(+n):'';el.value=lu[i].no;
-    if(view==='zas'&&zs.teamId){const t=teamById(zs.teamId),q=t&&t.players.find(x=>String(x.no)===lu[i].no);if(q&&ZAR[q.pos]){lu[i].r=q.pos;render()}}}
+  if(k==='n'){const n=String(el.value).trim(),old=lu[i].no,no=/^\d{1,2}$/.test(n)?String(+n):'',tid=view==='zas'?zs.teamId:zaCur().teamId,t=tid&&teamById(tid);
+    const rk=j=>{const q=t&&t.players.find(x=>String(x.no)===lu[j].no);if(q&&ZAR[q.pos])lu[j].r=q.pos};
+    /* Aus dem Kader gewählt und schon anderswo gesetzt: Positionen tauschen */
+    const o=el.tagName==='SELECT'&&no?lu.findIndex((x,j)=>j!==i&&x.no===no):-1;
+    if(o>=0){const r=lu[o].r;lu[o].no=old;lu[o].r=lu[i].r;lu[i].r=r;if(old)rk(o)}
+    lu[i].no=no;el.value=no;rk(i);if(view==='zas'&&t)render()}
   else if(ZAR[el.value])lu[i].r=el.value;
   if(view==='zap'){zaSave();render()}return true}
 
