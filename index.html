@@ -113,6 +113,7 @@ input,select{font-size:16px;min-height:44px;padding:0 12px;border:1px solid var(
 .oppr{display:grid;grid-template-columns:50px minmax(0,1fr) minmax(0,1fr);gap:4px;margin-top:8px;align-items:center}.oppr.opt{margin:0 0 8px}
 .oppr span{font-size:11px;font-weight:600;text-align:center;color:var(--mut)}.oppr button{min-height:48px;font-size:14px}
 .oppr .ap{background:color-mix(in srgb,var(--ok) 28%,var(--card));color:var(--ok)}.oppr .ef{background:color-mix(in srgb,var(--b) 26%,var(--card));color:var(--b)}.oppr .ap b,.oppr .ef b{color:var(--ink)}
+.oppr.opt{grid-template-columns:50px repeat(4,minmax(0,1fr))}.efg{display:contents}.oppr.opt button{padding:0 2px;font-size:11px;line-height:1.15;display:flex;flex-direction:column;align-items:center;justify-content:center}.oppr.opt b{font-size:16px}
 .ev{margin-top:12px}
 .evh,.evr{display:grid;grid-template-columns:minmax(0,1fr) 44px 56px 64px;gap:6px;align-items:center}
 .evh{position:sticky;top:var(--hh,67px);z-index:3;background:var(--bg);padding-top:6px;box-shadow:0 6px 6px -6px rgba(0,0,0,.25);font-size:12px;color:var(--mut);font-weight:600;text-align:right;border-bottom:1px solid var(--line);padding-bottom:4px}
@@ -352,7 +353,10 @@ function vbAgg(m,f){return pOrder(m,f==='all'?0:+f).map(pi=>{const p=m.players[p
   Object.keys(m.st).forEach(s=>{if(f!=='all'&&+s!==+f)return;const x=m.st[s][pi];if(x)CATS.forEach(([k])=>{r[k][0]+=x[k][0];r[k][1]+=x[k][1];if(N3.has(k))r[k][2]+=n0(x[k])})});
   const plus=BCK.reduce((a,[k])=>a+r[k][0],0),minus=BCK.reduce((a,[k])=>a+r[k][1],0),any=CATS.some(([k])=>r[k][0]||r[k][1]||n0(r[k]));
   return{p,pi,r,plus,minus,any,pts:r.ang[0]+r.blk[0]+r.srv[0],bil:plus-minus}})}
-function vbOpp(m,f){const o={ap:0,ef:0};Object.keys(m.op).forEach(s=>{if(f!=='all'&&+s!==+f)return;o.ap+=m.op[s].ap;o.ef+=m.op[s].ef});return o}
+/* Gegner: ap = Angriffspunkte, ef = Eigenfehler gesamt, davon fa = Angriff, fs = Service; Rest = Sonstiges (ältere Daten: alles Sonstiges) */
+const efO=o=>Math.max(0,o.ef-(o.fa||0)-(o.fs||0));
+function vbOpp(m,f){const o={ap:0,ef:0,fa:0,fs:0};Object.keys(m.op).forEach(s=>{if(f!=='all'&&+s!==+f)return;const x=m.op[s];o.ap+=x.ap;o.ef+=x.ef;o.fa+=x.fa||0;o.fs+=x.fs||0});return o}
+const efTxt=o=>`Eigenfehler ${o.ef}${o.ef?` (Angriff ${o.fa||0}, Service ${o.fs||0}, Sonstiges ${efO(o)})`:''}`;
 const sgn=n=>n>0?'+'+n:String(n);
 const brk=r=>CATS.map(([k,,s])=>`${s} ${fmtC(k,r[k])}`).join(' · ');
 const filLbl=f=>f==='all'?'Gesamt':'Satz '+(+f+1);
@@ -363,13 +367,13 @@ function vbText(m,f){const L=[];
   if(m.kind!=='stat')L.push(setsLine(m));
   L.push(`Statistik ${filLbl(f)} · Pkt = Angriff/Block/Service +, Fehler = alle − außer Sonstiges`,'');
   vbSorted(m,f).forEach(x=>{if(!x.any)return;L.push(`*${pName(x.p)}*  Bilanz ${sgn(x.bil)} | Pkt ${x.pts} | Fehler ${x.minus}`,brk(x.r)+(atk(x.r.ang).n?'\n'+atkTxt(x.r.ang):''))});
-  const o=vbOpp(m,f);L.push('',`*Gegner:* Angriffspunkte ${o.ap} | Eigenfehler ${o.ef}`);
+  const o=vbOpp(m,f);L.push('',`*Gegner:* Angriffspunkte ${o.ap} | ${efTxt(o)}`);
   return L.join('\n')}
 function vbCSV(m){const L=['Nr;Name;Satz;'+csvH()+';Punkte;Fehler;Bilanz;Angriffe;Angriff Erfolg %;Angriff Effizienz %'];
   Object.keys(m.st).sort((a,b)=>a-b).forEach(s=>pOrder(m,+s).forEach(pi=>{const r=m.st[s][pi],p=m.players[pi];if(!r)return;
     const pl=BCK.reduce((a,[k])=>a+r[k][0],0),mi=BCK.reduce((a,[k])=>a+r[k][1],0);
     L.push([p.no,String(p.name).replace(/[;\n]/g,','),+s+1,...CATS.flatMap(([k])=>csvC(k,r[k])),r.ang[0]+r.blk[0]+r.srv[0],mi,pl-mi,...atkCSV(r.ang)].join(';'))}));
-  L.push('','Gegner;Satz;Angriffspunkte;Eigenfehler');Object.keys(m.op).sort((a,b)=>a-b).forEach(s=>L.push(['Gegner',+s+1,m.op[s].ap,m.op[s].ef].join(';')));
+  L.push('','Gegner;Satz;Angriffspunkte;Eigenfehler;EF Angriff;EF Service;EF Sonstiges');Object.keys(m.op).sort((a,b)=>a-b).forEach(s=>{const o=m.op[s];L.push(['Gegner',+s+1,o.ap,o.ef,o.fa||0,o.fs||0,efO(o)].join(';'))});
   if(m.kind!=='stat')L.push('','Sätze;'+m.sets.map(s=>s.join(':')).join(';'));return L.join('\n')}
 function vbCanvas(m,f){const rows=vbSorted(m,f),o=vbOpp(m,f),w=vbWins(m);
   const W=1080,X0=36,RH=58,cols=[['Spieler',250,'l'],...CATS.map(([,, s])=>[s,92,'c']),['Pkt',82,'c'],['Fehler',92,'c'],['Bilanz',110,'c']];
@@ -385,7 +389,7 @@ function vbCanvas(m,f){const rows=vbSorted(m,f),o=vbOpp(m,f),w=vbWins(m);
     CATS.forEach(([k],i)=>{const mx=cx[i+1]+cols[i+1][1]/2;c.font=F(600,25);const an=N3.has(k),d=an?7+14:7;c.textAlign='right';c.fillStyle='#11865a';c.fillText(r.r[k][0],mx-d,cy);c.textAlign='center';c.fillStyle='#9aa7b8';c.fillText(an?'/'+n0(r.r[k])+'/':'/',mx,cy);c.textAlign='left';c.fillStyle='#d9443d';c.fillText(r.r[k][1],mx+d,cy)});
     c.textAlign='center';c.font=F(700,28);c.fillStyle='#10223a';c.fillText(r.pts,cx[6]+cols[6][1]/2,cy);c.fillStyle='#d9443d';c.fillText(r.minus,cx[7]+cols[7][1]/2,cy);
     c.fillStyle=r.bil>0?'#11865a':r.bil<0?'#d9443d':'#5b6b80';c.font=F(800,32);c.fillText(sgn(r.bil),cx[8]+cols[8][1]/2,cy);y+=RH});
-  y+=30;c.textAlign='left';c.fillStyle='#10223a';c.font=F(700,28);c.fillText(`Gegner: Angriffspunkte ${o.ap}  ·  Eigenfehler ${o.ef}`,X0,y);
+  y+=30;c.textAlign='left';c.fillStyle='#10223a';c.font=F(700,28);c.fillText(`Gegner: Angriffspunkte ${o.ap}  ·  ${efTxt(o)}`.slice(0,70),X0,y);
   c.fillStyle='#9aa7b8';c.font=F(500,21);c.fillText('Pkt = Angriff+, Block+, Service+  ·  Fehler/Bilanz ohne Sonstiges',X0,y+44);
   c.fillText(new Date().toLocaleString('de-AT',{dateStyle:'short',timeStyle:'short'}),X0,H-24);
   return cv}
@@ -405,16 +409,16 @@ function addForm(){return `<div class="row" style="margin-top:12px"><input id="s
 function vbStat(m){
   let h=`<div class="tabs"><button class="${tab==='rec'?'on':''}" data-a="tab" data-v="rec">Erfassen</button><button class="${tab==='sum'?'on':''}" data-a="tab" data-v="sum">Auswertung</button></div>`;
   if(!m.players.length)return h+`<p class="hint" style="margin-top:14px">Noch keine Spieler. Rückennummer eintragen:</p>`+addForm();
-  if(tab==='rec'){const s=m.ss,op=m.op[s]||{ap:0,ef:0};
+  if(tab==='rec'){const s=m.ss,op=m.op[s]||{ap:0,ef:0};const eb=(k,l,n)=>`<button class="ef" data-a="op" data-k="${k}" aria-label="Gegner Eigenfehler ${l}">${l}<b>${n}</b></button>`;
     h+=`<div class="setsel"><span>Satz</span>${Array.from({length:vbMaxSets(m)},(_,i)=>`<button class="${i===s?'on':''}" data-a="ss" data-v="${i}">${i+1}</button>`).join('')}${m.kind==='both'?`<span class="stnow">${s===m.sets.length&&!m.done?'Stand <b>'+m.cur[0]+':'+m.cur[1]+'</b>':(m.sets[s]?'Satz <b>'+m.sets[s][0]+':'+m.sets[s][1]+'</b>':'')}</span>`:''}</div>
     <div class="kmbar ${KM?'on':''}">${RM?'':`<button data-a="km" aria-pressed="${KM}">${KM?'✓ Korrektur beenden':'✎ Korrigieren'}</button>`}${KM?'':`<button class="rmb${RM?' on':''}" data-a="rm" aria-pressed="${RM}">${RM?'✓ Fertig':'⇅ Reihenfolge'}</button>`}<span>${KM?'Korrekturmodus: Tippen zieht 1 ab':RM?'★ = Startspieler (oben), Pfeile = Reihenfolge':''}</span></div>`;
     if(RM)return h+rmList(m,s);
-    h+=`<div class="oppr opt${KM?' km':''}"><span>Gegner</span><button class="ap" data-a="op" data-k="ap">Angriffspunkt <b>${op.ap}</b></button><button class="ef" data-a="op" data-k="ef">Eigenfehler <b>${op.ef}</b></button></div>`;
+    h+=`<div class="oppr opt${KM?' km':''}"><span>Gegner</span><button class="ap" data-a="op" data-k="ap" aria-label="Gegner Angriffspunkt">Ang.-Pkt<b>${op.ap}</b></button><div class="efg" role="group" aria-label="Gegner Eigenfehler">${eb('fa','EF Ang',op.fa||0)}${eb('fs','EF Srv',op.fs||0)}${eb('fo','EF Son',efO(op))}</div></div>`;
     const L=pOrder(m,s),ns=nStart(m,s);
     h+=`<div class="mx${KM?' km':''}"><div class="mxh"><span>Nr.</span>${CATS.map(([,,sh])=>`<span>${sh}</span>`).join('')}</div>
     ${L.map((pi,ix)=>{const p=m.players[pi],r=(m.st[s]&&m.st[s][pi])||Z();return `${ns&&ix===0?`<div class="mxsep">Start (${ns})</div>`:''}${ns&&ix===ns?'<div class="mxsep">Bank</div>':''}<div class="mxr"><div class="mxp${isS(m,s,pi)?' st':''}"><b>${esc(p.no)}</b><small>${esc(p.name)}</small></div>${CATS.map(([k])=>`<div class="mxc${N3.has(k)?' a3':''}" id="c${pi}${k}"><button class="p${r[k][0]?'':' z'}" data-a="st" data-i="${pi}" data-k="${k}" data-v="0" aria-label="${esc(pName(p))} ${k} plus">+${r[k][0]}</button>${N3.has(k)?`<button class="n${n0(r[k])?'':' z'}" data-a="st" data-i="${pi}" data-k="${k}" data-v="2" aria-label="${esc(pName(p))} ${k} neutral">${n0(r[k])}</button>`:''}<button class="m${r[k][1]?'':' z'}" data-a="st" data-i="${pi}" data-k="${k}" data-v="1" aria-label="${esc(pName(p))} ${k} minus">−${r[k][1]}</button></div>`).join('')}</div>`}).join('')}
     </div>
-    <p class="hint">Oben = plus, unten = minus, bei Angriff und Annahme Mitte = 0 (neutral, ohne Wertung).${m.kind==='both'?' Angriff/Block/Service und Gegner-Buttons zählen im laufenden Satz automatisch zum Stand, Annahme und Sonstiges nicht.':''} Letzte Eingabe zurücknehmen: „Rückgängig“. Ältere Fehler: „Korrigieren“ antippen, dann den falschen Wert antippen (−1).</p>`+addForm();
+    <p class="hint">Oben = plus, unten = minus, bei Angriff und Annahme Mitte = 0 (neutral, ohne Wertung).${m.kind==='both'?' Gegner oben: Ang.-Pkt = Angriffspunkt, EF = Eigenfehler (Angriff/Service/Sonstiges). Angriff/Block/Service und Gegner-Buttons zählen im laufenden Satz automatisch zum Stand, Annahme und Sonstiges nicht.':''} Letzte Eingabe zurücknehmen: „Rückgängig“. Ältere Fehler: „Korrigieren“ antippen, dann den falschen Wert antippen (−1).</p>`+addForm();
     return h}
   return h+vbSum(m)}
 function rmList(m,set){const L=pOrder(m,set),ns=nStart(m,set),S=pi=>isS(m,set,pi);
@@ -426,7 +430,7 @@ function vbSum(m){
   return `<div class="chips" style="margin-top:12px"><button class="chip ${f==='all'?'on':''}" data-a="fil" data-v="all">Gesamt</button>${Array.from({length:n},(_,i)=>`<button class="chip ${String(f)===String(i)?'on':''}" data-a="fil" data-v="${i}">Satz ${i+1}</button>`).join('')}</div>
   <div class="ev"><div class="evh"><button data-a="srt" data-v="no" class="${srt==='no'?'on':''}">Spieler</button><span>Pkt</span><span>Fehler</span><button data-a="srt" data-v="bil" class="${srt==='bil'?'on':''}">Bilanz</button></div>
   ${rows.map(x=>`<div class="evr"><div class="evn"><b>#${esc(x.p.no)}</b> ${esc(x.p.name)}<small>${CATS.map(([k,,sh])=>`${sh} <i class="g">${x.r[k][0]}</i>/${N3.has(k)?n0(x.r[k])+'/':''}<i class="r">${x.r[k][1]}</i>`).join(' · ')}</small>${atk(x.r.ang).n?`<small class="atk">${esc(atkTxt(x.r.ang))}</small>`:''}</div><div class="num">${x.pts}</div><div class="num r">${x.minus}</div><div class="num bil ${x.bil>0?'pos':x.bil<0?'neg':''}">${sgn(x.bil)}</div></div>`).join('')}</div>
-  <div class="opp"><b>Gegner:</b> Angriffspunkte ${o.ap} · Eigenfehler ${o.ef}</div>
+  <div class="opp"><b>Gegner:</b> Angriffspunkte ${o.ap} · ${efTxt(o)}</div>
   <p class="hint">Pkt = Angriff+, Block+, Service+ · Fehler = alle − · Bilanz = alle + minus alle − (jeweils ohne Sonstiges, das nur zur Info zählt). Angriff: Erfolg = Angriff+ / alle Angriffe, Effizienz = (Angriff+ − Angriff−) / alle Angriffe. Tipp auf „Bilanz“ sortiert.</p>
   ${exportBox(m)}`}
 /* ---------- Export: Spiel oder einzelner Spieler als WhatsApp, Teilen, PNG, PDF, CSV ---------- */
@@ -1020,7 +1024,7 @@ function normGame(m){if(!m||typeof m!=='object'||m.sport!=='vb')return null;
   if(m.lu&&typeof m.lu==='object')Object.keys(m.lu).forEach(k=>{const u=m.lu[k];if(/^[0-4]$/.test(k)&&u&&typeof u==='object')lu[k]={s:vix(u.s),o:vix(u.o)}});
   const st={};Object.keys(m.st||{}).slice(0,5).forEach(s=>{if(!/^[0-4]$/.test(s))return;st[s]={};Object.keys(m.st[s]||{}).forEach(pi=>{if(!/^\d+$/.test(pi)||+pi>=players.length)return;const r=m.st[s][pi],o=Z();
     CATS.forEach(([k])=>{const a=r&&r[k];if(Array.isArray(a)&&(a.length===2||N3.has(k)&&a.length===3)&&a.every(isInt))o[k]=N3.has(k)?[a[0],a[1],n0(a)]:[a[0],a[1]]});st[s][pi]=o})});
-  const op={};Object.keys(m.op||{}).slice(0,5).forEach(s=>{const o=m.op[s];if(/^[0-4]$/.test(s)&&o&&isInt(o.ap)&&isInt(o.ef))op[s]={ap:o.ap,ef:o.ef}});
+  const op={};Object.keys(m.op||{}).slice(0,5).forEach(s=>{const o=m.op[s];if(/^[0-4]$/.test(s)&&o&&isInt(o.ap)&&isInt(o.ef)){op[s]={ap:o.ap,ef:o.ef};const fa=isInt(o.fa)?o.fa:0,fs=isInt(o.fs)?o.fs:0;if(fa+fs<=o.ef){if(fa)op[s].fa=fa;if(fs)op[s].fs=fs}}});
   const kind=['score','both','stat'].includes(m.kind)?m.kind:'both',done=!!m.done,winner=done&&(m.winner===0||m.winner===1)?m.winner:undefined;
   return{sport:'vb',kind,stw:Math.min(m.stw,3)||1,pts:m.pts,dec:m.dec,beach:!!m.beach,names:[str(m.names[0],24),str(m.names[1],24)],sets:m.sets.slice(0,5),cur:[...m.cur],done,winner,players,ord,lu,st,op,
     ss:clampInt(m.ss,0,4,0),teamId:m.teamId?str(m.teamId,24):null,mlabel:str(m.mlabel,60),hid:typeof m.hid==='number'?m.hid:undefined,rev:isInt(m.rev)?m.rev:0}}
@@ -1383,7 +1387,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
   case'pmv':{const pi=+b.dataset.i;if(!M.players[pi]||!pMove(M,M.ss,pi,v==='-1'?-1:1))return;break}
   case'st':{const pi=+b.dataset.i,k=b.dataset.k,j=v==='1'?1:v==='2'&&N3.has(k)?2:0;if(!M.players[pi]||!CATS.some(c=>c[0]===k))return;const r=stObj(M,M.ss,pi)[k];if(r[j]==null)r[j]=0;
     if(KM){if(r[j]<1){toast('Wert ist bereits 0');return}snap();r[j]--;toast('Korrigiert: '+pName(M.players[pi])+' '+CATS.find(c=>c[0]===k)[1]+(j===2?' 0':j?' −':' +')+' jetzt '+r[j])}else{snap();r[j]++}if(SCK.includes(k)&&j<2)stScore(j,KM?-1:1);hit='c'+pi+k;break}
-  case'op':{const k=b.dataset.k;if(k!=='ap'&&k!=='ef')return;const o=M.op[M.ss]||{ap:0,ef:0};if(KM&&o[k]<1){toast('Wert ist bereits 0');return}snap();M.op[M.ss]=o;o[k]+=KM?-1:1;stScore(k==='ef'?0:1,KM?-1:1);break}
+  case'op':{const k=b.dataset.k;if(!['ap','fa','fs','fo'].includes(k))return;const o=M.op[M.ss]||{ap:0,ef:0},d=KM?-1:1,cur=k==='ap'?o.ap:k==='fo'?efO(o):(o[k]||0);if(KM&&cur<1){toast('Wert ist bereits 0');return}snap();M.op[M.ss]=o;
+    if(k==='ap')o.ap+=d;else{o.ef+=d;if(k!=='fo')o[k]=(o[k]||0)+d}stScore(k==='ap'?1:0,d);break}
   case'sadd':{const tmp=[...M.players];if(!addPlayer(tmp,document.getElementById('sno'),document.getElementById('snm'),30,{pos:''}))return;const np=tmp.find(p=>!M.players.includes(p));snap();M.players.push(np);break}
   case'ex':if(['txt','png','pdf','csv'].includes(v))exportAs(v,CM);return;
   case'ack':if(M)M.ann=null;break;
