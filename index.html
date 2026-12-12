@@ -114,8 +114,15 @@ input,select{font-size:16px;min-height:44px;padding:0 12px;border:1px solid var(
 .oppr span{font-size:11px;font-weight:600;text-align:center;color:var(--mut)}.oppr button{min-height:48px;font-size:14px}
 .oppr .ap{background:color-mix(in srgb,var(--ok) 28%,var(--card));color:var(--ok)}.oppr .ef{background:color-mix(in srgb,var(--b) 26%,var(--card));color:var(--b)}.oppr .ap b,.oppr .ef b{color:var(--ink)}
 .oppr.opt{grid-template-columns:50px repeat(4,minmax(0,1fr))}
-/* Kompakte Erfassung (3.6.1): Startsechs ohne Scrollen auf dem Handy */
-.setsel{margin:8px 0 6px}.setsel button{min-height:36px;min-width:38px;font-size:15px}.setsel .stnow b{font-size:16px}
+/* Kompakte Erfassung (3.6.1/3.6.2): Startsechs ohne Scrollen auf dem Handy */
+.pnav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px;margin-top:6px;padding:3px;background:var(--card);border-radius:12px}.pnav.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.pnav button{background:transparent;min-height:36px;padding:0 4px;font-size:14px;border-radius:9px}.pnav button.on{background:var(--bg);box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.setsel .ico{min-width:36px;font-size:17px;border:2px solid var(--line);background:transparent}.setsel .ico.kon{background:var(--b);border-color:var(--b);color:#fff}.setsel .ico.ron{background:var(--acc);border-color:var(--acc);color:#fff}
+.setsel{gap:4px}.setsel .stnow small{font-size:11px}
+.kmhint{font-size:12px;font-weight:600;margin:-2px 0 6px}.kmhint.k{color:var(--b)}.kmhint.r{color:var(--acc)}
+body.cmp .top{min-height:46px;padding:4px 12px}body.cmp .top h1{font-size:16px}body.cmp .top h1 small{display:none}body.cmp .top button{min-height:38px}
+.setsel{margin:6px 0 6px}.setsel button{min-height:36px;min-width:34px;padding:0 6px;font-size:15px}.setsel .stnow b{font-size:16px}
 .kmbar{margin:0 0 6px;gap:6px}.kmbar button{min-height:34px;padding:0 10px;font-size:13px}.kmbar span{font-size:12px}
 .oppr.opt{margin:0 0 4px}.oppr.opt button{min-height:38px;font-size:10px;border-radius:9px}.oppr.opt b{font-size:14px}
 .mxh{padding:3px 0;font-size:11px}.mx{gap:3px}.mxh,.mxr{grid-template-columns:44px repeat(5,minmax(0,1fr));gap:3px}
@@ -252,7 +259,7 @@ input,select{font-size:16px;min-height:44px;padding:0 12px;border:1px solid var(
 
 <script>
 {
-const VERSION='3.6.1 · Dez 2026';
+const VERSION='3.6.2 · Dez 2026';
 const app=document.getElementById('app'),bar=document.getElementById('bar');
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
@@ -414,22 +421,25 @@ const waHref=txt=>'https://wa.me/?text='+encodeURIComponent(txt);
 
 function viewVB(){const m=M;if(m.ss==null)m.ss=Math.min(m.sets.length,vbMaxSets(m)-1);
   if(m.kind==='score')return vbScore(m);
-  if(m.kind==='stat')return `<div class="meta"><span><b>${esc(m.names[0])}</b> – ${esc(m.names[1])}</span><span>${esc(m.mlabel)}</span></div>`+vbStat(m);
-  return `<div class="seg"><button class="${vt==='score'?'on':''}" data-a="vt" data-v="score">Spielstand</button><button class="${vt==='stat'?'on':''}" data-a="vt" data-v="stat">Statistik</button></div>`+(vt==='score'?vbScore(m):vbStat(m))}
+  /* Eine Navigationszeile statt Umschalter + Tabs (spart Höhe): Spielstand | Erfassen | Auswertung */
+  const nb=(v,l,on)=>`<button class="${on?'on':''}" data-a="vt" data-v="${v}" aria-pressed="${on}">${l}</button>`,st=m.kind==='stat'||vt==='stat';
+  const nav=`<div class="pnav${m.kind==='stat'?'':' n3'}">${m.kind==='stat'?'':nb('score','Spielstand',!st)}${nb('rec','Erfassen',st&&tab==='rec')}${nb('sum','Auswertung',st&&tab==='sum')}</div>`;
+  if(m.kind==='stat')return nav+vbStat(m);
+  return nav+(vt==='score'?vbScore(m):vbStat(m))}
 function addForm(){return `<div class="row" style="margin-top:12px"><input id="sno" style="flex:0 0 76px" type="number" inputmode="numeric" placeholder="Nr." min="0" max="99"><input id="snm" placeholder="Name (optional)" maxlength="20"><button data-a="sadd" style="flex:0 0 auto">+ Spieler</button></div>`}
 function vbStat(m){
-  let h=`<div class="tabs"><button class="${tab==='rec'?'on':''}" data-a="tab" data-v="rec">Erfassen</button><button class="${tab==='sum'?'on':''}" data-a="tab" data-v="sum">Auswertung</button></div>`;
+  let h='';
   if(!m.players.length)return h+`<p class="hint" style="margin-top:14px">Noch keine Spieler. Rückennummer eintragen:</p>`+addForm();
   if(tab==='rec'){const s=m.ss,op=m.op[s]||{ap:0,ef:0};const eb=(k,l,n)=>`<button class="ef" data-a="op" data-k="${k}" aria-label="Gegner Eigenfehler ${l}">${l}<b>${n}</b></button>`;
-    h+=`<div class="setsel"><span>Satz</span>${Array.from({length:vbMaxSets(m)},(_,i)=>`<button class="${i===s?'on':''}" data-a="ss" data-v="${i}">${i+1}</button>`).join('')}${m.kind==='both'?`<span class="stnow">${s===m.sets.length&&!m.done?'Stand <b>'+m.cur[0]+':'+m.cur[1]+'</b>':(m.sets[s]?'Satz <b>'+m.sets[s][0]+':'+m.sets[s][1]+'</b>':'')}</span>`:''}</div>
-    <div class="kmbar ${KM?'on':''}">${RM?'':`<button data-a="km" aria-pressed="${KM}">${KM?'✓ Korrektur beenden':'✎ Korrigieren'}</button>`}${KM?'':`<button class="rmb${RM?' on':''}" data-a="rm" aria-pressed="${RM}">${RM?'✓ Fertig':'⇅ Reihenfolge'}</button>`}<span>${KM?'Korrekturmodus: Tippen zieht 1 ab':RM?'★ = Startspieler (oben), Pfeile = Reihenfolge':''}</span></div>`;
+    h+=`<div class="setsel"><span class="sr">Satz</span>${Array.from({length:vbMaxSets(m)},(_,i)=>`<button class="${i===s?'on':''}" data-a="ss" data-v="${i}" aria-label="Satz ${i+1}">${i+1}</button>`).join('')}<button class="ico${KM?' kon':''}" data-a="km" aria-pressed="${KM}" aria-label="Korrigieren" title="Korrigieren">✎</button><button class="ico${RM?' ron':''}" data-a="rm" aria-pressed="${RM}" aria-label="Reihenfolge und Startspieler" title="Reihenfolge">⇅</button>${m.kind==='both'?`<span class="stnow">${s===m.sets.length&&!m.done?'<b>'+m.cur[0]+':'+m.cur[1]+'</b>':(m.sets[s]?'<small>Satz</small> <b>'+m.sets[s][0]+':'+m.sets[s][1]+'</b>':'')}</span>`:''}</div>
+    ${KM||RM?`<div class="kmhint ${KM?'k':'r'}">${KM?'Korrekturmodus: Tippen zieht 1 ab · ✎ beendet':'★ = Startspieler (oben), Pfeile = Reihenfolge · ⇅ beendet'}</div>`:''}`;
     if(RM)return h+rmList(m,s);
     h+=`<div class="oppr opt${KM?' km':''}"><span>Gegner</span><button class="ap" data-a="op" data-k="ap" aria-label="Gegner Angriffspunkt">Ang.-Pkt<b>${op.ap}</b></button><div class="efg" role="group" aria-label="Gegner Eigenfehler">${eb('fa','EF Ang',op.fa||0)}${eb('fs','EF Srv',op.fs||0)}${eb('fo','EF Son',efO(op))}</div></div>`;
     const L=pOrder(m,s),ns=nStart(m,s);
     h+=`<div class="mx${KM?' km':''}"><div class="mxh"><span>Nr.</span>${CATS.map(([,,sh])=>`<span>${sh}</span>`).join('')}</div>
     ${L.map((pi,ix)=>{const p=m.players[pi],r=(m.st[s]&&m.st[s][pi])||Z();return `${ns&&ix===0?`<div class="mxsep">Start (${ns})</div>`:''}${ns&&ix===ns?'<div class="mxsep">Bank</div>':''}<div class="mxr"><div class="mxp${isS(m,s,pi)?' st':''}"><b>${esc(p.no)}</b><small>${esc(p.name)}</small></div>${CATS.map(([k])=>`<div class="mxc${N3.has(k)?' a3':''}" id="c${pi}${k}"><button class="p${r[k][0]?'':' z'}" data-a="st" data-i="${pi}" data-k="${k}" data-v="0" aria-label="${esc(pName(p))} ${k} plus">+${r[k][0]}</button>${N3.has(k)?`<button class="n${n0(r[k])?'':' z'}" data-a="st" data-i="${pi}" data-k="${k}" data-v="2" aria-label="${esc(pName(p))} ${k} neutral">${n0(r[k])}</button>`:''}<button class="m${r[k][1]?'':' z'}" data-a="st" data-i="${pi}" data-k="${k}" data-v="1" aria-label="${esc(pName(p))} ${k} minus">−${r[k][1]}</button></div>`).join('')}</div>`}).join('')}
     </div>
-    <p class="hint">Oben = plus, unten = minus, bei Angriff und Annahme Mitte = 0 (neutral, ohne Wertung).${m.kind==='both'?' Gegner oben: Ang.-Pkt = Angriffspunkt, EF = Eigenfehler (Angriff/Service/Sonstiges). Angriff/Block/Service und Gegner-Buttons zählen im laufenden Satz automatisch zum Stand, Annahme und Sonstiges nicht.':''} Letzte Eingabe zurücknehmen: „Rückgängig“. Ältere Fehler: „Korrigieren“ antippen, dann den falschen Wert antippen (−1).</p>`+addForm();
+    <p class="hint">Oben = plus, unten = minus, bei Angriff und Annahme Mitte = 0 (neutral, ohne Wertung).${m.kind==='both'?' Gegner oben: Ang.-Pkt = Angriffspunkt, EF = Eigenfehler (Angriff/Service/Sonstiges). Angriff/Block/Service und Gegner-Buttons zählen im laufenden Satz automatisch zum Stand, Annahme und Sonstiges nicht.':''} Letzte Eingabe zurücknehmen: „Rückgängig“. Ältere Fehler: ✎ (Korrigieren) antippen, dann den falschen Wert antippen (−1).</p>`+addForm();
     return h}
   return h+vbSum(m)}
 function rmList(m,set){const L=pOrder(m,set),ns=nStart(m,set),S=pi=>isS(m,set,pi);
@@ -1350,7 +1360,7 @@ function render(){let h='';
   else if(view==='za')h=viewZA();else if(view==='zas')h=viewZAS();else if(view==='zap')h=viewZAP();
   else if(view==='off')h=viewOff();else if(view==='info')h=viewInfo();else if(view==='old'&&RO)h=viewOld();
   else if(M)h=viewVB();else{view='home';h=viewHome()}
-  app.innerHTML=h;app.classList.toggle('wide',view==='coach');header();
+  document.body.classList.toggle('cmp',view==='play');app.innerHTML=h;app.classList.toggle('wide',view==='coach');header();
   {const tb=document.querySelector('.top');if(tb)document.documentElement.style.setProperty('--hh',tb.offsetHeight+'px')}
   if(view==='play'&&M&&M.ann){const n=M.ann;app.insertAdjacentHTML('beforeend',`<div class="ov" role="dialog" aria-modal="true"><div class="${n.t?'B':'A'}"><h2>${esc(n.h)}</h2><div class="sc">${esc(n.sc)}</div><p>${esc(n.p)}</p><button data-a="ack">${esc(n.b)}</button></div></div>`)}
   if(hit){const el=document.getElementById(hit);if(el){el.classList.remove('hit');void el.offsetWidth;el.classList.add('hit')}hit=null}
@@ -1428,9 +1438,9 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
   switch(a){
   case'vbp':vbPoint(t);break;case'vbm':vbMinus(t);break;
   case'tab':tab=v==='sum'?'sum':'rec';break;case'fil':fil=v;break;
-  case'vt':vt=v==='stat'?'stat':'score';window.scrollTo(0,0);break;
+  case'vt':if(v==='rec'||v==='sum'){vt='stat';tab=v}else vt=v==='stat'?'stat':'score';window.scrollTo(0,0);break;
   case'ss':M.ss=clampInt(v,0,4,0);break;case'srt':srt=v==='bil'?'bil':'no';break;
-  case'km':KM=!KM;break;
+  case'km':KM=!KM;RM=false;break;
   case'rm':RM=!RM;KM=false;break;
   case'pst':{const pi=+b.dataset.i;if(!M.players[pi])return;pStart(M,M.ss,pi);break}
   case'pmv':{const pi=+b.dataset.i;if(!M.players[pi]||!pMove(M,M.ss,pi,v==='-1'?-1:1))return;break}
