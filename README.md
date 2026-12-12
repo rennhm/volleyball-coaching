@@ -10,7 +10,7 @@ Volleyball-App für Trainer: Punkte zählen, Spielerstatistik, Kader, Regelkunde
 | Bereich | Funktionen |
 |---|---|
 | **Neues Spiel** | Nur Scoren, Scoren + Statistik oder nur Statistik · Best of 3/5, Beach, 1 Satz oder eigener Modus · Satzball-Hinweis, Rückgängig |
-| **Statistik** | Pro Spieler und Satz: Angriff, Block, Service, Annahme, Sonstiges (+/−) · Gegner-Angriffspunkte und Eigenfehler · Bei „Scoren + Statistik“ führen Angriff, Block, Service und Gegner-Buttons den Spielstand automatisch · Plus/Minus farbig markiert · Korrekturmodus für ältere Fehleingaben · Auswertung je Satz oder gesamt, sortierbar nach Bilanz |
+| **Statistik** | Pro Spieler und Satz: Angriff und Annahme (+/0/−), Block, Service, Sonstiges (+/−) · Startspieler und Reihenfolge pro Satz · Gegner-Angriffspunkte und Eigenfehler (Angriff/Service/Sonstiges) · Bei „Scoren + Statistik“ führen Angriff, Block, Service und Gegner-Buttons den Spielstand automatisch · Crunch Time ab 20 (Tiebreak ab 10) mit eigener Auswertung · Angriffsquote (Anzahl, Erfolg, Effizienz) · Korrekturmodus · Auswertung je Satz, gesamt oder Crunch Time, sortierbar nach Bilanz |
 | **Export** | Ganzes Spiel oder einzelner Spieler als WhatsApp-Text, Teilen-Menü, Bild (PNG), PDF (A4) oder CSV (Excel) |
 | **Kader** | Mehrere Teams mit Rückennummer, Name und Position · Team beim Spielstart wählen, Spieler pro Spiel ergänzen oder entfernen · Export als JSON/CSV, Import aus Datei oder eingefügtem Text (z. B. Teamseite von volleynet.at) |
 | **Verlauf** | Bis zu 30 gespeicherte Spiele mit Statistik |
@@ -19,7 +19,16 @@ Volleyball-App für Trainer: Punkte zählen, Spielerstatistik, Kader, Regelkunde
 | **Taktikboard** | 3 gg 3, 4 gg 4, 6 gg 6 · Spieler und Ball verschieben, Laufwege zeichnen · 5:1-Annahme im Dreierriegel (Z1–Z2), 4 Abwehrvarianten mit Libero auf Pos. 5, Spielsituationen · Kurzüberblick Spielsysteme |
 | **Trainingsplanung** | Zielgruppe nach Altersklasse und Niveau · 54 Übungen in 10 Kategorien mit Suche und Filter · Einheit mit Phasen, Minuten, Notizen und Zeitsumme · Als Vorlage duplizieren · Eigene Übungen mit Skizze vom Taktikboard · Teilen per WhatsApp |
 | **Zuspieler-Analyse** | Setter Distribution für Gegner oder eigenes Team, im Match oder Training · Pro Aktion 2 Taps: Annahme (# + − = Abwehr) und Angreifer · Feld in Angriffsformation nach dem Positionswechsel, umschaltbar auf Grundaufstellung · Rotation, Wechsel, Satz, „Eng ab 20“ · Auswertung nach Rotation und Annahmequalität, Angreifer mit Punkt/Fehler/Effizienz · Export WhatsApp, Bild, PDF, CSV |
+| **Anleitung** | Menüpunkt am Dashboard: Beschreibung aller Bereiche und „Neu in dieser Version“ |
 | **Backup** | Alle Daten als JSON-Datei sichern und auf einem anderen Gerät einspielen, mit Prüfung und Bestätigung |
+
+## Release-Regel
+
+Bei jedem Release (neue `VERSION` in `index.html`):
+
+1. Cache-Name in `sw.js` (`vbc-<version>`) erhöhen.
+2. **Anleitung aktualisieren:** `HELP_NEW` („Neu in dieser Version“) ersetzen und die Abschnitte in `HELP` an geänderte Funktionen anpassen.
+3. Funktionstabelle in diesem README nachziehen.
 
 ## Installation
 

@@ -50,7 +50,7 @@ input,select{font-size:16px;min-height:44px;padding:0 12px;border:1px solid var(
 .t1{background:linear-gradient(150deg,#03a9f4,#0270a8)}.t2{background:linear-gradient(150deg,#ee6059,#a9302a)}.t3{background:linear-gradient(150deg,#0b7fae,#0a3f58)}
 .t4{background:linear-gradient(150deg,#41474d,#1e2123)}.t5{background:linear-gradient(150deg,#2c3034,#0f1112)}.t6{background:linear-gradient(150deg,#1e2123,#0a5f86)}
 .t4,.t5,.t6{box-shadow:inset 4px 0 0 var(--acc)}
-.foot{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}.foot button{min-height:64px;display:flex;flex-direction:column;justify-content:center;line-height:1.2;font-size:15px}.foot small{font-weight:400;color:var(--mut);font-size:12px}
+.foot{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:14px}.foot button{min-height:64px;display:flex;flex-direction:column;justify-content:center;line-height:1.2;font-size:15px}.foot small{font-weight:400;color:var(--mut);font-size:12px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{border:2px solid var(--line);background:transparent;text-align:left;padding:8px 12px;line-height:1.25}
 .chip small{display:block;font-weight:400;color:var(--mut);font-size:13px}
@@ -205,6 +205,7 @@ body.cmp .top{min-height:46px;padding:4px 12px}body.cmp .top h1{font-size:16px}b
 .pen{width:44px;min-width:44px;padding:0;border-radius:50%;background:var(--pc);border:3px solid transparent}.pen.on{border-color:var(--ink);box-shadow:inset 0 0 0 3px var(--bg)}
 .hub{display:grid;gap:12px;margin-top:16px}.hub .tile{min-height:120px}.tile .soon{position:absolute;top:14px;left:16px;font:700 11px system-ui;background:rgba(255,255,255,.22);border-radius:6px;padding:2px 7px}
 .rules{margin-top:12px;display:grid;gap:8px}
+.hbody{padding:0 14px 12px}.hbody ol,.hbody ul,.hnew{margin:0;padding-left:20px}.hbody li,.hnew li{margin:6px 0}
 .rules details{border:1px solid var(--line);border-radius:14px;background:var(--bg)}
 .rules summary{cursor:pointer;padding:12px 14px;font:800 17px var(--fd);list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:48px}
 .rules summary::-webkit-details-marker{display:none}.rules summary::after{content:'+';font-size:22px;color:var(--mut)}.rules details[open] summary::after{content:'−'}
@@ -1328,6 +1329,52 @@ const IC={
  rules:'<svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="2.5"><path d="M8 8h14a4 4 0 0 1 4 4v30a4 4 0 0 0-4-4H8zM40 8H26v34a4 4 0 0 1 4-4h10z"/></svg>',
  off:'<svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="2.5"><rect x="9" y="6" width="14" height="20" rx="2" fill="#ffd23f" stroke="none"/><rect x="25" y="10" width="14" height="20" rx="2" fill="#e4002b" stroke="none"/><path d="M10 38c4-6 12-6 16 0M30 40l8-4"/><circle cx="18" cy="34" r="3"/></svg>',
  coach:'<svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="2.5"><rect x="8" y="4" width="32" height="40" rx="3"/><path d="M8 24h32"/><circle cx="18" cy="14" r="3" fill="#fff"/><circle cx="30" cy="34" r="3" fill="#fff"/><path d="M20 16l8 14" stroke-dasharray="3 3"/></svg>'};
+/* ---------- Anleitung (Menüpunkt). REGEL: bei jedem Release mit neuer VERSION diesen Text prüfen und „Neu in dieser Version“ ersetzen. ---------- */
+const HELP_NEW=['Statistik: Crunch Time ab 20 Punkten (Tiebreak ab 10) mit orangen Feldern und eigener Auswertung „Crunch Time“',
+ 'Statistik: Startspieler (★) und Reihenfolge pro Satz, Startsechs oben',
+ 'Statistik: Angriff und Annahme mit + / 0 / −, Angriffsquote je Spieler (Anzahl, Erfolg, Effizienz)',
+ 'Statistik: Gegner-Eigenfehler getrennt nach Angriff, Service und Sonstiges',
+ 'Spielansicht kompakter: eine Navigationszeile, ✎ und ⇅ in der Satzzeile',
+ 'Zuspieler-Analyse: Zuspielqualität (# + − =) je Angriff und Anleitungen'];
+const HELP=[
+ ['Schnellstart',`<ol><li><b>Kader</b> anlegen (Dashboard → Kader): Team, Rückennummern, Namen, Positionen. Oder importieren (Datei oder kopierte Teamseite von volleynet.at).</li>
+  <li><b>Neues Spiel</b> → wählen: Nur Scoren, Scoren + Statistik oder Nur Statistik. Modus (Best of 3/5, Beach, 1 Satz, eigener) und Punkte einstellen.</li>
+  <li>Team aus dem Kader wählen, Startspieler mit ★ markieren, <b>Spiel starten</b>.</li>
+  <li>Laufendes Spiel jederzeit über die Karte „Fortsetzen“ am Dashboard wieder öffnen. Beendete Spiele landen im <b>Verlauf</b>.</li></ol>`],
+ ['Spielstand (Scoren)',`<ul><li>Auf die Teamhälfte tippen = Punkt. − nimmt einen Punkt zurück, „Rückgängig“ die letzte Eingabe.</li>
+  <li>Satz- und Matchball werden angezeigt, Satzgewinn immer mit 2 Punkten Vorsprung.</li>
+  <li>Oben wechselst du zwischen <b>Spielstand | Erfassen | Auswertung</b>.</li></ul>`],
+ ['Statistik erfassen',`<ul><li>Je Spieler und Satz: <b>Ang</b>riff, <b>Blk</b> (Block), <b>Srv</b> (Service), <b>Ann</b>ahme, <b>Son</b>stiges. Oben = plus, unten = minus. Bei Angriff und Annahme gibt es in der Mitte <b>0</b> (neutral, ohne Wertung).</li>
+  <li><b>Gegner</b> oben: Ang.-Pkt = Angriffspunkt des Gegners, EF Ang/Srv/Son = Eigenfehler des Gegners (Angriff, Service, Sonstiges).</li>
+  <li>Bei „Scoren + Statistik“ zählen Angriff/Block/Service ± und die Gegner-Buttons im laufenden Satz automatisch zum Stand. Annahme, Sonstiges und alle 0-Werte nicht.</li>
+  <li>Satz oben wählen (1–5), um einen anderen Satz zu erfassen oder nachzutragen.</li>
+  <li><b>✎ Korrigieren</b>: danach zieht jeder Tipp 1 ab. Nochmal ✎ beendet. Die letzte Eingabe nimmt „Rückgängig“ zurück.</li>
+  <li><b>⇅ Reihenfolge</b>: ★ markiert Startspieler (stehen oben), Pfeile ändern die Reihenfolge. Gilt pro Satz, neue Sätze übernehmen den Vorsatz.</li>
+  <li>Spieler im Spiel nachtragen: Nr. und Name unten eingeben, „+ Spieler“.</li></ul>`],
+ ['Crunch Time',`<ul><li>Beginnt automatisch, sobald ein Team im laufenden Satz 20 Punkte hat (Tiebreak bis 15: ab 10). Die Felder werden orange (plus) bzw. violett (minus), neben dem Stand steht „CRUNCH“.</li>
+  <li>Bei „Nur Statistik“ (ohne Spielstand) schaltest du sie mit <b>CT</b> in der Satzzeile pro Satz ein und aus.</li>
+  <li>Aktionen in der Crunch Time zählen normal und zusätzlich in der Auswertung „Crunch Time“.</li></ul>`],
+ ['Auswertung und Export',`<ul><li>Filter: Gesamt, je Satz oder Crunch Time. Sortierung nach Spieler (Reihenfolge) oder Bilanz.</li>
+  <li><b>Pkt</b> = Angriff+, Block+, Service+. <b>Fehler</b> = alle − außer Sonstiges. <b>Bilanz</b> = alle + minus alle − (ohne Sonstiges, ohne 0).</li>
+  <li><b>Angriffsquote</b>: Anzahl = + / 0 / −, Erfolg = Angriff+ ÷ Anzahl, Effizienz = (Angriff+ − Angriff−) ÷ Anzahl.</li>
+  <li>Export für das ganze Spiel oder einen Spieler: WhatsApp-Text, Teilen, Bild (PNG), PDF (A4), CSV (Excel). Der gewählte Filter gilt auch für den Export.</li></ul>`],
+ ['Kader',`<ul><li>Mehrere Teams mit Nr., Name und Position. Namen lassen sich jederzeit nachtragen, sie werden in Setup und laufendes Spiel übernommen.</li>
+  <li><b>Export</b> als JSON (zum Teilen/Übertragen) oder CSV. <b>Import</b> aus Datei oder eingefügtem Text, mit Vorschau: als neues Team oder in ein bestehendes Team (Abgleich nach Nr.).</li>
+  <li>volleynet.at: Teamseite im Browser öffnen, alles markieren und kopieren, in „Kader importieren“ einfügen.</li></ul>`],
+ ['Zuspieler-Analyse',`<ul><li>Coaching → Zuspieler-Analyse. Für den Gegner- oder den eigenen Zuspieler, im Match oder Training. Spieler aus dem Kader je Position wählbar (Funktion nur Vorbelegung).</li>
+  <li>Pro Aktion: <b>Annahme</b> (# + − = Abw.) und <b>Angreifer</b> im Feld antippen, optional Ergebnis und <b>Zuspielqualität</b> (# + − =).</li>
+  <li>Rotation mit ↻, „Satz“ = nächster Satz, „Eng“ ab 20. Wechsel über „Wechsel / Aufstellung“.</li>
+  <li>Auswertung: Verteilung gesamt, je Rotation und Annahmequalität, Zuspielqualität, Angreifer mit Effizienz. Export wie bei der Statistik. Ausführliche Hilfe direkt in der Analyse.</li></ul>`],
+ ['Taktikboard und Training',`<ul><li><b>Taktikboard</b>: 3 gg 3, 4 gg 4, 6 gg 6. Spieler und Ball ziehen, Laufwege zeichnen. 5:1-Annahme (Dreierriegel Z1–Z6), 4 Abwehrvarianten, Spielsysteme.</li>
+  <li><b>Trainingsplanung</b>: Zielgruppe (Alter, Niveau) wählen, Übungen aus der Bibliothek suchen und filtern, Einheit mit Phasen und Minuten zusammenstellen, als Vorlage duplizieren, eigene Übungen mit Skizze, per WhatsApp teilen.</li></ul>`],
+ ['Regelkunde und Offizielle',`<ul><li><b>Regelkunde</b>: Kurzfassung FIVB 2025–2028 und NÖVV, Neuerungen markiert. Verbindlich ist das Original.</li>
+  <li><b>Offizielle</b>: Zeitplan vor dem Spiel ab Anpfiffzeit, nächster Schritt hervorgehoben. Aufgaben von 1./2. SR, Schreiber, Linienrichter, Coach und Team.</li></ul>`],
+ ['Daten, Backup und App installieren',`<ul><li>Alle Daten bleiben auf dem Gerät (kein Konto, kein Server). Geteilt wird nur, was du selbst exportierst.</li>
+  <li><b>Info → Datensicherung</b>: alles als JSON sichern und auf einem anderen Gerät einspielen (mit Prüfung).</li>
+  <li>Als App installieren: Seite in Chrome öffnen → ⋮ → „App installieren“. Läuft danach offline. Updates kommen beim nächsten Öffnen mit Netz; die Version steht unter Info.</li></ul>`]];
+function viewHelp(){return `<p class="hint" style="margin-top:12px">Stand: Version ${esc(VERSION)}</p>
+  <div class="sec"><h2>Neu in dieser Version</h2><ul class="hnew">${HELP_NEW.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
+  <div class="rules">${HELP.map(([t,b],i)=>`<details ${i===0?'open':''}><summary>${esc(t)}</summary><div class="hbody">${b}</div></details>`).join('')}</div>`}
 function viewHome(){let h='';
   if(M)h+=`<div class="resume"><div><b>${M.done?'Letztes Spiel':'Laufendes Spiel'}</b><br><span class="hint">${esc(M.names[0])} – ${esc(M.names[1])} · ${esc(KL[M.kind]||'')}</span></div><button data-a="resume" ${M.done?'':'style="background:var(--acc);color:var(--acc-ink)"'}>${M.done?'Ansehen':'Fortsetzen'}</button></div>`;
   h+=`<div class="dash">
@@ -1336,7 +1383,7 @@ function viewHome(){let h='';
   <button class="tile t4" data-a="rules">${IC.rules}<b>Regelkunde</b>FIVB 2025–2028, NÖVV</button>
   <button class="tile t5" data-a="off">${IC.off}<b>Offizielle</b>Aufgaben, Zeitplan vor dem Spiel</button>
 </div>
-  <div class="foot"><button data-a="hist">Verlauf<small>${HIST.length}/${HMAX} Spiele</small></button><button data-a="teams">Kader<small>${TEAMS.length} Team${TEAMS.length===1?'':'s'}</small></button><button data-a="info">Info<small>Backup, Quellen</small></button></div>
+  <div class="foot"><button data-a="hist">Verlauf<small>${HIST.length}/${HMAX} Spiele</small></button><button data-a="teams">Kader<small>${TEAMS.length} Team${TEAMS.length===1?'':'s'}</small></button><button data-a="info">Info<small>Backup, Quellen</small></button><button data-a="help">Anleitung<small>So geht's</small></button></div>
   ${NATIVE?'<button style="width:100%;margin-top:8px" data-a="shapp">App an Freunde weitergeben</button>':''}`;
   return h}
 function chips(key,obj,cur){return `<div class="chips">${Object.entries(obj).map(([k,o])=>`<button class="chip ${cur===k?'on':''}" data-a="${key}" data-v="${k}">${esc(o.l)}${o.d?`<small>${esc(o.d)}</small>`:''}</button>`).join('')}</div>`}
@@ -1355,8 +1402,8 @@ function viewSetupVB(){const k=sv.kind;
   return h+`<button class="cta" data-a="startvb">Spiel starten</button>`}
 
 /* ---------- Navigation: jede Ansicht hat genau einen Elternknoten (Header-Zurück = Android-Zurück) ---------- */
-const parentOf=v=>({svb:'home',play:'home',hist:'home',old:'hist',teams:teamsFrom,team:'teams',timp:TIMPfrom,coachhub:'home',coach:'coachhub',tp:'coachhub',tplib:TPK?'tpu':'tp',tpu:'tp',tpex:exFrom==='tpex'?'tp':exFrom,rules:'home',off:'home',info:'home',za:'coachhub',zas:'za',zap:'za'})[v]||'home';
-const TITLE={info:'Info & Backup',svb:'Neues Spiel',hist:'Verlauf',old:'Gespeichertes Spiel',teams:'Kader',team:'Team bearbeiten',timp:'Kader importieren',coachhub:'Coaching',coach:'Taktikboard',tp:'Training',tplib:'Übungen',tpu:'Einheit',tpex:'Eigene Übung',rules:'Regelkunde',off:'Offizielle',za:'Zuspieler',zas:'Neue Analyse',zap:'Zuspieler'};
+const parentOf=v=>({svb:'home',play:'home',hist:'home',old:'hist',teams:teamsFrom,team:'teams',timp:TIMPfrom,coachhub:'home',coach:'coachhub',tp:'coachhub',tplib:TPK?'tpu':'tp',tpu:'tp',tpex:exFrom==='tpex'?'tp':exFrom,rules:'home',off:'home',info:'home',help:'home',za:'coachhub',zas:'za',zap:'za'})[v]||'home';
+const TITLE={info:'Info & Backup',help:'Anleitung',svb:'Neues Spiel',hist:'Verlauf',old:'Gespeichertes Spiel',teams:'Kader',team:'Team bearbeiten',timp:'Kader importieren',coachhub:'Coaching',coach:'Taktikboard',tp:'Training',tplib:'Übungen',tpu:'Einheit',tpex:'Eigene Übung',rules:'Regelkunde',off:'Offizielle',za:'Zuspieler',zas:'Neue Analyse',zap:'Zuspieler'};
 const BACKL={home:'Dashboard',team:'Team',tp:'Training',tplib:'Übungen',tpu:'Einheit',svb:'Spiel',hist:'Verlauf',teams:'Kader',coachhub:'Coaching',za:'Analysen'};
 function goBack(){const up=parentOf(view);if(view==='old')RO=null;if(view==='tplib'){if(TPK)TU=TPK.u;TPK=null}if(view==='tpex')TX=null;if(view==='tp'){profEdit=false;profDraft=null}if(view==='teams')teamsFrom='home';if(view==='zap')ZAsw=false;if(view==='timp')TIMP=null;go(up)}
 function header(){const home=view==='home',up=parentOf(view);
@@ -1372,7 +1419,7 @@ function render(){let h='';
   else if(view==='coachhub')h=viewHub();else if(view==='coach')h=viewCoach();
   else if(view==='tp')h=viewTP();else if(view==='tplib')h=viewLib();else if(view==='tpu')h=viewUnit();else if(view==='tpex')h=viewExEd();else if(view==='rules')h=viewRules();
   else if(view==='za')h=viewZA();else if(view==='zas')h=viewZAS();else if(view==='zap')h=viewZAP();
-  else if(view==='off')h=viewOff();else if(view==='info')h=viewInfo();else if(view==='old'&&RO)h=viewOld();
+  else if(view==='help')h=viewHelp();else if(view==='off')h=viewOff();else if(view==='info')h=viewInfo();else if(view==='old'&&RO)h=viewOld();
   else if(M)h=viewVB();else{view='home';h=viewHome()}
   document.body.classList.toggle('cmp',view==='play');app.innerHTML=h;app.classList.toggle('wide',view==='coach');header();
   {const tb=document.querySelector('.top');if(tb)document.documentElement.style.setProperty('--hh',tb.offsetHeight+'px')}
@@ -1397,7 +1444,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
   case'hopen':{const x=HIST.find(z=>String(z.id)===v);if(!x)return;RO=x.m;fil='all';srt='no';EXS='all';go('old');break}
   case'hdel':{const x=HIST.find(z=>String(z.id)===v);if(!x)return;dlg(`<p><b>Spiel löschen?</b><br>${esc(x.ti)}<br><span class="hint">${esc(fmtD(x.ts))}</span></p>`,[{t:'Abbrechen'},{t:'Löschen',p:1,f:()=>{HIST=HIST.filter(z=>z.id!==x.id);LS.set('pz.hist',HIST);if(M&&M.hid===x.id){delete M.hid;delete M.savedRev}render()}}]);return}
   case'save':archive();break;
-  case'rules':go('rules');break;case'info':go('info');break;
+  case'rules':go('rules');break;case'info':go('info');break;case'help':go('help');break;
   case'bkexp':bkExport();return;case'bkimp':{const f=document.getElementById('bkfile');if(f)f.click();return}
   case'off':go('off');break;case'otab':if(OTABS.some(o=>o[0]===v))otab=v;break;
   case'obl':OFS.bl=v==='1';offSave();break;
