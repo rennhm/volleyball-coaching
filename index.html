@@ -118,7 +118,7 @@ input,select{font-size:16px;min-height:44px;padding:0 12px;border:1px solid var(
 .evh{position:sticky;top:var(--hh,67px);z-index:3;background:var(--bg);padding-top:6px;box-shadow:0 6px 6px -6px rgba(0,0,0,.25);font-size:12px;color:var(--mut);font-weight:600;text-align:right;border-bottom:1px solid var(--line);padding-bottom:4px}
 .evh button{min-height:36px;padding:0 6px;background:transparent;color:var(--mut);font-size:12px;text-align:inherit}.evh button:first-child{text-align:left}.evh button.on{color:var(--ink);text-decoration:underline}
 .evr{padding:8px 0;border-bottom:1px solid var(--line)}
-.evn{line-height:1.3}.evn small{display:block;font-size:12px;color:var(--mut);margin-top:2px}.evn i{font-style:normal}
+.evn{line-height:1.3}.evn small{display:block;font-size:12px;color:var(--mut);margin-top:2px}.evn i{font-style:normal}.evn small.atk{color:var(--acc);font-weight:600}
 .evr .num{text-align:right;font:800 20px var(--fd)}
 .evr .bil{font-size:24px}.pos,.g{color:var(--ok)}.neg,.r{color:var(--b)}
 .opp{margin-top:14px;padding:12px;border-radius:14px;background:var(--card)}
@@ -240,7 +240,7 @@ input,select{font-size:16px;min-height:44px;padding:0 12px;border:1px solid var(
 
 <script>
 {
-const VERSION='3.5.2 · Dez 2026';
+const VERSION='3.5.3 · Dez 2026';
 const app=document.getElementById('app'),bar=document.getElementById('bar');
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
@@ -305,6 +305,10 @@ const N3=new Set(['ang','ann']);
 const n0=a=>a&&a[2]||0;
 const fmtC=(k,a)=>N3.has(k)?`${a[0]}/${n0(a)}/${a[1]}`:`${a[0]}/${a[1]}`;
 const csvC=(k,a)=>N3.has(k)?[a[0],n0(a),a[1]]:[a[0],a[1]];
+/* Angriffsquote: n = +/0/−, Erfolg = +/n, Effizienz = (+ − −)/n, gerundet in % */
+const atk=a=>{const n=a[0]+a[1]+n0(a);return{n,pc:n?Math.round(a[0]/n*100):null,ef:n?Math.round((a[0]-a[1])/n*100):null}};
+const atkTxt=a=>{const q=atk(a);return q.n?`Angriff ${q.n}× · Erfolg ${q.pc} % · Effizienz ${q.ef} %`:''};
+const atkCSV=a=>{const q=atk(a);return[q.n,q.n?q.pc:'',q.n?q.ef:'']};
 const csvH=()=>CATS.map(([k,l])=>N3.has(k)?l+' +;'+l+' 0;'+l+' -':l+' +;'+l+' -').join(';');
 const vbWins=m=>m.sets.reduce((w,s)=>(w[s[0]>s[1]?0:1]++,w),[0,0]);
 const vbDecisive=m=>m.stw>1&&m.sets.length===2*m.stw-2;
@@ -358,13 +362,13 @@ function vbText(m,f){const L=[];
   L.push(`*Volleyball ${m.names[0]} – ${m.names[1]}*`);
   if(m.kind!=='stat')L.push(setsLine(m));
   L.push(`Statistik ${filLbl(f)} · Pkt = Angriff/Block/Service +, Fehler = alle − außer Sonstiges`,'');
-  vbSorted(m,f).forEach(x=>{if(!x.any)return;L.push(`*${pName(x.p)}*  Bilanz ${sgn(x.bil)} | Pkt ${x.pts} | Fehler ${x.minus}`,brk(x.r))});
+  vbSorted(m,f).forEach(x=>{if(!x.any)return;L.push(`*${pName(x.p)}*  Bilanz ${sgn(x.bil)} | Pkt ${x.pts} | Fehler ${x.minus}`,brk(x.r)+(atk(x.r.ang).n?'\n'+atkTxt(x.r.ang):''))});
   const o=vbOpp(m,f);L.push('',`*Gegner:* Angriffspunkte ${o.ap} | Eigenfehler ${o.ef}`);
   return L.join('\n')}
-function vbCSV(m){const L=['Nr;Name;Satz;'+csvH()+';Punkte;Fehler;Bilanz'];
+function vbCSV(m){const L=['Nr;Name;Satz;'+csvH()+';Punkte;Fehler;Bilanz;Angriffe;Angriff Erfolg %;Angriff Effizienz %'];
   Object.keys(m.st).sort((a,b)=>a-b).forEach(s=>pOrder(m,+s).forEach(pi=>{const r=m.st[s][pi],p=m.players[pi];if(!r)return;
     const pl=BCK.reduce((a,[k])=>a+r[k][0],0),mi=BCK.reduce((a,[k])=>a+r[k][1],0);
-    L.push([p.no,String(p.name).replace(/[;\n]/g,','),+s+1,...CATS.flatMap(([k])=>csvC(k,r[k])),r.ang[0]+r.blk[0]+r.srv[0],mi,pl-mi].join(';'))}));
+    L.push([p.no,String(p.name).replace(/[;\n]/g,','),+s+1,...CATS.flatMap(([k])=>csvC(k,r[k])),r.ang[0]+r.blk[0]+r.srv[0],mi,pl-mi,...atkCSV(r.ang)].join(';'))}));
   L.push('','Gegner;Satz;Angriffspunkte;Eigenfehler');Object.keys(m.op).sort((a,b)=>a-b).forEach(s=>L.push(['Gegner',+s+1,m.op[s].ap,m.op[s].ef].join(';')));
   if(m.kind!=='stat')L.push('','Sätze;'+m.sets.map(s=>s.join(':')).join(';'));return L.join('\n')}
 function vbCanvas(m,f){const rows=vbSorted(m,f),o=vbOpp(m,f),w=vbWins(m);
@@ -377,7 +381,7 @@ function vbCanvas(m,f){const rows=vbSorted(m,f),o=vbOpp(m,f),w=vbWins(m);
   let x=X0;const cx=[];cols.forEach(([,cw])=>{cx.push(x);x+=cw});
   let y=200;c.font=F(600,24);c.fillStyle='#5b6b80';cols.forEach(([l,cw,al],i)=>{c.textAlign=al==='l'?'left':'center';c.fillText(l,al==='l'?cx[i]+10:cx[i]+cw/2,y)});y+=34;
   rows.forEach((r,ri)=>{if(ri%2===0){c.fillStyle='#f2f6fb';c.fillRect(X0,y,W-2*X0,RH)}const cy=y+RH/2;
-    c.textAlign='left';c.fillStyle='#10223a';c.font=F(700,28);c.fillText(pName(r.p).slice(0,15),cx[0]+10,cy);
+    c.textAlign='left';c.fillStyle='#10223a';c.font=F(700,28);{const q=atk(r.r.ang);c.fillText(pName(r.p).slice(0,15),cx[0]+10,q.n?cy-10:cy);if(q.n){c.font=F(500,18);c.fillStyle='#5b6b80';c.fillText(`Ang ${q.n}× · ${q.pc} % · Eff ${q.ef} %`,cx[0]+10,cy+16)}}
     CATS.forEach(([k],i)=>{const mx=cx[i+1]+cols[i+1][1]/2;c.font=F(600,25);const an=N3.has(k),d=an?7+14:7;c.textAlign='right';c.fillStyle='#11865a';c.fillText(r.r[k][0],mx-d,cy);c.textAlign='center';c.fillStyle='#9aa7b8';c.fillText(an?'/'+n0(r.r[k])+'/':'/',mx,cy);c.textAlign='left';c.fillStyle='#d9443d';c.fillText(r.r[k][1],mx+d,cy)});
     c.textAlign='center';c.font=F(700,28);c.fillStyle='#10223a';c.fillText(r.pts,cx[6]+cols[6][1]/2,cy);c.fillStyle='#d9443d';c.fillText(r.minus,cx[7]+cols[7][1]/2,cy);
     c.fillStyle=r.bil>0?'#11865a':r.bil<0?'#d9443d':'#5b6b80';c.font=F(800,32);c.fillText(sgn(r.bil),cx[8]+cols[8][1]/2,cy);y+=RH});
@@ -421,9 +425,9 @@ function vbSum(m){
   const n=Math.max(...Object.keys(m.st).map(Number),...Object.keys(m.op).map(Number),m.ss||0,0)+1,f=fil,rows=vbSorted(m,f),o=vbOpp(m,f);
   return `<div class="chips" style="margin-top:12px"><button class="chip ${f==='all'?'on':''}" data-a="fil" data-v="all">Gesamt</button>${Array.from({length:n},(_,i)=>`<button class="chip ${String(f)===String(i)?'on':''}" data-a="fil" data-v="${i}">Satz ${i+1}</button>`).join('')}</div>
   <div class="ev"><div class="evh"><button data-a="srt" data-v="no" class="${srt==='no'?'on':''}">Spieler</button><span>Pkt</span><span>Fehler</span><button data-a="srt" data-v="bil" class="${srt==='bil'?'on':''}">Bilanz</button></div>
-  ${rows.map(x=>`<div class="evr"><div class="evn"><b>#${esc(x.p.no)}</b> ${esc(x.p.name)}<small>${CATS.map(([k,,sh])=>`${sh} <i class="g">${x.r[k][0]}</i>/${N3.has(k)?n0(x.r[k])+'/':''}<i class="r">${x.r[k][1]}</i>`).join(' · ')}</small></div><div class="num">${x.pts}</div><div class="num r">${x.minus}</div><div class="num bil ${x.bil>0?'pos':x.bil<0?'neg':''}">${sgn(x.bil)}</div></div>`).join('')}</div>
+  ${rows.map(x=>`<div class="evr"><div class="evn"><b>#${esc(x.p.no)}</b> ${esc(x.p.name)}<small>${CATS.map(([k,,sh])=>`${sh} <i class="g">${x.r[k][0]}</i>/${N3.has(k)?n0(x.r[k])+'/':''}<i class="r">${x.r[k][1]}</i>`).join(' · ')}</small>${atk(x.r.ang).n?`<small class="atk">${esc(atkTxt(x.r.ang))}</small>`:''}</div><div class="num">${x.pts}</div><div class="num r">${x.minus}</div><div class="num bil ${x.bil>0?'pos':x.bil<0?'neg':''}">${sgn(x.bil)}</div></div>`).join('')}</div>
   <div class="opp"><b>Gegner:</b> Angriffspunkte ${o.ap} · Eigenfehler ${o.ef}</div>
-  <p class="hint">Pkt = Angriff+, Block+, Service+ · Fehler = alle − · Bilanz = alle + minus alle − (jeweils ohne Sonstiges, das nur zur Info zählt). Tipp auf „Bilanz“ sortiert.</p>
+  <p class="hint">Pkt = Angriff+, Block+, Service+ · Fehler = alle − · Bilanz = alle + minus alle − (jeweils ohne Sonstiges, das nur zur Info zählt). Angriff: Erfolg = Angriff+ / alle Angriffe, Effizienz = (Angriff+ − Angriff−) / alle Angriffe. Tipp auf „Bilanz“ sortiert.</p>
   ${exportBox(m)}`}
 /* ---------- Export: Spiel oder einzelner Spieler als WhatsApp, Teilen, PNG, PDF, CSV ---------- */
 let EXS='all';
@@ -431,10 +435,10 @@ const exPI=m=>EXS!=='all'&&m.players[+EXS]?+EXS:null;
 const setKeys=m=>{const n=Math.max(...Object.keys(m.st).map(Number),...Object.keys(m.op).map(Number),m.ss||0,0)+1;return Array.from({length:n},(_,i)=>i)};
 const pRow=(m,pi,f)=>vbAgg(m,f).find(x=>x.pi===pi);
 function vbPText(m,pi){const p=m.players[pi],L=[`*${pName(p)}* – ${m.names[0]} gegen ${m.names[1]}`];if(m.kind!=='stat')L.push(setsLine(m));L.push('');
-  [...setKeys(m).map(String),'all'].forEach(f=>{const x=pRow(m,pi,f);if(!x||(!x.any&&f!=='all'))return;L.push(`*${filLbl(f)}:* Bilanz ${sgn(x.bil)} | Pkt ${x.pts} | Fehler ${x.minus}`,brk(x.r))});
+  [...setKeys(m).map(String),'all'].forEach(f=>{const x=pRow(m,pi,f);if(!x||(!x.any&&f!=='all'))return;L.push(`*${filLbl(f)}:* Bilanz ${sgn(x.bil)} | Pkt ${x.pts} | Fehler ${x.minus}`,brk(x.r)+(atk(x.r.ang).n?'\n'+atkTxt(x.r.ang):''))});
   return L.join('\n')}
-function vbPCSV(m,pi){const p=m.players[pi],L=['Nr;Name;Satz;'+csvH()+';Punkte;Fehler;Bilanz'];
-  [...setKeys(m).map(String),'all'].forEach(f=>{const x=pRow(m,pi,f);if(!x)return;L.push([p.no,String(p.name).replace(/[;\n"]/g,','),f==='all'?'Gesamt':+f+1,...CATS.flatMap(([k])=>csvC(k,x.r[k])),x.pts,x.minus,x.bil].join(';'))});
+function vbPCSV(m,pi){const p=m.players[pi],L=['Nr;Name;Satz;'+csvH()+';Punkte;Fehler;Bilanz;Angriffe;Angriff Erfolg %;Angriff Effizienz %'];
+  [...setKeys(m).map(String),'all'].forEach(f=>{const x=pRow(m,pi,f);if(!x)return;L.push([p.no,String(p.name).replace(/[;\n"]/g,','),f==='all'?'Gesamt':+f+1,...CATS.flatMap(([k])=>csvC(k,x.r[k])),x.pts,x.minus,x.bil,...atkCSV(x.r.ang)].join(';'))});
   return L.join('\n')}
 function vbPCanvas(m,pi){const p=m.players[pi],rows=[...setKeys(m).map(String),'all'].map(f=>[f,pRow(m,pi,f)]).filter(([f,x])=>x&&(f==='all'||x.any)),w=vbWins(m);
   const W=1080,X0=36,RH=62,H=300+RH*rows.length+90,cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d'),F=(g,s)=>`${g} ${s}px system-ui, sans-serif`;c.textBaseline='middle';
@@ -444,7 +448,7 @@ function vbPCanvas(m,pi){const p=m.players[pi],rows=[...setKeys(m).map(String),'
   const cols=[['Satz',170,'l'],...CATS.map(([,,s])=>[s,110,'c']),['Pkt',90,'c'],['Fehler',100,'c'],['Bilanz',150,'c']];let x=X0;const cx=cols.map(([,cw])=>{const v=x;x+=cw;return v});
   let y=240;c.font=F(600,24);c.fillStyle='#5b6b80';cols.forEach(([l,cw,al],i)=>{c.textAlign=al==='l'?'left':'center';c.fillText(l,al==='l'?cx[i]+10:cx[i]+cw/2,y)});y+=30;
   rows.forEach(([f,r],ri)=>{const tot=f==='all';c.fillStyle=tot?'#e1f4fd':ri%2?'#fff':'#f2f5f7';c.fillRect(X0,y,W-2*X0,RH);const cy=y+RH/2;
-    c.textAlign='left';c.fillStyle='#1e2123';c.font=F(tot?800:700,28);c.fillText(filLbl(f),cx[0]+10,cy);
+    c.textAlign='left';c.fillStyle='#1e2123';c.font=F(tot?800:700,28);{const q=atk(r.r.ang);c.fillText(filLbl(f),cx[0]+10,q.n?cy-10:cy);if(q.n){c.font=F(500,18);c.fillStyle='#5b6b80';c.fillText(`Ang ${q.n}× ${q.pc}%/${q.ef}%`,cx[0]+10,cy+16)}}
     CATS.forEach(([k],i)=>{const mx=cx[i+1]+cols[i+1][1]/2;c.font=F(600,26);const an=N3.has(k),d=an?8+14:8;c.textAlign='right';c.fillStyle='#11865a';c.fillText(r.r[k][0],mx-d,cy);c.textAlign='center';c.fillStyle='#9aa7b8';c.fillText(an?'/'+n0(r.r[k])+'/':'/',mx,cy);c.textAlign='left';c.fillStyle='#d9443d';c.fillText(r.r[k][1],mx+d,cy)});
     c.textAlign='center';c.font=F(700,28);c.fillStyle='#1e2123';c.fillText(r.pts,cx[6]+cols[6][1]/2,cy);c.fillStyle='#d9443d';c.fillText(r.minus,cx[7]+cols[7][1]/2,cy);
     c.fillStyle=r.bil>0?'#11865a':r.bil<0?'#d9443d':'#5b6b80';c.font=F(800,32);c.fillText(sgn(r.bil),cx[8]+cols[8][1]/2,cy);y+=RH});
