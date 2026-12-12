@@ -240,7 +240,7 @@ input,select{font-size:16px;min-height:44px;padding:0 12px;border:1px solid var(
 
 <script>
 {
-const VERSION='3.5.1 · Dez 2026';
+const VERSION='3.5.2 · Dez 2026';
 const app=document.getElementById('app'),bar=document.getElementById('bar');
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
