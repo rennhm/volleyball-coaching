@@ -18,7 +18,7 @@ Volleyball-App für Trainer: Punkte zählen, Spielerstatistik, Kader, Regelkunde
 | **Offizielle** | Zeitplan vor dem Spiel ab Anpfiffzeit (Standard/Bundesliga) · Aufgaben von 1. SR, 2. SR, Schreiber, Linienrichter, Coach und Team |
 | **Taktikboard** | 3 gg 3, 4 gg 4, 6 gg 6 · Spieler und Ball verschieben, Laufwege zeichnen · 5:1-Annahme im Dreierriegel (Z1–Z2), 4 Abwehrvarianten mit Libero auf Pos. 5, Spielsituationen · Kurzüberblick Spielsysteme |
 | **Trainingsplanung** | Zielgruppe nach Altersklasse und Niveau · 54 Übungen in 10 Kategorien mit Suche und Filter · Einheit mit Phasen, Minuten, Notizen und Zeitsumme · Als Vorlage duplizieren · Eigene Übungen mit Skizze vom Taktikboard · Teilen per WhatsApp |
-| **Zuspieler-Analyse** | Setter Distribution für Gegner oder eigenes Team, im Match oder Training · Pro Aktion 2 Taps: Annahme (# + − = Abwehr) und Angreifer · Feld in Angriffsformation nach dem Positionswechsel, umschaltbar auf Grundaufstellung · Rotation, Wechsel, Satz, „Eng ab 20“ · Auswertung nach Rotation und Annahmequalität, Angreifer mit Punkt/Fehler/Effizienz · Export WhatsApp, Bild, PDF, CSV |
+| **Zuspieler-Analyse** | Setter Distribution für Gegner oder eigenes Team, im Match oder Training · Pro Aktion 2 Taps: Annahme (# + − = Abwehr) und Angreifer · Feld in Angriffsformation nach dem Positionswechsel, umschaltbar auf Grundaufstellung · Rotation, Wechsel, Satz, Crunch Time (CT-Button) · Auswertung nach Rotation und Annahmequalität, Angreifer mit Punkt/Fehler/Effizienz · Export WhatsApp, Bild, PDF, CSV |
 | **Anleitung** | Menüpunkt am Dashboard: Beschreibung aller Bereiche und „Neu in dieser Version“ |
 | **Abschluss** | Nach Spielende bzw. „Beenden“ (Spiel und Zuspieler-Analyse): Speichern oder Verwerfen, Verwerfen mit Sicherheitsabfrage |
 | **Backup** | Alle Daten als JSON-Datei sichern und auf einem anderen Gerät einspielen, mit Prüfung und Bestätigung |
@@ -40,6 +40,8 @@ Bei jedem Release (neue `VERSION` in `index.html`):
 
 Alle Daten liegen ausschließlich im lokalen Speicher des Browsers bzw. der App. Es wird nichts an einen Server übertragen. Geteilt wird nur, was du selbst über Teilen, WhatsApp oder einen Datei-Export versendest. Unter **Info → Datensicherung** kannst du Daten sichern oder auf ein anderes Gerät übertragen.
 
+Die Web-Version wird über GitHub Pages ausgeliefert. Beim Aufruf verarbeitet GitHub als Hoster technisch notwendige Zugriffsdaten (z. B. IP-Adresse); die App selbst überträgt keine Daten. Spielerdaten anderer, vor allem von Minderjährigen, nur mit Einverständnis weitergeben.
+
 ## Quellen und Lizenzen
 
 - **Offizielle & Spielvorbereitung:** zusammengefasst und bearbeitet nach [DiSK – Digitaler Schiedsrichterkurs](https://disk.eduloop.de/loop/DiSK_-_Digitaler_Schiedsrichterkurs) (Gernot Schirmbacher), Lizenz [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.de). Dieser Teil wird unter derselben Lizenz weitergegeben und darf nicht kommerziell genutzt werden.
@@ -57,3 +59,7 @@ Alle Daten liegen ausschließlich im lokalen Speicher des Browsers bzw. der App.
 ## Haftung
 
 Angaben ohne Gewähr. Verbindlich sind Regelwerk, Ausschreibung und aktuelle Vorgaben des Verbands.
+
+## Offenlegung
+
+Gemäß § 25 Mediengesetz: Medieninhaber Martin Rennhofer, Prinzersdorf (Österreich). Private, nicht kommerzielle Hilfs-App für Volleyball-Trainer, ohne Werbung. Kein offizielles Angebot eines Vereins oder Verbands.

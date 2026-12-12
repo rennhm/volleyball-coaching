@@ -79,11 +79,11 @@ input,select{font-size:16px;min-height:44px;padding:0 12px;border:1px solid var(
 .pips{display:flex;gap:4px}.pips i{width:12px;height:12px;border-radius:50%;border:2px solid #fff}.pips i.f{background:#fff}
 .meta{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:10px;font-size:14px;color:var(--mut)}
 .meta b{color:var(--ink)}
-.win{margin-top:12px;padding:16px;border-radius:16px;background:var(--ok);color:#fff;text-align:center;font:800 22px var(--fd)}
+.win{margin-top:12px;padding:16px;border-radius:16px;background:var(--ok);color:#fff;text-align:center;font:800 22px var(--fd)}.win.early{background:var(--card);color:var(--ink);font-size:18px}
 .tabs{display:flex;gap:6px;margin-top:18px;border-bottom:1px solid var(--line)}
 .tabs button{background:transparent;border-radius:10px 10px 0 0;border-bottom:3px solid transparent;color:var(--mut)}
 .tabs button.on{border-color:var(--acc);color:var(--ink)}
-.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:12px;padding:4px;background:var(--card);border-radius:14px}
+@media(max-width:420px){.grid2.offhd{grid-template-columns:1fr}}.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:12px;padding:4px;background:var(--card);border-radius:14px}
 .seg button{background:transparent;min-height:42px}.seg button.on{background:var(--bg);box-shadow:0 1px 3px rgba(0,0,0,.15)}
 .setsel{display:flex;gap:6px;align-items:center;margin:12px 0 8px;font-size:14px;color:var(--mut)}
 .setsel .stnow{margin-left:auto;font:600 14px var(--fd);color:var(--mut)}.setsel .stnow b{font-size:18px;color:var(--ink)}
@@ -152,7 +152,7 @@ body.cmp .top{min-height:46px;padding:4px 12px}body.cmp .top h1{font-size:16px}b
 .ov>div{width:100%;max-width:420px;border-radius:22px;color:#fff;padding:26px 20px;text-align:center;animation:pop .25s ease-out}
 .ov .A{background:var(--a)}.ov .B{background:var(--b)}
 .ov h2{font:800 30px/1.1 var(--fd)}.ov .sc{font:800 64px/1 var(--fd);margin:14px 0 4px;font-variant-numeric:tabular-nums}.ov p{margin:0 0 18px;opacity:.9}
-.ov button{width:100%;min-height:56px;background:#fff;color:#10223a;font:800 18px var(--fd)}
+.ov button{width:100%;min-height:56px;background:#fff;color:#1e2123;font:800 18px var(--fd)}
 @keyframes pop{from{transform:scale(.9);opacity:0}}
 .hist{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;align-items:center;font-size:14px;color:var(--mut)}
 .hist span.h{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;color:#fff;font:800 15px var(--fd)}
@@ -185,14 +185,14 @@ body.cmp .top{min-height:46px;padding:4px 12px}body.cmp .top h1{font-size:16px}b
 .cbmain .step{max-width:min(100%,calc((100dvh - 190px)*12/21 + 40px));margin-inline:auto}
 @media (min-width:900px){.wrap.wide{max-width:1100px}.cbl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}.cbmain{position:sticky;top:76px}.cbside .cbbar{margin-top:10px}}
 .cbsvg{display:block;width:100%;height:auto;}#cb{touch-action:none;user-select:none;-webkit-user-select:none}
-.cbsvg .free{fill:#2d6a9f}.cbsvg .court{fill:#e8c59a}.cbsvg .cl *{stroke:#fff;stroke-width:.07}.cbsvg .net{stroke:#10223a;stroke-width:.14}.cbsvg .post{fill:#10223a}
+.cbsvg .free{fill:#2d6a9f}.cbsvg .court{fill:#e8c59a}.cbsvg .cl *{stroke:#fff;stroke-width:.07}.cbsvg .net{stroke:#1e2123;stroke-width:.14}.cbsvg .post{fill:#1e2123}
 .cbsvg .side{fill:rgba(255,255,255,.85);font:600 .5px system-ui,sans-serif;text-anchor:middle}
 .cbsvg .lines polyline{fill:none;stroke-width:.13;stroke-linecap:round;stroke-linejoin:round}
 .cbsvg .tok{cursor:grab}.cbsvg .tok.grab{cursor:grabbing}.cbsvg .hit{fill:transparent}
-.cbsvg .tok .body{stroke:#fff;stroke-width:.08}.cbsvg .own .body{fill:#0288d1}.cbsvg .opp .body{fill:#e0504a}
+.cbsvg .tok .body{stroke:#fff;stroke-width:.08}.cbsvg .own .body{fill:#0288d1}.cbsvg .opp .body{fill:#ee6059}
 .cbsvg .tok.grab .body{stroke:#ffd23f;stroke-width:.12}
 .cbsvg .tok text{fill:#fff;font:800 .5px system-ui,sans-serif;text-anchor:middle;dominant-baseline:central;pointer-events:none}.cbsvg .tok text.sm{font-size:.34px}
-.cbsvg .ball .body{fill:#ffd23f;stroke:#10223a;stroke-width:.05}.cbsvg .ball path{fill:none;stroke:#10223a;stroke-width:.04;pointer-events:none}
+.cbsvg .ball .body{fill:#ffd23f;stroke:#1e2123;stroke-width:.05}.cbsvg .ball path{fill:none;stroke:#1e2123;stroke-width:.04;pointer-events:none}
 .drawing .cbsvg .tok{cursor:crosshair}
 .chips.hs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;flex:1;padding-bottom:4px}.chips.hs .chip{flex:none;white-space:nowrap}
 .pre{margin-top:12px;padding:10px;border-radius:14px;background:var(--card)}
@@ -243,8 +243,8 @@ body.cmp .top{min-height:46px;padding:4px 12px}body.cmp .top h1{font-size:16px}b
 .zbar{display:grid;grid-template-columns:48px minmax(0,1fr) 48px auto auto;gap:6px;align-items:center;margin-top:12px}.zbar>b{text-align:center;font:800 18px var(--fd)}.zbar b small,.zbar .zs small{display:block;font:500 11px system-ui;color:var(--mut)}.zbar>button{padding:0;font-size:22px}.zbar .zs{font:700 14px var(--fd);padding:0 10px;line-height:1.1;border:2px solid transparent}.zbar .zs.on{border-color:var(--b);color:var(--b)}
 .zq{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:10px}.zq button{min-height:58px;padding:0;line-height:1.05;border:3px solid transparent}.zq b{display:block;font:800 24px var(--fd)}.zq small{font:500 11px system-ui;color:var(--mut)}
 .zq .qp b,.zq .qg b{color:var(--ok)}.zq .qm b{color:var(--b)}.zq .qe b{color:var(--b)}.zq .qt b{font-size:18px}.zq button.on{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 20%,var(--card))}
-.zcourt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:10px;padding:8px;border-radius:14px;background:#e8c59a}.znet{grid-column:1/-1;background:#10223a;color:#fff;text-align:center;font:700 11px system-ui;letter-spacing:.2em;border-radius:4px;padding:2px 0;text-transform:uppercase}
-.zp{min-height:84px;background:#fff;color:#10223a;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1;box-shadow:0 1px 2px rgba(0,0,0,.2)}.zp b{font:800 30px var(--fd)}.zp small{font:600 11px system-ui;color:#5b6b80;margin-top:4px}.zp.f{background:#0288d1;color:#fff}.zp.f small{color:#d7eefc}.zp.z{background:#1e2123;color:#ffd23f}.zp.z small{color:#ffd23f}.zp:active{transform:scale(.97)}.zcourt.sw .zp{opacity:.5}
+.zcourt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:10px;padding:8px;border-radius:14px;background:#e8c59a}.znet{grid-column:1/-1;background:#1e2123;color:#fff;text-align:center;font:700 11px system-ui;letter-spacing:.2em;border-radius:4px;padding:2px 0;text-transform:uppercase}
+.zp{min-height:84px;background:#fff;color:#1e2123;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1;box-shadow:0 1px 2px rgba(0,0,0,.2)}.zp b{font:800 30px var(--fd)}.zp small{font:600 11px system-ui;color:#5f6870;margin-top:4px}.zp.f{background:#0288d1;color:#fff}.zp.f small{color:#d7eefc}.zp.z{background:#1e2123;color:#ffd23f}.zp.z small{color:#ffd23f}.zp:active{transform:scale(.97)}.zcourt.sw .zp{opacity:.5}
 .zres{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px;padding:8px 10px;border-radius:12px;background:var(--card);font-size:14px}.zres span{flex:1 1 100%}.zres div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;flex:1}.zres button{background:var(--bg);border:2px solid var(--line);font-size:14px}.zres .xk.on{border-color:var(--ok);color:var(--ok)}.zres .xe.on{border-color:var(--b);color:var(--b)}.zres .xi.on{border-color:var(--acc)}
 .zres>div{flex:1 1 100%}.zres .zzl{flex:1 1 100%;font-size:13px;color:var(--mut);margin-top:2px}.zres .zz{grid-template-columns:repeat(4,minmax(0,1fr))}.zres .zz button b{font:800 18px var(--fd);margin-right:3px}.zres .zz button.on{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 20%,var(--card))}.zres .zz .zz3.on{border-color:var(--b);color:var(--b)}
 .zmr.z4{grid-template-columns:96px repeat(4,minmax(0,1fr))}.zhelp{margin-top:12px}.zhelp ol,.zhelp ul{margin:0;padding:0 14px 12px 32px;font-size:14px;line-height:1.5}.zhelp li{margin:3px 0}
@@ -280,7 +280,7 @@ body.cmp .top{min-height:46px;padding:4px 12px}body.cmp .top h1{font-size:16px}b
 
 <script>
 {
-const VERSION='3.8.1 · Dez 2026';
+const VERSION='3.8.2 · Dez 2026';
 const app=document.getElementById('app'),bar=document.getElementById('bar');
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
@@ -306,7 +306,7 @@ const isSaved=m=>!!m&&m.savedRev!=null&&m.savedRev===(m.rev||0);
 const KL={score:'Nur Scoren',both:'Scoren + Statistik',stat:'Nur Statistik'};
 function histMeta(m){const w=m.sets.reduce((a,x)=>(a[x[0]>x[1]?0:1]++,a),[0,0]);
   if(m.kind==='stat')return{sp:KL.stat,ti:m.names[0]+' – '+m.names[1],re:m.players.length+' Spieler erfasst'};
-  return{sp:KL[m.kind]||'Volleyball',ti:m.names[0]+' – '+m.names[1],re:w[0]+':'+w[1]+(m.sets.length?' ('+m.sets.map(x=>x.join(':')).join(', ')+')':'')+(m.done?'':' · abgebrochen')}}
+  return{sp:KL[m.kind]||'Volleyball',ti:m.names[0]+' – '+m.names[1],re:w[0]+':'+w[1]+(m.sets.length?' ('+m.sets.map(x=>x.join(':')).join(', ')+')':'')+(m.done&&(m.winner===0||m.winner===1)?'':' · vorzeitig beendet'+(m.cur&&(m.cur[0]||m.cur[1])?' (Satz '+(m.sets.length+1)+' '+m.cur[0]+':'+m.cur[1]+')':''))}}
 function archive(){if(!M)return;const c=JSON.parse(JSON.stringify(M));delete c.ann;
   const id=M.hid||Date.now();M.hid=id;c.hid=id;const e={id,ts:Date.now(),...histMeta(c),m:c};
   HIST=[e,...HIST.filter(x=>x.id!==id)];let drop=false;if(HIST.length>HMAX){HIST=HIST.slice(0,HMAX);drop=true}
@@ -336,7 +336,7 @@ function discardAsk(what,detail,f){dlg(`<p><b>${esc(what)} wirklich verwerfen?</
 function endAsk(early){if(!M)return;const w=vbWins(M),res=M.kind==='stat'?'':' · Sätze '+w[0]+':'+w[1];
   const done=()=>{M.done=true;M.ann=null},disc=()=>discardAsk('Spiel',M.names[0]+' – '+M.names[1],()=>{M=null;H=[];go('home');render();toast('Spiel verworfen')});
   dlg(`<p><b>${early?'Spiel beenden?':'Spiel beendet'}</b><br>${esc(M.names[0])} – ${esc(M.names[1])}${esc(res)}<br><span class="hint">Im Verlauf speichern oder verwerfen?</span></p>`,
-    [{t:early?'Weiter erfassen':'Später'},{t:'Verwerfen',f:disc},{t:'Speichern',p:1,f:()=>{done();archive();render();toast('Im Verlauf gespeichert')}}])}
+    [{t:early?'Weiter erfassen':'Später'},{t:'Verwerfen',f:disc},{t:'Speichern',p:1,f:()=>{done();archive();render();}}])}
 function dlg(html,btns){const d=document.getElementById('dlg');d.innerHTML=`<div class="dlg"><div>${html}<div class="row">${btns.map((b,i)=>`<button data-dlg="${i}" ${b.p?'style="background:var(--acc);color:var(--acc-ink)"':''}>${esc(b.t)}</button>`).join('')}</div></div></div>`;d.onclick=e=>{const b=e.target.closest('[data-dlg]');if(!b)return;d.innerHTML='';const f=btns[+b.dataset.dlg].f;f&&f()}}
 const NATIVE=typeof window.Android==='object'&&window.Android!==null;
 function copyText(txt){if(NATIVE){try{Android.copy(txt);return}catch(_){}}const show=()=>dlg(`<p>Text markieren und kopieren:</p><textarea readonly>${esc(txt)}</textarea>`,[{t:'Schließen'}]);try{navigator.clipboard.writeText(txt).then(()=>toast('Kopiert'),show)}catch(e){show()}}
@@ -382,7 +382,7 @@ function vbScore(m){const w=vbWins(m),si=m.sets.length;
    <button class="big num" data-a="vbp" data-t="${t}" aria-label="Punkt für ${esc(m.names[t])}" ${m.done?'disabled':''}>${m.cur[t]}</button>
    <div class="sw">${pip(w[t],m.stw)}<button data-a="vbm" data-t="${t}" aria-label="Punkt abziehen">−1</button></div></div>`).join('')}</div>`;
   if(m.sets.length)h+=`<div class="hist">Sätze:${m.sets.map((s,i)=>{const t=s[0]>s[1]?0:1;return `<span class="h ${t?'B':'A'}">S${i+1} ${s[0]}:${s[1]} ✓ ${esc(m.names[t])}</span>`}).join('')}</div>`;
-  if(m.done)h+=`<div class="win">${esc(m.names[m.winner])} gewinnt ${w[m.winner]}:${w[1-m.winner]}</div>`+saveBtn(m);
+  if(m.done)h+=(m.winner===0||m.winner===1?`<div class="win">${esc(m.names[m.winner])} gewinnt ${w[m.winner]}:${w[1-m.winner]}</div>`:`<div class="win early">Vorzeitig beendet · Sätze ${w[0]}:${w[1]}${m.cur[0]||m.cur[1]?` · Satz ${si+1} ${m.cur[0]}:${m.cur[1]}`:''}</div>`)+saveBtn(m);
   return h}
 
 /* ---------- Volleyball: Statistik (Setup unverändert: Ang/Blk/Srv/Ann/Son je +/−) ---------- */
@@ -419,10 +419,12 @@ function vbText(m,f){const L=[];
   vbSorted(m,f).forEach(x=>{if(!x.any)return;L.push(`*${pName(x.p)}*  Bilanz ${sgn(x.bil)} | Pkt ${x.pts} | Fehler ${x.minus}`,brk(x.r)+(atk(x.r.ang).n?'\n'+atkTxt(x.r.ang):''))});
   const o=vbOpp(m,f);L.push('',`*Gegner:* Angriffspunkte ${o.ap} | ${efTxt(o)}`);
   return L.join('\n')}
+/* CSV-Zelle: Trenner entfernen, Formel-Injection in Excel verhindern */
+const csvQ=v=>{const t=String(v??'').replace(/[;\r\n"]/g,',');return /^[=+\-@\t]/.test(t)?"'"+t:t};
 function vbCSV(m){const L=['Nr;Name;Satz;'+csvH()+';Punkte;Fehler;Bilanz;Angriffe;Angriff Erfolg %;Angriff Effizienz %'];
   Object.keys(m.st).sort((a,b)=>a-b).forEach(s=>pOrder(m,+s).forEach(pi=>{const r=m.st[s][pi],p=m.players[pi];if(!r)return;
     const pl=BCK.reduce((a,[k])=>a+r[k][0],0),mi=BCK.reduce((a,[k])=>a+r[k][1],0);
-    L.push([p.no,String(p.name).replace(/[;\n]/g,','),+s+1,...CATS.flatMap(([k])=>csvC(k,r[k])),r.ang[0]+r.blk[0]+r.srv[0],mi,pl-mi,...atkCSV(r.ang)].join(';'))}));
+    L.push([p.no,csvQ(p.name),+s+1,...CATS.flatMap(([k])=>csvC(k,r[k])),r.ang[0]+r.blk[0]+r.srv[0],mi,pl-mi,...atkCSV(r.ang)].join(';'))}));
   L.push('','Gegner;Satz;Angriffspunkte;Eigenfehler;EF Angriff;EF Service;EF Sonstiges');Object.keys(m.op).sort((a,b)=>a-b).forEach(s=>{const o=m.op[s];L.push(['Gegner',+s+1,o.ap,o.ef,o.fa||0,o.fs||0,efO(o)].join(';'))});
   if(m.kind!=='stat')L.push('','Sätze;'+m.sets.map(s=>s.join(':')).join(';'));return L.join('\n')}
 function vbCanvas(m,f){const rows=vbSorted(m,f),o=vbOpp(m,f),w=vbWins(m);
@@ -433,14 +435,14 @@ function vbCanvas(m,f){const rows=vbSorted(m,f),o=vbOpp(m,f),w=vbWins(m);
   c.fillStyle='#fff';c.font=F(800,44);c.fillText(`${m.names[0]} – ${m.names[1]}`.slice(0,40),X0,58);
   c.font=F(500,27);c.fillText(m.kind==='stat'?`Statistik  ·  ${filLbl(f)}`:`Sätze ${w[0]}:${w[1]}  ${m.sets.map(s=>s.join(':')).join('  ')}${m.done?'':'  (läuft)'}  ·  ${filLbl(f)}`,X0,110);
   let x=X0;const cx=[];cols.forEach(([,cw])=>{cx.push(x);x+=cw});
-  let y=200;c.font=F(600,24);c.fillStyle='#5b6b80';cols.forEach(([l,cw,al],i)=>{c.textAlign=al==='l'?'left':'center';c.fillText(l,al==='l'?cx[i]+10:cx[i]+cw/2,y)});y+=34;
+  let y=200;c.font=F(600,24);c.fillStyle='#5f6870';cols.forEach(([l,cw,al],i)=>{c.textAlign=al==='l'?'left':'center';c.fillText(l,al==='l'?cx[i]+10:cx[i]+cw/2,y)});y+=34;
   rows.forEach((r,ri)=>{if(ri%2===0){c.fillStyle='#f2f6fb';c.fillRect(X0,y,W-2*X0,RH)}const cy=y+RH/2;
-    c.textAlign='left';c.fillStyle='#10223a';c.font=F(700,28);{const q=atk(r.r.ang);c.fillText(pName(r.p).slice(0,15),cx[0]+10,q.n?cy-10:cy);if(q.n){c.font=F(500,18);c.fillStyle='#5b6b80';c.fillText(`Ang ${q.n}× · ${q.pc} % · Eff ${q.ef} %`,cx[0]+10,cy+16)}}
-    CATS.forEach(([k],i)=>{const mx=cx[i+1]+cols[i+1][1]/2;c.font=F(600,25);const an=N3.has(k),d=an?7+14:7;c.textAlign='right';c.fillStyle='#11865a';c.fillText(r.r[k][0],mx-d,cy);c.textAlign='center';c.fillStyle='#9aa7b8';c.fillText(an?'/'+n0(r.r[k])+'/':'/',mx,cy);c.textAlign='left';c.fillStyle='#d9443d';c.fillText(r.r[k][1],mx+d,cy)});
-    c.textAlign='center';c.font=F(700,28);c.fillStyle='#10223a';c.fillText(r.pts,cx[6]+cols[6][1]/2,cy);c.fillStyle='#d9443d';c.fillText(r.minus,cx[7]+cols[7][1]/2,cy);
-    c.fillStyle=r.bil>0?'#11865a':r.bil<0?'#d9443d':'#5b6b80';c.font=F(800,32);c.fillText(sgn(r.bil),cx[8]+cols[8][1]/2,cy);y+=RH});
-  y+=30;c.textAlign='left';c.fillStyle='#10223a';c.font=F(700,28);c.fillText(`Gegner: Angriffspunkte ${o.ap}  ·  ${efTxt(o)}`.slice(0,70),X0,y);
-  c.fillStyle='#9aa7b8';c.font=F(500,21);c.fillText('Pkt = Angriff+, Block+, Service+  ·  Fehler/Bilanz ohne Sonstiges',X0,y+44);
+    c.textAlign='left';c.fillStyle='#1e2123';c.font=F(700,28);{const q=atk(r.r.ang);c.fillText(pName(r.p).slice(0,15),cx[0]+10,q.n?cy-10:cy);if(q.n){c.font=F(500,18);c.fillStyle='#5f6870';c.fillText(`Ang ${q.n}× · ${q.pc} % · Eff ${q.ef} %`,cx[0]+10,cy+16)}}
+    CATS.forEach(([k],i)=>{const mx=cx[i+1]+cols[i+1][1]/2;c.font=F(600,25);const an=N3.has(k),d=an?7+14:7;c.textAlign='right';c.fillStyle='#11865a';c.fillText(r.r[k][0],mx-d,cy);c.textAlign='center';c.fillStyle='#9aa3ab';c.fillText(an?'/'+n0(r.r[k])+'/':'/',mx,cy);c.textAlign='left';c.fillStyle='#d9443d';c.fillText(r.r[k][1],mx+d,cy)});
+    c.textAlign='center';c.font=F(700,28);c.fillStyle='#1e2123';c.fillText(r.pts,cx[6]+cols[6][1]/2,cy);c.fillStyle='#d9443d';c.fillText(r.minus,cx[7]+cols[7][1]/2,cy);
+    c.fillStyle=r.bil>0?'#11865a':r.bil<0?'#d9443d':'#5f6870';c.font=F(800,32);c.fillText(sgn(r.bil),cx[8]+cols[8][1]/2,cy);y+=RH});
+  y+=30;c.textAlign='left';c.fillStyle='#1e2123';c.font=F(700,28);c.fillText(`Gegner: Angriffspunkte ${o.ap}  ·  ${efTxt(o)}`.slice(0,70),X0,y);
+  c.fillStyle='#9aa3ab';c.font=F(500,21);c.fillText('Pkt = Angriff+, Block+, Service+  ·  Fehler/Bilanz ohne Sonstiges',X0,y+44);
   c.fillText(new Date().toLocaleString('de-AT',{dateStyle:'short',timeStyle:'short'}),X0,H-24);
   return cv}
 function shareImg(m,f){const url=vbCanvas(m,f).toDataURL('image/png');if(NATIVE){try{Android.shareImage(url.split(',')[1]);return}catch(_){}}let file=null;
@@ -495,7 +497,7 @@ function vbPText(m,pi){const p=m.players[pi],L=[`*${pName(p)}* – ${m.names[0]}
   [...setKeys(m).map(String),'all',...(hasCr(m)?['cr']:[])].forEach(f=>{const x=pRow(m,pi,f);if(!x||(!x.any&&f!=='all'))return;L.push(`*${filLbl(f)}:* Bilanz ${sgn(x.bil)} | Pkt ${x.pts} | Fehler ${x.minus}`,brk(x.r)+(atk(x.r.ang).n?'\n'+atkTxt(x.r.ang):''))});
   return L.join('\n')}
 function vbPCSV(m,pi){const p=m.players[pi],L=['Nr;Name;Satz;'+csvH()+';Punkte;Fehler;Bilanz;Angriffe;Angriff Erfolg %;Angriff Effizienz %'];
-  [...setKeys(m).map(String),'all',...(hasCr(m)?['cr']:[])].forEach(f=>{const x=pRow(m,pi,f);if(!x)return;L.push([p.no,String(p.name).replace(/[;\n"]/g,','),f==='all'?'Gesamt':+f+1,...CATS.flatMap(([k])=>csvC(k,x.r[k])),x.pts,x.minus,x.bil,...atkCSV(x.r.ang)].join(';'))});
+  [...setKeys(m).map(String),'all',...(hasCr(m)?['cr']:[])].forEach(f=>{const x=pRow(m,pi,f);if(!x)return;L.push([p.no,csvQ(p.name),f==='all'?'Gesamt':+f+1,...CATS.flatMap(([k])=>csvC(k,x.r[k])),x.pts,x.minus,x.bil,...atkCSV(x.r.ang)].join(';'))});
   return L.join('\n')}
 function vbPCanvas(m,pi){const p=m.players[pi],rows=[...setKeys(m).map(String),'all',...(hasCr(m)?['cr']:[])].map(f=>[f,pRow(m,pi,f)]).filter(([f,x])=>x&&(f==='all'||x.any)),w=vbWins(m);
   const W=1080,X0=36,RH=62,H=300+RH*rows.length+90,cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d'),F=(g,s)=>`${g} ${s}px system-ui, sans-serif`;c.textBaseline='middle';
@@ -503,13 +505,13 @@ function vbPCanvas(m,pi){const p=m.players[pi],rows=[...setKeys(m).map(String),'
   c.fillStyle='#fff';c.font=F(800,50);c.fillText(pName(p).slice(0,28),X0,62);c.font=F(500,28);c.fillText(`${m.names[0]} – ${m.names[1]}`.slice(0,44),X0,116);
   c.fillStyle='#9fdcfb';c.fillText(m.kind==='stat'?'Spielerstatistik':`Sätze ${w[0]}:${w[1]}  ${m.sets.map(s=>s.join(':')).join('  ')}`,X0,158);
   const cols=[['Satz',170,'l'],...CATS.map(([,,s])=>[s,110,'c']),['Pkt',90,'c'],['Fehler',100,'c'],['Bilanz',150,'c']];let x=X0;const cx=cols.map(([,cw])=>{const v=x;x+=cw;return v});
-  let y=240;c.font=F(600,24);c.fillStyle='#5b6b80';cols.forEach(([l,cw,al],i)=>{c.textAlign=al==='l'?'left':'center';c.fillText(l,al==='l'?cx[i]+10:cx[i]+cw/2,y)});y+=30;
+  let y=240;c.font=F(600,24);c.fillStyle='#5f6870';cols.forEach(([l,cw,al],i)=>{c.textAlign=al==='l'?'left':'center';c.fillText(l,al==='l'?cx[i]+10:cx[i]+cw/2,y)});y+=30;
   rows.forEach(([f,r],ri)=>{const tot=f==='all';c.fillStyle=tot?'#e1f4fd':ri%2?'#fff':'#f2f5f7';c.fillRect(X0,y,W-2*X0,RH);const cy=y+RH/2;
-    c.textAlign='left';c.fillStyle='#1e2123';c.font=F(tot?800:700,28);{const q=atk(r.r.ang);c.fillText(filLbl(f),cx[0]+10,q.n?cy-10:cy);if(q.n){c.font=F(500,18);c.fillStyle='#5b6b80';c.fillText(`Ang ${q.n}× ${q.pc}%/${q.ef}%`,cx[0]+10,cy+16)}}
-    CATS.forEach(([k],i)=>{const mx=cx[i+1]+cols[i+1][1]/2;c.font=F(600,26);const an=N3.has(k),d=an?8+14:8;c.textAlign='right';c.fillStyle='#11865a';c.fillText(r.r[k][0],mx-d,cy);c.textAlign='center';c.fillStyle='#9aa7b8';c.fillText(an?'/'+n0(r.r[k])+'/':'/',mx,cy);c.textAlign='left';c.fillStyle='#d9443d';c.fillText(r.r[k][1],mx+d,cy)});
+    c.textAlign='left';c.fillStyle='#1e2123';c.font=F(tot?800:700,28);{const q=atk(r.r.ang);c.fillText(filLbl(f),cx[0]+10,q.n?cy-10:cy);if(q.n){c.font=F(500,18);c.fillStyle='#5f6870';c.fillText(`Ang ${q.n}× ${q.pc}%/${q.ef}%`,cx[0]+10,cy+16)}}
+    CATS.forEach(([k],i)=>{const mx=cx[i+1]+cols[i+1][1]/2;c.font=F(600,26);const an=N3.has(k),d=an?8+14:8;c.textAlign='right';c.fillStyle='#11865a';c.fillText(r.r[k][0],mx-d,cy);c.textAlign='center';c.fillStyle='#9aa3ab';c.fillText(an?'/'+n0(r.r[k])+'/':'/',mx,cy);c.textAlign='left';c.fillStyle='#d9443d';c.fillText(r.r[k][1],mx+d,cy)});
     c.textAlign='center';c.font=F(700,28);c.fillStyle='#1e2123';c.fillText(r.pts,cx[6]+cols[6][1]/2,cy);c.fillStyle='#d9443d';c.fillText(r.minus,cx[7]+cols[7][1]/2,cy);
-    c.fillStyle=r.bil>0?'#11865a':r.bil<0?'#d9443d':'#5b6b80';c.font=F(800,32);c.fillText(sgn(r.bil),cx[8]+cols[8][1]/2,cy);y+=RH});
-  c.textAlign='left';c.fillStyle='#9aa7b8';c.font=F(500,21);c.fillText('Pkt = Angriff+, Block+, Service+  ·  Fehler/Bilanz ohne Sonstiges',X0,y+36);
+    c.fillStyle=r.bil>0?'#11865a':r.bil<0?'#d9443d':'#5f6870';c.font=F(800,32);c.fillText(sgn(r.bil),cx[8]+cols[8][1]/2,cy);y+=RH});
+  c.textAlign='left';c.fillStyle='#9aa3ab';c.font=F(500,21);c.fillText('Pkt = Angriff+, Block+, Service+  ·  Fehler/Bilanz ohne Sonstiges',X0,y+36);
   c.fillText(new Date().toLocaleString('de-AT',{dateStyle:'short',timeStyle:'short'}),X0,H-22);return cv}
 /* Minimales PDF (A4 hoch) mit dem Statistikbild als JPEG – keine externe Bibliothek */
 function pdfBytes(cv){const jpg=atob(cv.toDataURL('image/jpeg',0.92).split(',')[1]);const PW=595.28,PH=841.89,M=28;
@@ -720,7 +722,7 @@ function viewOff(){
   if(otab==='zeit'){const st=hm(OFS.t),now=new Date(),nm=now.getHours()*60+now.getMinutes()+now.getSeconds()/60;
     const steps=TL.filter(s=>OFS.bl||!s[1]);let nx=-1;
     if(st!=null){let d=st-nm;if(d<-720)d+=1440;if(d>720)d-=1440;if(d>=-5&&d<=90)nx=steps.findIndex(s=>s[0]<=d+0.01)}
-    h+=`<div class="grid2" style="margin-top:14px;align-items:end"><label><span class="lbl">Spielbeginn</span><input type="time" id="offT" value="${esc(OFS.t)}"></label>
+    h+=`<div class="grid2 offhd" style="margin-top:14px;align-items:end"><label><span class="lbl">Spielbeginn</span><input type="time" id="offT" value="${esc(OFS.t)}"></label>
     <div class="seg" style="margin:0;font-size:14px"><button style="padding:0 6px" class="${!OFS.bl?'on':''}" data-a="obl" data-v="0">Standard</button><button style="padding:0 6px" class="${OFS.bl?'on':''}" data-a="obl" data-v="1">Bundesliga</button></div></div>
     <div class="tl">${steps.map((s,i)=>`<div class="tli ${i===nx?'now':''}"><span class="clk">${st!=null?fmtClock(st-s[0]):'–'}<small>${s[0]?'−'+String(s[0]).replace('.5',':30')+' min':'Anpfiff'}</small></span><span class="tx"><b>${esc(s[2])}${s[1]?'<span class="bl">BL</span>':''}</b><span class="who">${esc(s[3])}</span></span></div>`).join('')}</div>
     <p class="hint">Der nächste fällige Schritt wird hervorgehoben (ab 90 Min. vor Spielbeginn).</p>
@@ -737,7 +739,7 @@ const SLOT4={own:[[4.5,16.6],[1.8,13.2],[4.5,10.3],[7.2,13.2]],opp:[[4.5,1.4],[7
 const SLOT3={own:[[2.5,12.5],[6.5,12.5],[4.5,16]],opp:[[6.5,5.5],[2.5,5.5],[4.5,2]]};
 const ROLES={6:['Z','A1','M1','D','A2','L'],4:['Z','A','M','D'],3:['Z','A','D']};
 const slots=n=>n===6?SLOT6:n===4?SLOT4:SLOT3;
-const PENS=[['#0288d1','Blau'],['#e0504a','Rot'],['#1e2123','Schwarz']];
+const PENS=[['#0288d1','Blau'],['#ee6059','Rot'],['#1e2123','Schwarz']];
 const OPPS=[[1.5,-0.7],[1.5,7.1],[4.5,7.1],[7.5,7.1],[7.5,2.5],[4.5,2.5]];
 const OR6=['Z','A1','M1','D','A2','L'];/* Gegner-Grundbeschriftung je Slot (Pos. 1–6), Libero statt hinterer Mitte */
 const DEFOR=['Z/D','Z/D','M','A','L','A'];/* Gegner nach Positionswechsel (Funktion), wie Abwehr-Skizzen */
@@ -1156,12 +1158,17 @@ function viewInfo(){return `<div class="info"><div class="exbox"><div class="exh
   <p class="hint" style="margin:6px 0 10px">Sichert Kader, gespeicherte Spiele, laufendes Spiel, Trainingseinheiten, eigene Übungen, Zuspieler-Analysen, Taktikboard und Einstellungen in einer Datei. Auf einem anderen Gerät wieder einspielen, um umzuziehen.</p>
   <div class="grid2"><button data-a="bkexp" style="background:var(--acc);color:var(--acc-ink)">Backup erstellen</button><button data-a="bkimp">Backup einspielen</button></div>
   <input type="file" id="bkfile" accept=".json,application/json" hidden></div><h3>Volleyball Coaching</h3><p>Version ${esc(VERSION)}. Hilfsmittel für Trainer: Spielstand, Spielerstatistik, Kader, Regelkunde, Aufgaben der Offiziellen, Taktikboard, Trainingsplanung und Zuspieler-Analyse.</p>
-  <h3>Datenschutz</h3><p>Alle Daten (Spiele, Kader, Taktikboard, Anpfiffzeit, Trainingspläne, eigene Übungen, Zuspieler-Analysen) bleiben ausschließlich auf diesem Gerät. Keine Anmeldung, kein Tracking, keine Werbung, keine externen Schriften. Geteilt wird nur, was du selbst über „Teilen“ oder WhatsApp versendest.</p>
-  <h3>Quellen</h3><p>Regelkunde: Kurzfassung in eigenen Worten nach den FIVB-Volleyballregeln 2025–2028 und den NÖVV-Bestimmungen 2026.</p>
+  <h3>Datenschutz</h3><p>Alle Daten (Spiele, Kader, Taktikboard, Anpfiffzeit, Trainingspläne, eigene Übungen, Zuspieler-Analysen) bleiben ausschließlich auf diesem Gerät. Keine Anmeldung, kein Tracking, keine Werbung, keine externen Schriften. Geteilt wird nur, was du selbst über „Teilen“, WhatsApp oder einen Export versendest. Die Web-Version liegt auf GitHub Pages: Beim Aufruf verarbeitet der Hoster GitHub technisch notwendige Zugriffsdaten (z. B. IP-Adresse); die App selbst überträgt nichts. Fremde Spielerdaten, vor allem von Minderjährigen, nur mit Einverständnis weitergeben.</p>
+  ${FEEDBACK?`<h3>Feedback</h3><p>Fehler gefunden oder eine Idee? <a href="${esc(fbHref())}">Feedback per E-Mail senden</a></p><p class="hint">Öffnet dein E-Mail-Programm mit Version und Gerät im Text; gesendet wird erst, wenn du selbst auf Senden tippst.</p>`:''}
+  <h3>Quellen</h3><p>Regelkunde: Kurzfassung in eigenen Worten nach den FIVB-Volleyballregeln 2025–2028 (Halle und Beach), den NÖVV-Bestimmungen 2026 und der ÖVV-Ausschreibung Beach 2026.</p>
   <p>Offizielle & Spielvorbereitung: zusammengefasst und bearbeitet nach <a href="https://disk.eduloop.de/loop/DiSK_-_Digitaler_Schiedsrichterkurs" target="_blank" rel="noopener noreferrer">DiSK – Digitaler Schiedsrichterkurs</a> von Gernot Schirmbacher, lizenziert unter <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.de" target="_blank" rel="noopener noreferrer">CC BY-NC-SA 4.0</a>. Dieser Abschnitt der App wird unter derselben Lizenz weitergegeben und nicht kommerziell genutzt. Kein offizielles Angebot von DiSK, ÖVV oder NÖVV.</p>
   <p>Trainingsplanung: Übungen in eigenen Worten zusammengefasst nach mobilepraxis „Volleyball“ (BASPO), Swiss-Volley-Praxisbeilage 2/2011, Koordinationsleiter-Drills (volleyballkompass.de), „Volleyball Skills &amp; Drills“ (OHSVCA), ÜL-Unterlagen Volleyball (u. a. M. Plessl) und allgemeiner Trainingspraxis; keine Abbildungen übernommen. Taktikboard-Formationen 5-1 neu gezeichnet nach Swiss Volley, „Volleyball für Kinder“.</p>
-  <p>Zuspieler-Analyse: Methode „Setter Distribution“ und Annahmeskala (# + ! − / =) wie in den Scouting-Programmen Data Volley und VolleyStation, für die Erfassung durch eine Person vereinfacht.</p>
-  <h3>Haftung</h3><p>Angaben ohne Gewähr. Verbindlich sind Regelwerk, Ausschreibung und Vorgaben des jeweiligen Verbands.</p></div>`}
+  <p>Zuspieler-Analyse: Methode „Setter Distribution“ und Annahmeskala (# + − = sowie Abwehr) wie in den Scouting-Programmen Data Volley und VolleyStation, für die Erfassung durch eine Person vereinfacht.</p>
+  <h3>Haftung</h3><p>Angaben ohne Gewähr. Verbindlich sind Regelwerk, Ausschreibung und Vorgaben des jeweiligen Verbands.</p>
+  <h3>Offenlegung</h3><p>Gemäß § 25 Mediengesetz: Medieninhaber Martin Rennhofer, Prinzersdorf (Österreich). Private, nicht kommerzielle Hilfs-App für Volleyball-Trainer, ohne Werbung. Kein offizielles Angebot eines Vereins oder Verbands.</p></div>`}
+/* Feedback: nur mailto (kein Server). Leer = Button ausgeblendet */
+const FEEDBACK='';
+function fbHref(){const b=`\n\n---\nVersion: ${VERSION}\nAnsicht: ${innerWidth}×${innerHeight} px\nGerät: ${navigator.userAgent.slice(0,160)}`;return `mailto:${FEEDBACK}?subject=${encodeURIComponent('Feedback Volleyball Coaching '+VERSION.split(' ')[0])}&body=${encodeURIComponent(b)}`}
 
 /* ---------- Zuspieler-Analyse (Setter Distribution): Annahme → Angreifer je Rotation, nur lokal ----------
    Methode wie Data Volley/VolleyStation, vereinfacht für eine Person: je Angriffsaufbau Annahmequalität + Angreifer (2 Taps),
@@ -1248,13 +1255,13 @@ function viewZAP(){const a=zaCur();if(!a){view='za';return viewZA()}
   return h+(ZAtab==='rec'?zaRec(a):zaSum(a))}
 function zaRec(a){const r=zaRot(a),last=a.acts[a.acts.length-1],ord=zaForm(a);
   let h=`<div class="zbar"><button data-a="zarot" data-v="-1" aria-label="Zurückrotieren">↺</button><b>${esc(zaRotL(r))}<small>Rotation</small></b><button data-a="zarot" data-v="1" aria-label="Weiterrotieren">↻</button>
-   <button data-a="zaset" class="zs">Satz ${a.set}<small>tippen = nächster</small></button><button data-a="zatight" class="zs ${a.tight?'on':''}" aria-pressed="${a.tight}">Eng<small>ab 20</small></button></div>
+   <button data-a="zaset" class="zs">Satz ${a.set}<small>tippen = nächster</small></button><button data-a="zatight" class="zs ${a.tight?'on':''}" aria-pressed="${a.tight}" title="Crunch Time">CT<small>ab 20 / TB 10</small></button></div>
   <div class="zq">${ZAQ.map(([k,l,s])=>`<button class="${ZAq===k?'on':''} q${k==='-'?'m':k==='='?'e':k==='#'?'p':k==='+'?'g':'t'}" data-a="zaq" data-v="${esc(k)}" aria-pressed="${ZAq===k}"><b>${esc(s)}</b><small>${l}</small></button>`).join('')}</div>
   ${(()=>{const ed=!ZAq&&last&&last.c&&last.c!=='Z',cur=ed?last.z:ZAz;return `<div class="zzrow"><span class="zzl">Zuspiel<small>${ed?'letzter Angriff':'optional'}</small></span>${ZAZ.map(([k,l],j)=>`<button class="${cur===k?'on':''} zz${j}" data-a="zazp" data-v="${esc(k)}" aria-pressed="${cur===k}" title="${esc(l)}"><b>${esc(zaZs(k))}</b></button>`).join('')}</div>`})()}
   <div class="zview"><span>${ZAv==='att'?'Angriff: Formation nach Positionswechsel':'Grundaufstellung (Rotation)'}</span><button data-a="zaview">${ZAv==='att'?'⇄ Grundaufst.':'⇄ Angriff'}</button></div>
   <div class="zcourt${ZAsw?' sw':''}"><div class="znet">Netz</div>${ord.map((i,k)=>{const p=a.lu[i],front=i>=1&&i<=3;
     return `<button class="zp${p.r==='Z'?' z':''}${front?' f':''}" data-a="zatap" data-v="${i}" ${ZAsw?'disabled':''}><b>${p.no?'#'+esc(p.no):'?'}</b>${zaPN(a,p.no)?`<small>${esc(zaPN(a,p.no))}</small>`:''}<small>${ZAv==='base'?RN[i]+' · ':''}${esc(zaCell(k,p,front))}</small></button>`}).join('')}</div>`;
-  if(last&&last.c)h+=`<div class="zres"><span>Letzter: <b>${esc(last.c==='Z'?'2. Ball Z':zaName(a,last.n)||ZACL[last.c])}</b> ${esc(ZACL[last.c])}${last.q?' · '+esc(ZAQ.find(q=>q[0]===last.q)[2]):''}</span><div>${Object.entries(ZAX).map(([k,l])=>`<button class="${last.x===k?'on':''} x${k}" data-a="zax" data-v="${k}">${l}</button>`).join('')}</div></div>`;
+  if(last&&last.c)h+=`<div class="zres"><span>Letzter: ${(()=>{const nm=last.c==='Z'?'':zaName(a,last.n);return nm?`<b>${esc(nm)}</b> ${esc(ZACL[last.c])}`:`<b>${esc(ZACL[last.c])}</b>`})()}${last.q?' · '+esc(ZAQ.find(q=>q[0]===last.q)[2]):''}</span><div>${Object.entries(ZAX).map(([k,l])=>`<button class="${last.x===k?'on':''} x${k}" data-a="zax" data-v="${k}">${l}</button>`).join('')}</div></div>`;
   else if(last&&last.q==='=')h+=`<div class="zres"><span>Letzter: <b>Annahmefehler</b> (${esc(zaRotL(last.r))})</span></div>`;
   h+=zaLive(a);
   h+=`<div class="row" style="margin-top:10px"><button data-a="zasw" class="${ZAsw?'on':''}" style="${ZAsw?'background:var(--acc);color:var(--acc-ink)':''}">${ZAsw?'✓ Wechsel fertig':'⇄ Wechsel / Aufstellung'}</button></div>`;
@@ -1270,7 +1277,7 @@ function zaRec(a){const r=zaRot(a),last=a.acts[a.acts.length-1],ord=zaForm(a);
    <p class="hint" style="padding:0 14px 12px;margin:0">Das Feld zeigt die Angriffsformation nach dem Positionswechsel (vorne Außen links, Mitte, Diagonal bzw. Z rechts; hinten Pipe in der Mitte), umschaltbar auf die Grundaufstellung.</p></details></div>`;
   return h}
 function zaSum(a){const f=ZAf,S=zaSummary(a,f),sets=Math.max(1,...a.acts.map(x=>x.s),a.set);
-  let h=`<div class="chips" style="margin-top:12px"><button class="chip ${f.s==='all'?'on':''}" data-a="zafs" data-v="all">Gesamt</button>${Array.from({length:sets},(_,i)=>`<button class="chip ${String(f.s)===String(i+1)?'on':''}" data-a="zafs" data-v="${i+1}">Satz ${i+1}</button>`).join('')}<button class="chip ${f.t?'on':''}" data-a="zaft">Nur eng</button></div>`;
+  let h=`<div class="chips" style="margin-top:12px"><button class="chip ${f.s==='all'?'on':''}" data-a="zafs" data-v="all">Gesamt</button>${Array.from({length:sets},(_,i)=>`<button class="chip ${String(f.s)===String(i+1)?'on':''}" data-a="zafs" data-v="${i+1}">Satz ${i+1}</button>`).join('')}<button class="chip ${f.t?'on':''}" data-a="zaft">Crunch Time</button></div>`;
   h+=`<div class="rules zhelp"><details><summary>So liest du die Auswertung</summary><ul>
    <li><b>Verteilung:</b> Jede Zeile zeigt, wohin der Zuspieler verteilt hat, in Prozent der Angriffe dieser Zeile (Summe 100 %). Je dunkler die Zelle, desto häufiger. Darunter steht der häufigste Angreifer dieser Kategorie.</li>
    <li><b>Spalten:</b> Außen, Mitte und Diag. = Angriff aus dem Vorderfeld nach Funktion; Hinten = Hinterfeldangriff (z. B. Pipe); 2. Ball = Angriff oder Finte des Z.</li>
@@ -1278,7 +1285,7 @@ function zaSum(a){const f=ZAf,S=zaSummary(a,f),sets=Math.max(1,...a.acts.map(x=>
    <li><b>Nach Annahmequalität:</b> Bei schlechter Annahme bleibt dem Z meist nur Außen oder hinten. Diese Zeile ist für den Block am wichtigsten.</li>
    <li><b>Zuspielqualität:</b> Anteil der bewerteten Zuspiele je Stufe (2. Bälle des Z zählen nicht). Darunter: wie erfolgreich die Angriffe je Zuspielqualität waren.</li>
    <li><b>Angreifer:</b> Anteil = Anteil an allen Angriffen, Punkt/Fehler aus dem optionalen Ergebnis, Eff. = (Punkte − Fehler) ÷ Angriffe.</li>
-   <li><b>Filter:</b> Satz wählen oder „Nur eng“ = nur Aktionen ab 20 Punkten (Crunch-Time). Aussagekräftig ab etwa 10 Angriffen je Zeile.</li></ul></details></div>`;
+   <li><b>Filter:</b> Satz wählen oder „Crunch Time“ = nur Aktionen, die mit dem CT-Button markiert wurden (ab 20 Punkten, Tiebreak ab 10). Aussagekräftig ab etwa 10 Angriffen je Zeile.</li></ul></details></div>`;
   if(!S.L.length)return h+'<p class="hint" style="margin-top:14px">Noch keine Angriffe erfasst.</p>'+zaExport(a);
   h+=`<div class="sec"><h2>Verteilung gesamt (${S.all.n} Angriffe)</h2><div class="zm">${zaHead()}${zaRow('Alle','',S.all,a)}</div></div>
   <div class="sec"><h2>Nach Rotation</h2><div class="zm">${zaHead()}${S.byR.map(([r,d])=>zaRow('Z '+RN[r-1],d.n+' Angr.',d,a)).join('')}</div></div>
@@ -1309,22 +1316,22 @@ function zaText(a){const f=ZAf,S=zaSummary(a,f),L=[`*Zuspieler-Analyse: ${a.name
     Z.byQ.forEach(([q,d])=>{if(d.n)L.push(`${ZAQL[q]} (${d.n}): ${ZAZ.map(([k,l])=>`${l} ${pct(d.c[k],d.n)}%`).join(', ')}`)});
     Z.att.forEach(([k,o])=>{if(o.n)L.push(`Angriff nach Zuspiel ${ZAZL[k]} (${o.n}): Punkte ${o.kp}%, Eff. ${o.eff}%`)})}
   return L.join('\n')}
-function zaCSV(a){const q=v=>'"'+String(v).replace(/"/g,'""')+'"';const L=['Nr;Satz;Rotation;Annahme;Angreifer;Kategorie;Ergebnis;Zuspiel;Eng'];
+function zaCSV(a){const q=v=>'"'+String(v).replace(/"/g,'""')+'"';const L=['Nr;Satz;Rotation;Annahme;Angreifer;Kategorie;Ergebnis;Zuspiel;Crunch Time'];
   a.acts.forEach((x,i)=>L.push([i+1,x.s,x.r?'Z '+RN[x.r-1]:'',q(ZAQL[x.q]),x.c==='Z'?'Z':x.n?'#'+x.n:'',q(x.c?ZACL[x.c]:''),q(x.c?ZAX[x.x]:''),q(x.z?ZAZL[x.z]:''),x.t?'ja':''].join(';')));return L.join('\n')}
 function zaCanvas(a){const f=ZAf,S=zaSummary(a,f),W=1080,X0=36,RH=50,rows=[['Alle',S.all],...S.byR.filter(([,d])=>d.n).map(([r,d])=>['Z '+RN[r-1],d]),null,...S.byQ.filter(([,d])=>d.n).map(([q,d])=>[ZAQ.find(x=>x[0]===q)[2]+' Annahme',d])];
   const ZQ=S.z.att.filter(([,o])=>o.n),H=230+RH*(rows.length+1)+60+RH*(S.pl.length+1)+80+(ZQ.length?60+RH*(ZQ.length+1):0);const cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');const F=(w,s)=>`${w} ${s}px system-ui, sans-serif`;c.textBaseline='middle';
   c.fillStyle='#fff';c.fillRect(0,0,W,H);c.fillStyle='#1e2123';c.fillRect(0,0,W,150);c.fillStyle='#03a9f4';c.fillRect(0,150,W,6);
   c.fillStyle='#fff';c.font=F(800,42);c.fillText(('Zuspieler-Analyse: '+a.name).slice(0,44),X0,58);c.font=F(500,26);c.fillText(`${a.side==='own'?'Eigener Z':'Gegner-Z'} · ${a.ctx==='train'?'Training':'Match'} · ${f.s==='all'?'Gesamt':'Satz '+f.s}${f.t?' · nur eng':''} · ${S.all.n} Angriffe`,X0,110);
-  const cw=(W-2*X0-220)/5;let y=196;c.font=F(600,22);c.fillStyle='#5b6b80';c.textAlign='center';ZAC.forEach(([,l],i)=>c.fillText(l,X0+220+cw*i+cw/2,y));y+=26;
-  rows.forEach(rw=>{if(!rw){y+=16;return}const[l,d]=rw;c.textAlign='left';c.fillStyle='#10223a';c.font=F(700,24);c.fillText(l,X0+8,y+RH/2-8);c.font=F(500,17);c.fillStyle='#5b6b80';c.fillText(d.n+' Angriffe',X0+8,y+RH/2+14);
-    ZAC.forEach(([k],i)=>{const p=pct(d.c[k],d.n),x=X0+220+cw*i;c.fillStyle=`rgba(3,169,244,${(p/100*0.85).toFixed(2)})`;c.fillRect(x+3,y+3,cw-6,RH-6);c.fillStyle='#10223a';c.textAlign='center';c.font=F(800,24);c.fillText(p+'%',x+cw/2,y+RH/2-7);
+  const cw=(W-2*X0-220)/5;let y=196;c.font=F(600,22);c.fillStyle='#5f6870';c.textAlign='center';ZAC.forEach(([,l],i)=>c.fillText(l,X0+220+cw*i+cw/2,y));y+=26;
+  rows.forEach(rw=>{if(!rw){y+=16;return}const[l,d]=rw;c.textAlign='left';c.fillStyle='#1e2123';c.font=F(700,24);c.fillText(l,X0+8,y+RH/2-8);c.font=F(500,17);c.fillStyle='#5f6870';c.fillText(d.n+' Angriffe',X0+8,y+RH/2+14);
+    ZAC.forEach(([k],i)=>{const p=pct(d.c[k],d.n),x=X0+220+cw*i;c.fillStyle=`rgba(3,169,244,${(p/100*0.85).toFixed(2)})`;c.fillRect(x+3,y+3,cw-6,RH-6);c.fillStyle='#1e2123';c.textAlign='center';c.font=F(800,24);c.fillText(p+'%',x+cw/2,y+RH/2-7);
       c.font=F(500,16);c.fillStyle='#3a4652';c.fillText(d.c[k]&&k!=='Z'&&d.top[k]?'#'+d.top[k]:'',x+cw/2,y+RH/2+15)});y+=RH});
-  y+=40;c.textAlign='left';c.fillStyle='#10223a';c.font=F(800,26);c.fillText('Angreifer',X0,y);y+=34;c.font=F(600,20);c.fillStyle='#5b6b80';[['Spieler',X0+8],['Anteil',X0+560],['Punkte',X0+700],['Fehler',X0+840]].forEach(([t,x])=>c.fillText(t,x,y));y+=10;
-  S.pl.forEach((p,i)=>{if(i%2===0){c.fillStyle='#f2f6fb';c.fillRect(X0,y,W-2*X0,RH)}const cy=y+RH/2;c.fillStyle='#10223a';c.font=F(700,24);c.fillText((p.k==='Z'?'2. Ball Z':zaName(a,p.no)||'?').slice(0,30),X0+8,cy);
+  y+=40;c.textAlign='left';c.fillStyle='#1e2123';c.font=F(800,26);c.fillText('Angreifer',X0,y);y+=34;c.font=F(600,20);c.fillStyle='#5f6870';[['Spieler',X0+8],['Anteil',X0+560],['Punkte',X0+700],['Fehler',X0+840]].forEach(([t,x])=>c.fillText(t,x,y));y+=10;
+  S.pl.forEach((p,i)=>{if(i%2===0){c.fillStyle='#f2f6fb';c.fillRect(X0,y,W-2*X0,RH)}const cy=y+RH/2;c.fillStyle='#1e2123';c.font=F(700,24);c.fillText((p.k==='Z'?'2. Ball Z':zaName(a,p.no)||'?').slice(0,30),X0+8,cy);
     c.font=F(600,24);c.fillText(pct(p.n,S.all.n)+'% ('+p.n+')',X0+560,cy);c.fillStyle='#11865a';c.fillText(String(p.kk),X0+700,cy);c.fillStyle='#d9443d';c.fillText(String(p.e),X0+840,cy);y+=RH});
-  if(ZQ.length){y+=40;c.fillStyle='#10223a';c.font=F(800,26);c.fillText(`Zuspielqualität (${S.z.all.n} von ${S.z.ns} bewertet)`,X0,y);y+=34;c.font=F(600,20);c.fillStyle='#5b6b80';[['Zuspiel',X0+8],['Anteil',X0+420],['Angriffe',X0+560],['Punkte',X0+700],['Eff.',X0+840]].forEach(([t,x])=>c.fillText(t,x,y));y+=10;
-    ZQ.forEach(([k,o],i)=>{if(i%2===0){c.fillStyle='#f2f6fb';c.fillRect(X0,y,W-2*X0,RH)}const cy=y+RH/2;c.fillStyle='#10223a';c.font=F(700,24);c.fillText(zaZs(k)+' '+ZAZL[k],X0+8,cy);c.font=F(600,24);c.fillText(pct(o.n,S.z.all.n)+'%',X0+420,cy);c.fillText(String(o.n),X0+560,cy);c.fillStyle='#11865a';c.fillText(o.kp+'%',X0+700,cy);c.fillStyle=o.eff<0?'#d9443d':'#10223a';c.fillText(o.eff+'%',X0+840,cy);y+=RH})}
-  c.fillStyle='#9aa7b8';c.font=F(500,20);c.fillText(new Date().toLocaleString('de-AT',{dateStyle:'short',timeStyle:'short'})+' · Volleyball Coaching',X0,H-28);return cv}
+  if(ZQ.length){y+=40;c.fillStyle='#1e2123';c.font=F(800,26);c.fillText(`Zuspielqualität (${S.z.all.n} von ${S.z.ns} bewertet)`,X0,y);y+=34;c.font=F(600,20);c.fillStyle='#5f6870';[['Zuspiel',X0+8],['Anteil',X0+420],['Angriffe',X0+560],['Punkte',X0+700],['Eff.',X0+840]].forEach(([t,x])=>c.fillText(t,x,y));y+=10;
+    ZQ.forEach(([k,o],i)=>{if(i%2===0){c.fillStyle='#f2f6fb';c.fillRect(X0,y,W-2*X0,RH)}const cy=y+RH/2;c.fillStyle='#1e2123';c.font=F(700,24);c.fillText(zaZs(k)+' '+ZAZL[k],X0+8,cy);c.font=F(600,24);c.fillText(pct(o.n,S.z.all.n)+'%',X0+420,cy);c.fillText(String(o.n),X0+560,cy);c.fillStyle='#11865a';c.fillText(o.kp+'%',X0+700,cy);c.fillStyle=o.eff<0?'#d9443d':'#1e2123';c.fillText(o.eff+'%',X0+840,cy);y+=RH})}
+  c.fillStyle='#9aa3ab';c.font=F(500,20);c.fillText(new Date().toLocaleString('de-AT',{dateStyle:'short',timeStyle:'short'})+' · Volleyball Coaching',X0,H-28);return cv}
 const zaFname=(a,ext)=>{const d=new Date(),ds=d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0');return ('Zuspieler_'+a.name).normalize('NFKD').replace(/[^\w-]+/g,'_').replace(/_+/g,'_').slice(0,60)+'_'+ds+'.'+ext};
 function zaExportAs(k,a){if(k==='txt')return shareTxt(zaText(a));
   if(k==='csv'){const csv='\ufeff'+zaCSV(a);return deliver(csv,zaFname(a,'csv'),'text/csv',()=>copyText(csv))}
@@ -1393,7 +1400,9 @@ const IC={
  off:'<svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="2.5"><rect x="9" y="6" width="14" height="20" rx="2" fill="#ffd23f" stroke="none"/><rect x="25" y="10" width="14" height="20" rx="2" fill="#e4002b" stroke="none"/><path d="M10 38c4-6 12-6 16 0M30 40l8-4"/><circle cx="18" cy="34" r="3"/></svg>',
  coach:'<svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="2.5"><rect x="8" y="4" width="32" height="40" rx="3"/><path d="M8 24h32"/><circle cx="18" cy="14" r="3" fill="#fff"/><circle cx="30" cy="34" r="3" fill="#fff"/><path d="M20 16l8 14" stroke-dasharray="3 3"/></svg>'};
 /* ---------- Anleitung (Menüpunkt). REGEL: bei jedem Release mit neuer VERSION diesen Text prüfen und „Neu in dieser Version“ ersetzen. ---------- */
-const HELP_NEW=['Regelkunde: Annahme-Aufstellung nach FIVB-Richtlinie 2025 (Positionen bis zum Aufwurf, danach Bewegung frei) und neue Auslegung der Doppelberührung präzisiert (3.8.1)',
+const HELP_NEW=['Gesamtprüfung (3.8.2): vorzeitig beendete Spiele zeigen „Vorzeitig beendet“ statt eines falschen Siegers; Zuspieler-Analyse nennt den Filter jetzt einheitlich „Crunch Time“ (CT-Button); Zeitplan der Offiziellen passt auch auf schmale Handys; einheitliche Farben in Grafiken und Exporten; CSV-Export gegen Formel-Einschleusung in Excel geschützt',
+ 'Info: Offenlegung nach Mediengesetz und Hinweis zum Hosting (GitHub Pages) ergänzt; Quellenangaben vervollständigt (3.8.2)',
+ 'Regelkunde: Annahme-Aufstellung nach FIVB-Richtlinie 2025 (Positionen bis zum Aufwurf, danach Bewegung frei) und neue Auslegung der Doppelberührung präzisiert (3.8.1)',
  'Regelkunde mit Reitern Halle | Beach | Änderungen (Regeländerungen der neuen Saison, Halle und Beach, Österreich)',
  'Neu: Beach-Regeln (FIVB 2025–2028) und ÖVV-Beachbewerbe',
  'Regelkunde: Suche über Halle, Beach, Änderungen und Offizielle, Treffer markiert',
@@ -1428,13 +1437,14 @@ const HELP=[
   <li>volleynet.at: Teamseite im Browser öffnen, alles markieren und kopieren, in „Kader importieren“ einfügen.</li></ul>`],
  ['Zuspieler-Analyse',`<ul><li>Coaching → Zuspieler-Analyse. Für den Gegner- oder den eigenen Zuspieler, im Match oder Training. Spieler aus dem Kader je Position wählbar (Funktion nur Vorbelegung).</li>
   <li>Von oben nach unten: <b>Annahme</b> (# + − = Abw.), optional <b>Zuspiel</b> (# + − =), dann <b>Angreifer</b> im Feld antippen = gespeichert. Danach optional das Ergebnis. Ohne offene Annahme korrigiert die Zuspiel-Zeile den letzten Angriff.</li>
-  <li>Rotation mit ↻, „Satz“ = nächster Satz, „Eng“ ab 20. Wechsel über „Wechsel / Aufstellung“.</li><li>Fertig: <b>Beenden</b> unten → Speichern oder Verwerfen. Bis dahin wird automatisch zwischengespeichert.</li>
+  <li>Rotation mit ↻, „Satz“ = nächster Satz, „CT“ = Crunch Time (ab 20, Tiebreak ab 10) manuell markieren. Wechsel über „Wechsel / Aufstellung“.</li><li>Fertig: <b>Beenden</b> unten → Speichern oder Verwerfen. Bis dahin wird automatisch zwischengespeichert.</li>
   <li>Auswertung: Verteilung gesamt, je Rotation und Annahmequalität, Zuspielqualität, Angreifer mit Effizienz. Export wie bei der Statistik. Ausführliche Hilfe direkt in der Analyse.</li></ul>`],
  ['Taktikboard und Training',`<ul><li><b>Taktikboard</b>: 3 gg 3, 4 gg 4, 6 gg 6. Spieler und Ball ziehen, Laufwege zeichnen. 5:1-Annahme (Dreierriegel Z1–Z6), 4 Abwehrvarianten, Spielsysteme.</li>
   <li><b>Trainingsplanung</b>: Zielgruppe (Alter, Niveau) wählen, Übungen aus der Bibliothek suchen und filtern, Einheit mit Phasen und Minuten zusammenstellen, als Vorlage duplizieren, eigene Übungen mit Skizze, per WhatsApp teilen.</li></ul>`],
  ['Regelkunde und Offizielle',`<ul><li><b>Regelkunde</b>: Reiter Halle (FIVB 2025–2028, NÖVV), Beach (FIVB 2025–2028, ÖVV) und Änderungen (neue Saison). Neuerungen sind markiert. Suchfeld oben durchsucht alle Reiter: mehrere Wörter = alle müssen vorkommen, Umlaute egal; durchsucht auch die Aufgaben der Offiziellen. Verbindlich ist das Original.</li>
   <li><b>Offizielle</b>: Zeitplan vor dem Spiel ab Anpfiffzeit, nächster Schritt hervorgehoben. Aufgaben von 1./2. SR, Schreiber, Linienrichter, Coach und Team.</li></ul>`],
  ['Daten, Backup und App installieren',`<ul><li>Alle Daten bleiben auf dem Gerät (kein Konto, kein Server). Geteilt wird nur, was du selbst exportierst.</li>
+  <li><b>Info</b>: Datenschutz, Quellen, Offenlegung${FEEDBACK?' und Feedback per E-Mail':''}.</li>
   <li><b>Info → Datensicherung</b>: alles als JSON sichern und auf einem anderen Gerät einspielen (mit Prüfung).</li>
   <li>Als App installieren: Seite in Chrome öffnen → ⋮ → „App installieren“. Läuft danach offline. Updates kommen beim nächsten Öffnen mit Netz; die Version steht unter Info.</li></ul>`]];
 function viewHelp(){return `<p class="hint" style="margin-top:12px">Stand: Version ${esc(VERSION)}</p>
