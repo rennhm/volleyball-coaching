@@ -99,6 +99,14 @@ input,select{font-size:16px;min-height:44px;padding:0 12px;border:1px solid var(
 .mxc .m{background:color-mix(in srgb,var(--b) 26%,var(--card));color:var(--b)}
 .mxc .z{opacity:.55;font-weight:500}
 .kmbar{display:flex;align-items:center;gap:10px;margin:0 0 8px}.kmbar span{font-size:13px;color:var(--mut)}.kmbar button{flex:none;border:2px solid var(--line)}.kmbar.on button{background:var(--b);color:#fff;border-color:var(--b)}.kmbar.on span{color:var(--b);font-weight:600}
+.mxsep{grid-column:1/-1;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);padding:6px 2px 0}
+.mxp.st{box-shadow:inset 3px 0 0 var(--acc)}
+.kmbar .rmb{border:2px solid var(--line)}.kmbar .rmb.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.rml{display:grid;gap:4px}.rmr{display:grid;grid-template-columns:48px minmax(0,1fr) 48px 48px;gap:4px;align-items:center;background:var(--card);border-radius:10px;padding:4px}
+.rmr span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rmr span b{font:800 18px var(--fd);margin-right:6px}
+.rmr button{min-height:44px;padding:0;font-size:20px;background:transparent;border:2px solid var(--line)}.rmr button:disabled{opacity:.25}
+.rmr .rst{color:var(--mut)}.rmr.on{box-shadow:inset 3px 0 0 var(--acc)}.rmr.on .rst{color:var(--acc);border-color:var(--acc)}
+.pl .pst{width:30px;min-height:30px;font-size:16px}.pl.st{box-shadow:inset 0 0 0 2px var(--acc)}.pl.st .pst{color:var(--acc)}
 .mx.km .mxc button,.km~.oppr button{outline:2px dashed var(--b);outline-offset:-3px}
 .mxc.hit{animation:hit .4s ease-out}@keyframes hit{from{box-shadow:0 0 0 3px var(--acc)}to{box-shadow:0 0 0 0 transparent}}
 .oppr{display:grid;grid-template-columns:50px minmax(0,1fr) minmax(0,1fr);gap:4px;margin-top:8px;align-items:center}
@@ -231,7 +239,7 @@ input,select{font-size:16px;min-height:44px;padding:0 12px;border:1px solid var(
 
 <script>
 {
-const VERSION='3.4.0 · Dez 2026';
+const VERSION='3.5.0 · Dez 2026';
 const app=document.getElementById('app'),bar=document.getElementById('bar');
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
@@ -272,7 +280,7 @@ function viewOld(){const m=RO,e=HIST.find(x=>x.id===m.hid)||{};
   if(m.players.length)h+='<div class="sec"><h2>Spielerstatistik</h2></div>'+vbSum(m);
   return h+'</div>'}
 
-let teamsFrom='home',KM=false;
+let teamsFrom='home',KM=false,RM=false;
 let view='home', tab='rec', fil='all', vt='score', srt='no', TE=null, otab='zeit';
 const save=()=>LS.set('pz.state',{M,H:H.slice(-60)});
 const snap=()=>{H.push(JSON.stringify(M));if(H.length>200)H.shift();M.rev=(M.rev||0)+1};
@@ -316,7 +324,12 @@ function vbScore(m){const w=vbWins(m),si=m.sets.length;
 
 /* ---------- Volleyball: Statistik (Setup unverändert: Ang/Blk/Srv/Ann/Son je +/−) ---------- */
 function stObj(m,s,pi){m.st[s]=m.st[s]||{};return m.st[s][pi]=m.st[s][pi]||Z()}
-const pOrder=m=>m.players.map((p,i)=>i).sort((a,b)=>m.players[a].no-m.players[b].no);
+/* Reihenfolge: Startspieler (p.s) zuerst, dann manuelle Reihenfolge (m.ord, Spieler-Indizes), sonst nach Nr. Statistik bleibt an den Index gebunden. */
+const pOrder=m=>{const o=Array.isArray(m.ord)?m.ord:[],rk=i=>{const j=o.indexOf(i);return j<0?1e3:j},P=m.players;
+  return P.map((p,i)=>i).sort((a,b)=>(P[a].s?0:1)-(P[b].s?0:1)||rk(a)-rk(b)||P[a].no-P[b].no)};
+function pMove(m,pi,d){const L=pOrder(m),i=L.indexOf(pi),j=i+d;if(i<0||j<0||j>=L.length||!!m.players[L[j]].s!==!!m.players[pi].s)return false;[L[i],L[j]]=[L[j],L[i]];m.ord=L;return true}
+function pStart(m,pi){const p=m.players[pi];if(!p)return;if(p.s)delete p.s;else p.s=true;m.ord=(Array.isArray(m.ord)?m.ord:[]).filter(x=>x!==pi);m.ord=pOrder(m)}
+const nStart=m=>m.players.filter(p=>p.s).length;
 const pName=p=>'#'+p.no+(p.name?' '+p.name:'');
 function vbAgg(m,f){return pOrder(m).map(pi=>{const p=m.players[pi],r=Z();
   Object.keys(m.st).forEach(s=>{if(f!=='all'&&+s!==+f)return;const x=m.st[s][pi];if(x)CATS.forEach(([k])=>{r[k][0]+=x[k][0];r[k][1]+=x[k][1]})});
@@ -377,14 +390,20 @@ function vbStat(m){
   if(!m.players.length)return h+`<p class="hint" style="margin-top:14px">Noch keine Spieler. Rückennummer eintragen:</p>`+addForm();
   if(tab==='rec'){const s=m.ss,op=m.op[s]||{ap:0,ef:0};
     h+=`<div class="setsel"><span>Satz</span>${Array.from({length:vbMaxSets(m)},(_,i)=>`<button class="${i===s?'on':''}" data-a="ss" data-v="${i}">${i+1}</button>`).join('')}${m.kind==='both'?`<span class="stnow">${s===m.sets.length&&!m.done?'Stand <b>'+m.cur[0]+':'+m.cur[1]+'</b>':(m.sets[s]?'Satz <b>'+m.sets[s][0]+':'+m.sets[s][1]+'</b>':'')}</span>`:''}</div>
-    <div class="kmbar ${KM?'on':''}"><button data-a="km" aria-pressed="${KM}">${KM?'✓ Korrektur beenden':'✎ Korrigieren'}</button><span>${KM?'Korrekturmodus: Tippen zieht 1 ab':'Falsch getippt? Werte einzeln korrigieren'}</span></div>
-    <div class="mx${KM?' km':''}"><div class="mxh"><span>Nr.</span>${CATS.map(([,,sh])=>`<span>${sh}</span>`).join('')}</div>
-    ${pOrder(m).map(pi=>{const p=m.players[pi],r=(m.st[s]&&m.st[s][pi])||Z();return `<div class="mxr"><div class="mxp"><b>${esc(p.no)}</b><small>${esc(p.name)}</small></div>${CATS.map(([k])=>`<div class="mxc" id="c${pi}${k}"><button class="p${r[k][0]?'':' z'}" data-a="st" data-i="${pi}" data-k="${k}" data-v="0" aria-label="${esc(pName(p))} ${k} plus">+${r[k][0]}</button><button class="m${r[k][1]?'':' z'}" data-a="st" data-i="${pi}" data-k="${k}" data-v="1" aria-label="${esc(pName(p))} ${k} minus">−${r[k][1]}</button></div>`).join('')}</div>`}).join('')}
+    <div class="kmbar ${KM?'on':''}">${RM?'':`<button data-a="km" aria-pressed="${KM}">${KM?'✓ Korrektur beenden':'✎ Korrigieren'}</button>`}${KM?'':`<button class="rmb${RM?' on':''}" data-a="rm" aria-pressed="${RM}">${RM?'✓ Fertig':'⇅ Reihenfolge'}</button>`}<span>${KM?'Korrekturmodus: Tippen zieht 1 ab':RM?'★ = Startspieler (oben), Pfeile = Reihenfolge':''}</span></div>`;
+    if(RM)return h+rmList(m);
+    const L=pOrder(m),ns=nStart(m);
+    h+=`<div class="mx${KM?' km':''}"><div class="mxh"><span>Nr.</span>${CATS.map(([,,sh])=>`<span>${sh}</span>`).join('')}</div>
+    ${L.map((pi,ix)=>{const p=m.players[pi],r=(m.st[s]&&m.st[s][pi])||Z();return `${ns&&ix===0?`<div class="mxsep">Start (${ns})</div>`:''}${ns&&ix===ns?'<div class="mxsep">Bank</div>':''}<div class="mxr"><div class="mxp${p.s?' st':''}"><b>${esc(p.no)}</b><small>${esc(p.name)}</small></div>${CATS.map(([k])=>`<div class="mxc" id="c${pi}${k}"><button class="p${r[k][0]?'':' z'}" data-a="st" data-i="${pi}" data-k="${k}" data-v="0" aria-label="${esc(pName(p))} ${k} plus">+${r[k][0]}</button><button class="m${r[k][1]?'':' z'}" data-a="st" data-i="${pi}" data-k="${k}" data-v="1" aria-label="${esc(pName(p))} ${k} minus">−${r[k][1]}</button></div>`).join('')}</div>`}).join('')}
     </div>
     <div class="oppr"><span>Gegner</span><button class="ap" data-a="op" data-k="ap">Angriffspunkt <b>${op.ap}</b></button><button class="ef" data-a="op" data-k="ef">Eigenfehler <b>${op.ef}</b></button></div>
     <p class="hint">Oben = plus, unten = minus.${m.kind==='both'?' Angriff/Block/Service und Gegner-Buttons zählen im laufenden Satz automatisch zum Stand, Annahme und Sonstiges nicht.':''} Letzte Eingabe zurücknehmen: „Rückgängig“. Ältere Fehler: „Korrigieren“ antippen, dann den falschen Wert antippen (−1).</p>`+addForm();
     return h}
   return h+vbSum(m)}
+function rmList(m){const L=pOrder(m),ns=nStart(m);
+  return `<div class="rml">${L.map((pi,ix)=>{const p=m.players[pi],up=ix>0&&!!m.players[L[ix-1]].s===!!p.s,dn=ix<L.length-1&&!!m.players[L[ix+1]].s===!!p.s;
+    return `${ix===0&&ns?`<div class="mxsep">Start (${ns})</div>`:''}${ix===ns?'<div class="mxsep">'+(ns?'Bank':'Spieler')+'</div>':''}<div class="rmr${p.s?' on':''}"><button class="rst" data-a="pst" data-i="${pi}" aria-pressed="${!!p.s}" aria-label="${esc(pName(p))} Startspieler">${p.s?'★':'☆'}</button><span><b>${esc(p.no)}</b>${esc(p.name)}</span><button data-a="pmv" data-i="${pi}" data-v="-1" ${up?'':'disabled'} aria-label="${esc(pName(p))} nach oben">↑</button><button data-a="pmv" data-i="${pi}" data-v="1" ${dn?'':'disabled'} aria-label="${esc(pName(p))} nach unten">↓</button></div>`}).join('')}</div>
+  <p class="hint">Gilt für dieses Spiel: Erfassen, Auswertung (Sortierung „Spieler“) und Export. Statistikwerte bleiben unverändert.</p>`}
 function vbSum(m){
   const n=Math.max(...Object.keys(m.st).map(Number),...Object.keys(m.op).map(Number),m.ss||0,0)+1,f=fil,rows=vbSorted(m,f),o=vbOpp(m,f);
   return `<div class="chips" style="margin-top:12px"><button class="chip ${f==='all'?'on':''}" data-a="fil" data-v="all">Gesamt</button>${Array.from({length:n},(_,i)=>`<button class="chip ${String(f)===String(i)?'on':''}" data-a="fil" data-v="${i}">Satz ${i+1}</button>`).join('')}</div>
@@ -979,12 +998,13 @@ function normGame(m){if(!m||typeof m!=='object'||m.sport!=='vb')return null;
   if(!Array.isArray(m.names)||m.names.length!==2||!Array.isArray(m.sets)||!Array.isArray(m.cur)||m.cur.length!==2||!m.cur.every(isInt))return null;
   if(!m.sets.every(s=>Array.isArray(s)&&s.length===2&&s.every(isInt)))return null;
   if(![m.stw,m.pts,m.dec].every(isInt)||!Array.isArray(m.players))return null;
-  const players=m.players.slice(0,30).map(p=>({no:clampInt(p&&p.no,0,99,0),name:str(p&&p.name,20),pos:Object.prototype.hasOwnProperty.call(POS,p&&p.pos)?p.pos:''}));
+  const players=m.players.slice(0,30).map(p=>({no:clampInt(p&&p.no,0,99,0),name:str(p&&p.name,20),pos:Object.prototype.hasOwnProperty.call(POS,p&&p.pos)?p.pos:'',...(p&&p.s===true?{s:true}:{})}));
+  const ord=Array.isArray(m.ord)?m.ord.filter((x,i,a)=>Number.isInteger(x)&&x>=0&&x<players.length&&a.indexOf(x)===i):undefined;
   const st={};Object.keys(m.st||{}).slice(0,5).forEach(s=>{if(!/^[0-4]$/.test(s))return;st[s]={};Object.keys(m.st[s]||{}).forEach(pi=>{if(!/^\d+$/.test(pi)||+pi>=players.length)return;const r=m.st[s][pi],o=Z();
     CATS.forEach(([k])=>{const a=r&&r[k];if(Array.isArray(a)&&a.length===2&&a.every(isInt))o[k]=[a[0],a[1]]});st[s][pi]=o})});
   const op={};Object.keys(m.op||{}).slice(0,5).forEach(s=>{const o=m.op[s];if(/^[0-4]$/.test(s)&&o&&isInt(o.ap)&&isInt(o.ef))op[s]={ap:o.ap,ef:o.ef}});
   const kind=['score','both','stat'].includes(m.kind)?m.kind:'both',done=!!m.done,winner=done&&(m.winner===0||m.winner===1)?m.winner:undefined;
-  return{sport:'vb',kind,stw:Math.min(m.stw,3)||1,pts:m.pts,dec:m.dec,beach:!!m.beach,names:[str(m.names[0],24),str(m.names[1],24)],sets:m.sets.slice(0,5),cur:[...m.cur],done,winner,players,st,op,
+  return{sport:'vb',kind,stw:Math.min(m.stw,3)||1,pts:m.pts,dec:m.dec,beach:!!m.beach,names:[str(m.names[0],24),str(m.names[1],24)],sets:m.sets.slice(0,5),cur:[...m.cur],done,winner,players,ord,st,op,
     ss:clampInt(m.ss,0,4,0),teamId:m.teamId?str(m.teamId,24):null,mlabel:str(m.mlabel,60),hid:typeof m.hid==='number'?m.hid:undefined,rev:isInt(m.rev)?m.rev:0}}
 function bkCheck(o){if(!o||typeof o!=='object'||o.app!=='volleyball-coaching'||!o.data||typeof o.data!=='object')throw new Error('Keine Backup-Datei von Volleyball Coaching.');
   const d=o.data,out={},cnt={};
@@ -1235,8 +1255,8 @@ function viewSetupVB(){const k=sv.kind;
   <div class="sec"><h2>Teams</h2><div class="grid2"><input data-f="n0" value="${esc(sv.names[0])}" maxlength="24" aria-label="Eigenes Team"><input data-f="n1" value="${esc(sv.names[1])}" maxlength="24" aria-label="Gegner"></div></div>`;
   if(k!=='score')h+=`<div class="sec"><h2>Spieler für dieses Spiel (${sv.players.length})</h2>
    <div class="row"><input id="vno" style="flex:0 0 80px" type="number" inputmode="numeric" placeholder="Nr." min="0" max="99"><input id="vnm" placeholder="Name (optional)" maxlength="20"><button data-a="vbadd" style="flex:0 0 auto">Hinzufügen</button></div>
-   <div class="plist">${sv.players.map((p,i)=>`<span class="pl"><b>#${esc(p.no)}</b> ${esc(p.name)}${p.pos?` <em>${esc(POS[p.pos]||'')}</em>`:''}<button data-a="vbdel" data-i="${i}" aria-label="entfernen">×</button></span>`).join('')||'<span class="hint">Noch keine Spieler. Team oben wählen oder einzeln eintragen.</span>'}</div>
-   <p class="hint">Änderungen hier gelten nur für dieses Spiel, der Kader bleibt unverändert.</p></div>`;
+   <div class="plist">${sv.players.map((p,i)=>`<span class="pl${p.s?' st':''}"><button class="pst" data-a="vbst" data-i="${i}" aria-pressed="${!!p.s}" aria-label="Startspieler">${p.s?'★':'☆'}</button><b>#${esc(p.no)}</b> ${esc(p.name)}${p.pos?` <em>${esc(POS[p.pos]||'')}</em>`:''}<button data-a="vbdel" data-i="${i}" aria-label="entfernen">×</button></span>`).join('')||'<span class="hint">Noch keine Spieler. Team oben wählen oder einzeln eintragen.</span>'}</div>
+   <p class="hint">★ = Startspieler${sv.players.some(p=>p.s)?' ('+sv.players.filter(p=>p.s).length+' gewählt)':''}: stehen in der Statistik oben. Reihenfolge im Spiel unter „⇅ Reihenfolge“. Änderungen hier gelten nur für dieses Spiel, der Kader bleibt unverändert.</p></div>`;
   return h+`<button class="cta" data-a="startvb">Spiel starten</button>`}
 
 /* ---------- Navigation: jede Ansicht hat genau einen Elternknoten (Header-Zurück = Android-Zurück) ---------- */
@@ -1319,16 +1339,17 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
   case'vbmode':{const o=VBM[v];sv.mode=v;sv.stw=o.stw;sv.pts=o.pts;sv.dec=o.dec;break}
   case'vbadd':{if(!addPlayer(sv.players,document.getElementById('vno'),document.getElementById('vnm'),30))return;render();document.getElementById('vno').focus();return}
   case'vbdel':sv.players.splice(+b.dataset.i,1);break;
+  case'vbst':{const p=sv.players[+b.dataset.i];if(!p)return;if(p.s)delete p.s;else p.s=true;break}
   case'startvb':{if(M&&!M.done&&!isSaved(M)&&(M.sets.length||M.cur[0]||M.cur[1]||Object.keys(M.st).length)){
       dlg(`<p><b>Laufendes Spiel ersetzen?</b><br>${esc(M.names[0])} – ${esc(M.names[1])} ist noch nicht beendet.</p>`,[{t:'Abbrechen'},{t:'Verwerfen',f:()=>{startGame();render()}},{t:'Speichern',p:1,f:()=>{archive();startGame();render()}}]);return}
     startGame();break}
   default:return}
   render()});
-function startGame(){const k=sv.kind,ps=k==='score'?[]:sv.players.map(p=>({no:p.no,name:p.name,pos:p.pos||''}));
+function startGame(){const k=sv.kind,ps=k==='score'?[]:sv.players.map(p=>({no:p.no,name:p.name,pos:p.pos||'',...(p.s?{s:true}:{})}));
     const vm=VBM[sv.mode],custom=!vm||vm.stw!==sv.stw||vm.pts!==sv.pts||vm.dec!==sv.dec;
     M={sport:'vb',kind:k,stw:sv.stw,pts:sv.pts,dec:sv.dec,beach:sv.mode==='beach',names:[sv.names[0]||'Heim',sv.names[1]||'Gast'],sets:[],cur:[0,0],done:false,players:ps,st:{},op:{},ss:0,teamId:sv.teamId,
       mlabel:k==='stat'?`${vm&&!custom?vm.l:'Eigener Modus'} · bis ${vbMaxSets({stw:sv.stw})} Sätze`:`${custom?'Eigener Modus':vm.l} · ${sv.stw} Gewinns. · ${sv.pts}/${sv.dec}`};
-    H=[];tab='rec';fil='all';vt='score';EXS='all';KM=false;view='play';window.scrollTo(0,0);wake()}
+    H=[];tab='rec';fil='all';vt='score';EXS='all';KM=false;RM=false;view='play';window.scrollTo(0,0);wake()}
 /* Aktionen im laufenden bzw. gespeicherten Spiel */
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const a=b.dataset.a,v=b.dataset.v,t=+b.dataset.t;
   if(view==='old'?!['fil','srt','ex'].includes(a):view!=='play'||!M)return;
@@ -1339,13 +1360,16 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
   case'vt':vt=v==='stat'?'stat':'score';window.scrollTo(0,0);break;
   case'ss':M.ss=clampInt(v,0,4,0);break;case'srt':srt=v==='bil'?'bil':'no';break;
   case'km':KM=!KM;break;
+  case'rm':RM=!RM;KM=false;break;
+  case'pst':{const pi=+b.dataset.i;if(!M.players[pi])return;pStart(M,pi);break}
+  case'pmv':{const pi=+b.dataset.i;if(!M.players[pi]||!pMove(M,pi,v==='-1'?-1:1))return;break}
   case'st':{const pi=+b.dataset.i,k=b.dataset.k,j=v==='1'?1:0;if(!M.players[pi]||!CATS.some(c=>c[0]===k))return;const r=stObj(M,M.ss,pi)[k];
     if(KM){if(r[j]<1){toast('Wert ist bereits 0');return}snap();r[j]--;toast('Korrigiert: '+pName(M.players[pi])+' '+CATS.find(c=>c[0]===k)[1]+(j?' −':' +')+' jetzt '+r[j])}else{snap();r[j]++}if(SCK.includes(k))stScore(j,KM?-1:1);hit='c'+pi+k;break}
   case'op':{const k=b.dataset.k;if(k!=='ap'&&k!=='ef')return;const o=M.op[M.ss]||{ap:0,ef:0};if(KM&&o[k]<1){toast('Wert ist bereits 0');return}snap();M.op[M.ss]=o;o[k]+=KM?-1:1;stScore(k==='ef'?0:1,KM?-1:1);break}
   case'sadd':{const tmp=[...M.players];if(!addPlayer(tmp,document.getElementById('sno'),document.getElementById('snm'),30,{pos:''}))return;const np=tmp.find(p=>!M.players.includes(p));snap();M.players.push(np);break}
   case'ex':if(['txt','png','pdf','csv'].includes(v))exportAs(v,CM);return;
   case'ack':if(M)M.ann=null;break;
-  case'undo':if(H.length){try{M=JSON.parse(H.pop());const tm=M.teamId&&teamById(M.teamId);if(tm)M.players.forEach(q=>{const k=tm.players.find(x=>+x.no===+q.no);if(k&&k.name&&!q.name)q.name=k.name})}catch(_){}}break;
+  case'undo':if(H.length){try{const ko=M.ord,ks=M.players.map(p=>!!p.s);M=JSON.parse(H.pop());M.players.forEach((p,i)=>{if(i<ks.length){if(ks[i])p.s=true;else delete p.s}});if(Array.isArray(ko))M.ord=ko.filter(x=>x<M.players.length);const tm=M.teamId&&teamById(M.teamId);if(tm)M.players.forEach(q=>{const k=tm.players.find(x=>+x.no===+q.no);if(k&&k.name&&!q.name)q.name=k.name})}catch(_){}}break;
   case'new':{const goH=()=>{sv.kind=M.kind;M=null;H=[];go('svb');render()};
     if(isSaved(M))dlg('<p><b>Neues Spiel starten?</b><br>Dieses Spiel ist im Verlauf gespeichert.</p>',[{t:'Abbrechen'},{t:'Neues Spiel',p:1,f:goH}]);
     else dlg('<p><b>Neues Spiel starten?</b><br>Aktuelles Spiel im Verlauf speichern?</p>',[{t:'Abbrechen'},{t:'Nicht speichern',f:goH},{t:'Speichern',p:1,f:()=>{archive();goH()}}]);return}

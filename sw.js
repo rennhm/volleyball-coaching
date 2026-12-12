@@ -1,7 +1,7 @@
 /* Service Worker – Volleyball Coaching
    Cache-Name bei jedem Release erhöhen (gleich wie VERSION in index.html). */
 'use strict';
-const CACHE = 'vbc-3.4.0';
+const CACHE = 'vbc-3.5.0';
 const PREFIX = 'vbc-';
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png'];
 const NET_TIMEOUT = 3500;
