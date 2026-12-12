@@ -265,7 +265,7 @@ body.cmp .top{min-height:46px;padding:4px 12px}body.cmp .top h1{font-size:16px}b
 
 <script>
 {
-const VERSION='3.6.3 · Dez 2026';
+const VERSION='3.6.4 · Dez 2026';
 const app=document.getElementById('app'),bar=document.getElementById('bar');
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
@@ -316,6 +316,12 @@ const sv={kind:'both',mode:'bo5',stw:3,pts:25,dec:15,names:['Heim','Gast'],teamI
 
 /* ---------- Helfer UI ---------- */
 let tt;function toast(t){const e=document.getElementById('toast');e.textContent=t;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),2200)}
+/* Abschluss (Martin 12.12.): nach Spielende bzw. „Beenden“ fragen, ob gespeichert oder verworfen wird; Verwerfen mit Sicherheitsabfrage */
+function discardAsk(what,detail,f){dlg(`<p><b>${esc(what)} wirklich verwerfen?</b><br>${esc(detail)}<br><span class="hint">Alle Eingaben gehen verloren. Das kann nicht rückgängig gemacht werden.</span></p>`,[{t:'Abbrechen'},{t:'Endgültig verwerfen',f}])}
+function endAsk(early){if(!M)return;const w=vbWins(M),res=M.kind==='stat'?'':' · Sätze '+w[0]+':'+w[1];
+  const done=()=>{M.done=true;M.ann=null},disc=()=>discardAsk('Spiel',M.names[0]+' – '+M.names[1],()=>{M=null;H=[];go('home');render();toast('Spiel verworfen')});
+  dlg(`<p><b>${early?'Spiel beenden?':'Spiel beendet'}</b><br>${esc(M.names[0])} – ${esc(M.names[1])}${esc(res)}<br><span class="hint">Im Verlauf speichern oder verwerfen?</span></p>`,
+    [{t:early?'Weiter erfassen':'Später'},{t:'Verwerfen',f:disc},{t:'Speichern',p:1,f:()=>{done();archive();render();toast('Im Verlauf gespeichert')}}])}
 function dlg(html,btns){const d=document.getElementById('dlg');d.innerHTML=`<div class="dlg"><div>${html}<div class="row">${btns.map((b,i)=>`<button data-dlg="${i}" ${b.p?'style="background:var(--acc);color:var(--acc-ink)"':''}>${esc(b.t)}</button>`).join('')}</div></div></div>`;d.onclick=e=>{const b=e.target.closest('[data-dlg]');if(!b)return;d.innerHTML='';const f=btns[+b.dataset.dlg].f;f&&f()}}
 const NATIVE=typeof window.Android==='object'&&window.Android!==null;
 function copyText(txt){if(NATIVE){try{Android.copy(txt);return}catch(_){}}const show=()=>dlg(`<p>Text markieren und kopieren:</p><textarea readonly>${esc(txt)}</textarea>`,[{t:'Schließen'}]);try{navigator.clipboard.writeText(txt).then(()=>toast('Kopiert'),show)}catch(e){show()}}
@@ -1304,6 +1310,7 @@ function zaAction(a,v){const A=zaCur();
     case'zatight':A.tight=!A.tight;break;
     case'zasw':if(ZAsw&&!zaLuOk(A.lu))return true;ZAsw=!ZAsw;break;
     case'zadela':{const i=clampInt(v,0,ZAACT,-1);if(!A.acts[i])return true;zaSnap(A);A.acts.splice(i,1);break}
+    case'zafin':{const id=A.id,nm=A.name;dlg(`<p><b>Analyse beenden?</b><br>${esc(nm)} · ${A.acts.length} Eingaben<br><span class="hint">Speichern oder verwerfen?</span></p>`,[{t:'Weiter erfassen'},{t:'Verwerfen',f:()=>discardAsk('Analyse',nm,()=>{ZA.list=ZA.list.filter(z=>z.id!==id);zaSave();ZAH=[];go('za');render();toast('Analyse verworfen')})},{t:'Speichern',p:1,f:()=>{zaSave();ZAH=[];go('za');render();toast('Analyse gespeichert')}}]);return true}
     case'zaundo':{if(!ZAH.length)return true;try{const o=normZAa(JSON.parse(ZAH.pop()));if(o){const k=ZA.list.findIndex(x=>x.id===A.id);ZA.list[k]=o}}catch(_){}break}
     default:return false}}}
   zaSave();render();return true}
@@ -1330,17 +1337,14 @@ const IC={
  off:'<svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="2.5"><rect x="9" y="6" width="14" height="20" rx="2" fill="#ffd23f" stroke="none"/><rect x="25" y="10" width="14" height="20" rx="2" fill="#e4002b" stroke="none"/><path d="M10 38c4-6 12-6 16 0M30 40l8-4"/><circle cx="18" cy="34" r="3"/></svg>',
  coach:'<svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="2.5"><rect x="8" y="4" width="32" height="40" rx="3"/><path d="M8 24h32"/><circle cx="18" cy="14" r="3" fill="#fff"/><circle cx="30" cy="34" r="3" fill="#fff"/><path d="M20 16l8 14" stroke-dasharray="3 3"/></svg>'};
 /* ---------- Anleitung (Menüpunkt). REGEL: bei jedem Release mit neuer VERSION diesen Text prüfen und „Neu in dieser Version“ ersetzen. ---------- */
-const HELP_NEW=['Statistik: Crunch Time ab 20 Punkten (Tiebreak ab 10) mit orangen Feldern und eigener Auswertung „Crunch Time“',
- 'Statistik: Startspieler (★) und Reihenfolge pro Satz, Startsechs oben',
- 'Statistik: Angriff und Annahme mit + / 0 / −, Angriffsquote je Spieler (Anzahl, Erfolg, Effizienz)',
- 'Statistik: Gegner-Eigenfehler getrennt nach Angriff, Service und Sonstiges',
- 'Spielansicht kompakter: eine Navigationszeile, ✎ und ⇅ in der Satzzeile',
- 'Zuspieler-Analyse: Zuspielqualität (# + − =) je Angriff und Anleitungen'];
+const HELP_NEW=['Nach Spielende und über „Beenden“: Abfrage Speichern oder Verwerfen (Verwerfen mit Sicherheitsabfrage)',
+ 'Zuspieler-Analyse: „Beenden“ mit Speichern oder Verwerfen',
+ 'Neuer Menüpunkt Anleitung (diese Seite)'];
 const HELP=[
  ['Schnellstart',`<ol><li><b>Kader</b> anlegen (Dashboard → Kader): Team, Rückennummern, Namen, Positionen. Oder importieren (Datei oder kopierte Teamseite von volleynet.at).</li>
   <li><b>Neues Spiel</b> → wählen: Nur Scoren, Scoren + Statistik oder Nur Statistik. Modus (Best of 3/5, Beach, 1 Satz, eigener) und Punkte einstellen.</li>
   <li>Team aus dem Kader wählen, Startspieler mit ★ markieren, <b>Spiel starten</b>.</li>
-  <li>Laufendes Spiel jederzeit über die Karte „Fortsetzen“ am Dashboard wieder öffnen. Beendete Spiele landen im <b>Verlauf</b>.</li></ol>`],
+  <li>Laufendes Spiel jederzeit über die Karte „Fortsetzen“ am Dashboard wieder öffnen.</li><li>Am Spielende (oder mit <b>Beenden</b> unten) fragt die App: <b>Speichern</b> (in den Verlauf) oder <b>Verwerfen</b> (mit Sicherheitsabfrage, Daten gehen verloren).</li></ol>`],
  ['Spielstand (Scoren)',`<ul><li>Auf die Teamhälfte tippen = Punkt. − nimmt einen Punkt zurück, „Rückgängig“ die letzte Eingabe.</li>
   <li>Satz- und Matchball werden angezeigt, Satzgewinn immer mit 2 Punkten Vorsprung.</li>
   <li>Oben wechselst du zwischen <b>Spielstand | Erfassen | Auswertung</b>.</li></ul>`],
@@ -1363,7 +1367,7 @@ const HELP=[
   <li>volleynet.at: Teamseite im Browser öffnen, alles markieren und kopieren, in „Kader importieren“ einfügen.</li></ul>`],
  ['Zuspieler-Analyse',`<ul><li>Coaching → Zuspieler-Analyse. Für den Gegner- oder den eigenen Zuspieler, im Match oder Training. Spieler aus dem Kader je Position wählbar (Funktion nur Vorbelegung).</li>
   <li>Pro Aktion: <b>Annahme</b> (# + − = Abw.) und <b>Angreifer</b> im Feld antippen, optional Ergebnis und <b>Zuspielqualität</b> (# + − =).</li>
-  <li>Rotation mit ↻, „Satz“ = nächster Satz, „Eng“ ab 20. Wechsel über „Wechsel / Aufstellung“.</li>
+  <li>Rotation mit ↻, „Satz“ = nächster Satz, „Eng“ ab 20. Wechsel über „Wechsel / Aufstellung“.</li><li>Fertig: <b>Beenden</b> unten → Speichern oder Verwerfen. Bis dahin wird automatisch zwischengespeichert.</li>
   <li>Auswertung: Verteilung gesamt, je Rotation und Annahmequalität, Zuspielqualität, Angreifer mit Effizienz. Export wie bei der Statistik. Ausführliche Hilfe direkt in der Analyse.</li></ul>`],
  ['Taktikboard und Training',`<ul><li><b>Taktikboard</b>: 3 gg 3, 4 gg 4, 6 gg 6. Spieler und Ball ziehen, Laufwege zeichnen. 5:1-Annahme (Dreierriegel Z1–Z6), 4 Abwehrvarianten, Spielsysteme.</li>
   <li><b>Trainingsplanung</b>: Zielgruppe (Alter, Niveau) wählen, Übungen aus der Bibliothek suchen und filtern, Einheit mit Phasen und Minuten zusammenstellen, als Vorlage duplizieren, eigene Übungen mit Skizze, per WhatsApp teilen.</li></ul>`],
@@ -1426,8 +1430,8 @@ function render(){let h='';
   if(view==='play'&&M&&M.ann){const n=M.ann;app.insertAdjacentHTML('beforeend',`<div class="ov" role="dialog" aria-modal="true"><div class="${n.t?'B':'A'}"><h2>${esc(n.h)}</h2><div class="sc">${esc(n.sc)}</div><p>${esc(n.p)}</p><button data-a="ack">${esc(n.b)}</button></div></div>`)}
   if(hit){const el=document.getElementById(hit);if(el){el.classList.remove('hit');void el.offsetWidth;el.classList.add('hit')}hit=null}
   bar.hidden=view!=='play'&&view!=='zap';
-  if(view==='zap')bar.innerHTML=`<button data-a="zaundo" ${ZAH.length?'':'disabled'}>↶ Rückgängig</button><button data-a="zatab" data-v="${ZAtab==='rec'?'sum':'rec'}">${ZAtab==='rec'?'Auswertung':'Erfassen'}</button>`;
-  if(view==='play')bar.innerHTML=`<button data-a="undo" ${H.length?'':'disabled'}>↶ Rückgängig</button><button data-a="new">Neues Spiel</button>`;
+  if(view==='zap')bar.innerHTML=`<button data-a="zaundo" ${ZAH.length?'':'disabled'}>↶ Rückgängig</button><button data-a="zafin">Beenden</button><button data-a="zatab" data-v="${ZAtab==='rec'?'sum':'rec'}">${ZAtab==='rec'?'Auswertung':'Erfassen'}</button>`;
+  if(view==='play')bar.innerHTML=`<button data-a="undo" ${H.length?'':'disabled'}>↶ Rückgängig</button><button data-a="fin">${M&&isSaved(M)?'✓ Gespeichert':'Beenden'}</button><button data-a="new">Neues Spiel</button>`;
   clearInterval(offTimer);if(view==='off'&&otab==='zeit')offTimer=setInterval(()=>{const a=document.activeElement;if(view==='off'&&otab==='zeit'&&!(a&&a.id==='offT')){const y=window.scrollY;render();window.scrollTo(0,y)}},30000);
   save()}
 const go=v=>{view=v;window.scrollTo(0,0)};
@@ -1513,7 +1517,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
   case'crm':if(M.kind!=='stat')return;M.crm=M.crm||{};M.crm[M.ss]=!M.crm[M.ss];break;
   case'sadd':{const tmp=[...M.players];if(!addPlayer(tmp,document.getElementById('sno'),document.getElementById('snm'),30,{pos:''}))return;const np=tmp.find(p=>!M.players.includes(p));snap();M.players.push(np);break}
   case'ex':if(['txt','png','pdf','csv'].includes(v))exportAs(v,CM);return;
-  case'ack':if(M)M.ann=null;break;
+  case'ack':if(M){const d=M.done;M.ann=null;if(d&&!isSaved(M))setTimeout(()=>endAsk(false),0)}break;
+  case'fin':endAsk(!M.done);return;
   case'undo':if(H.length){try{const kl=JSON.stringify(M.lu||{});M=JSON.parse(H.pop());const n=M.players.length;M.lu=JSON.parse(kl);Object.values(M.lu).forEach(u=>{u.s=u.s.filter(x=>x<n);u.o=u.o.filter(x=>x<n)});const tm=M.teamId&&teamById(M.teamId);if(tm)M.players.forEach(q=>{const k=tm.players.find(x=>+x.no===+q.no);if(k&&k.name&&!q.name)q.name=k.name})}catch(_){}}break;
   case'new':{const goH=()=>{sv.kind=M.kind;M=null;H=[];go('svb');render()};
     if(isSaved(M))dlg('<p><b>Neues Spiel starten?</b><br>Dieses Spiel ist im Verlauf gespeichert.</p>',[{t:'Abbrechen'},{t:'Neues Spiel',p:1,f:goH}]);

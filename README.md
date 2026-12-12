@@ -20,6 +20,7 @@ Volleyball-App für Trainer: Punkte zählen, Spielerstatistik, Kader, Regelkunde
 | **Trainingsplanung** | Zielgruppe nach Altersklasse und Niveau · 54 Übungen in 10 Kategorien mit Suche und Filter · Einheit mit Phasen, Minuten, Notizen und Zeitsumme · Als Vorlage duplizieren · Eigene Übungen mit Skizze vom Taktikboard · Teilen per WhatsApp |
 | **Zuspieler-Analyse** | Setter Distribution für Gegner oder eigenes Team, im Match oder Training · Pro Aktion 2 Taps: Annahme (# + − = Abwehr) und Angreifer · Feld in Angriffsformation nach dem Positionswechsel, umschaltbar auf Grundaufstellung · Rotation, Wechsel, Satz, „Eng ab 20“ · Auswertung nach Rotation und Annahmequalität, Angreifer mit Punkt/Fehler/Effizienz · Export WhatsApp, Bild, PDF, CSV |
 | **Anleitung** | Menüpunkt am Dashboard: Beschreibung aller Bereiche und „Neu in dieser Version“ |
+| **Abschluss** | Nach Spielende bzw. „Beenden“ (Spiel und Zuspieler-Analyse): Speichern oder Verwerfen, Verwerfen mit Sicherheitsabfrage |
 | **Backup** | Alle Daten als JSON-Datei sichern und auf einem anderen Gerät einspielen, mit Prüfung und Bestätigung |
 
 ## Release-Regel
