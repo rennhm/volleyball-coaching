@@ -1695,7 +1695,8 @@ const IC={
  off:'<svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="2.5"><rect x="9" y="6" width="14" height="20" rx="2" fill="#ffd23f" stroke="none"/><rect x="25" y="10" width="14" height="20" rx="2" fill="#e4002b" stroke="none"/><path d="M10 38c4-6 12-6 16 0M30 40l8-4"/><circle cx="18" cy="34" r="3"/></svg>',
  coach:'<svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="2.5"><rect x="8" y="4" width="32" height="40" rx="3"/><path d="M8 24h32"/><circle cx="18" cy="14" r="3" fill="#fff"/><circle cx="30" cy="34" r="3" fill="#fff"/><path d="M20 16l8 14" stroke-dasharray="3 3"/></svg>'};
 /* ---------- Anleitung (Menüpunkt). REGEL: bei jedem Release mit neuer VERSION diesen Text prüfen und „Neu in dieser Version“ ersetzen. ---------- */
-const HELP_NEW=['Neu: Angriffsanalyse (Coaching → Angriffsanalyse): vor dem Start wählen, was erfasst wird (Vorlagen Zuspieler, Angriff, Kompakt oder eigene Auswahl). Nach dem Angreifer das Ziel im Gegnerfeld antippen, Schlagart hart/Lob/Blockout. Auswertung mit Shot-Chart, Zonen, Linie/Diagonal/Kurz und Profil je Angreifer, auch über mehrere Analysen eines Teams (3.10.0)',
+const HELP_NEW=['Neu: Kader aus der Spielerliste des Verbands (PDF) importieren: Kader → Importieren → Datei wählen. Übernommen werden nur Vor- und Nachname; Rückennummern über den Namen aus einem bestehenden Team oder in der Vorschau eintragen (3.11.0)',
+ 'Angriffsanalyse (Coaching → Angriffsanalyse): vor dem Start wählen, was erfasst wird (Vorlagen Zuspieler, Angriff, Kompakt oder eigene Auswahl). Nach dem Angreifer das Ziel im Gegnerfeld antippen, Schlagart hart/Lob/Blockout. Auswertung mit Shot-Chart, Zonen, Linie/Diagonal/Kurz und Profil je Angreifer, auch über mehrere Analysen eines Teams (3.10.0)',
  'Erfassung zeigt nur die gewählten Bausteine, jederzeit über „⚙ Was erfassen“ änderbar; Auswertung zeigt nur Abschnitte mit Daten (3.10.0)',
  'Trainingsmappe: Einheiten in Mappen je Mannschaft, Mehrfachauswahl im Katalog, Notizen und Suche (3.9)',
  'Dashboard: laufendes Spiel direkt auf der Karte „Beenden“ → Speichern oder Verwerfen (mit Sicherheitsabfrage), ohne es erst zu öffnen; gespeichertes Spiel per „Schließen“ von der Karte nehmen (bleibt im Verlauf) (3.8.3)',
@@ -1710,7 +1711,7 @@ const HELP_NEW=['Neu: Angriffsanalyse (Coaching → Angriffsanalyse): vor dem St
  'Alle Seiten passen sich besser an Handy (kompakter) und Tablet (breiter) an (3.7.1)',
  'Nach Spielende und über „Beenden“: Speichern oder Verwerfen, auch in der Zuspieler-Analyse (3.6.4)'];
 const HELP=[
- ['Schnellstart',`<ol><li><b>Kader</b> anlegen (Dashboard → Kader): Team, Rückennummern, Namen, Positionen. Oder importieren (Datei oder kopierte Teamseite von volleynet.at).</li>
+ ['Schnellstart',`<ol><li><b>Kader</b> anlegen (Dashboard → Kader): Team, Rückennummern, Namen, Positionen. Oder importieren (Datei, Spielerliste-PDF oder kopierte Teamseite von volleynet.at).</li>
   <li><b>Neues Spiel</b> → wählen: Nur Scoren, Scoren + Statistik oder Nur Statistik. Modus (Best of 3/5, Beach, 1 Satz, eigener) und Punkte einstellen.</li>
   <li>Team aus dem Kader wählen, Startspieler mit ★ markieren, <b>Spiel starten</b>.</li>
   <li>Laufendes Spiel jederzeit über die Karte am Dashboard <b>Fortsetzen</b> oder dort gleich <b>Beenden</b> (Speichern oder Verwerfen). Ein gespeichertes Spiel nimmt „Schließen“ von der Karte, es bleibt im Verlauf.</li><li>Am Spielende (oder mit <b>Beenden</b> unten) fragt die App: <b>Speichern</b> (in den Verlauf) oder <b>Verwerfen</b> (mit Sicherheitsabfrage, Daten gehen verloren).</li></ol>`],
@@ -1733,7 +1734,8 @@ const HELP=[
   <li>Export für das ganze Spiel oder einen Spieler: WhatsApp-Text, Teilen, Bild (PNG), PDF (A4), CSV (Excel). Der gewählte Filter gilt auch für den Export.</li></ul>`],
  ['Kader',`<ul><li>Mehrere Teams mit Nr., Name und Position. Namen lassen sich jederzeit nachtragen, sie werden in Setup und laufendes Spiel übernommen.</li>
   <li><b>Export</b> als JSON (zum Teilen/Übertragen) oder CSV. <b>Import</b> aus Datei oder eingefügtem Text, mit Vorschau: als neues Team oder in ein bestehendes Team (Abgleich nach Nr.).</li>
-  <li>volleynet.at: Teamseite im Browser öffnen, alles markieren und kopieren, in „Kader importieren“ einfügen.</li></ul>`],
+  <li>volleynet.at: Teamseite im Browser öffnen, alles markieren und kopieren, in „Kader importieren“ einfügen.</li>
+  <li>Spielerliste des Verbands (PDF): unter „Datei wählen …“ auswählen. Nur Vor- und Nachname werden übernommen (kein Geburtsdatum, keine Lizenz, keine Betreuer). Die Liste hat keine Rückennummern: bestehendes Team wählen (Zuordnung über Vor- und Nachname) oder Nummern eintragen; „Spieler ohne Nummer abwählen“ übernimmt nur die zugeordneten.</li></ul>`],
  ['Zuspieler- und Angriffsanalyse',`<ul><li>Coaching → Zuspieler-Analyse oder Angriffsanalyse (gemeinsame Liste). Für Gegner oder eigenes Team, im Match oder Training. Spieler aus dem Kader je Position wählbar (Funktion nur Vorbelegung).</li>
   <li><b>Was erfassen?</b> Vor dem Start Vorlage wählen: Zuspieler (Annahme, Zuspiel, Ergebnis), Angriff (Ziel, Schlagart, Ergebnis) oder Kompakt (nur Ergebnis); einzelne Bausteine per Häkchen. Der Angreifer wird immer erfasst. Während der Analyse über „⚙ Was erfassen“ änderbar.</li>
   <li><b>Angriffsziel:</b> nach dem Angreifer erscheint das Gegnerfeld, Stelle antippen (blasse Punkte = frühere Ziele dieses Angreifers). Schlagart ist auf „Hart“ vorbelegt.</li>
