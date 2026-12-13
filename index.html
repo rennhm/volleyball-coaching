@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-title" content="Volleyball Coaching">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>Volleyball Coaching</title>
-<meta name="claude:search" content="Volleyball-App für Trainer: Punkte zählen, Spielerstatistik je Satz erfassen, Regelkunde, Aufgaben der Offiziellen mit Zeitplan vor dem Spiel und ein Taktikboard mit Standardsituationen. Startet mit einem Dashboard aus großen Kacheln in Anthrazit, Cyan und Koralle. Auch Scoreboard, Scouting-Bogen, Schiedsrichter-Checkliste, Zuspieler-Analyse (Scouting der Zuspielverteilung).">
+<meta name="claude:search" content="Volleyball-App für Trainer: Punkte zählen, Spielerstatistik je Satz erfassen, Regelkunde, Aufgaben der Offiziellen mit Zeitplan vor dem Spiel und ein Taktikboard mit Standardsituationen. Startet mit einem Dashboard aus großen Kacheln in Anthrazit, Cyan und Koralle. Auch Scoreboard, Scouting-Bogen, Schiedsrichter-Checkliste, Zuspieler-Analyse (Scouting der Zuspielverteilung), Angriffsanalyse mit Shot-Chart (Angriffsziele je Angreifer).">
 <style>
 /* VOICE: sachlich, schnell, am Spielfeldrand mit einer Hand bedienbar
    IDEA: Anzeigetafel + Trainermappe in der Halle – Dashboard aus Kacheln, darunter Werkzeuge
@@ -229,6 +229,9 @@ body.cmp .top{min-height:46px;padding:4px 12px}body.cmp .top h1{font-size:16px}b
 .tli.done .tx{color:var(--mut);text-decoration:line-through}
 .bl{font:700 10px system-ui;background:var(--card);border:1px solid var(--line);border-radius:5px;padding:0 5px;margin-left:4px;color:var(--mut);text-decoration:none;display:inline-block}
 .exc{border:1px solid var(--line);border-radius:14px;margin-top:8px;background:var(--bg)}.exc summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:10px 14px;min-height:56px}.exc summary::-webkit-details-marker{display:none}
+.exw{display:flex;gap:8px;align-items:flex-start}.exw .exc{flex:1;min-width:0}.sel{flex:none;width:50px;min-height:56px;margin-top:8px;padding:0;font:800 22px var(--fd);color:transparent;border:2px solid var(--line);background:var(--bg)}.sel.on{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
+.fold{display:flex;justify-content:space-between;align-items:center;margin:16px 2px 2px;font-size:15px}.fold span{color:var(--mut);font-size:13px}.tcard .snip{font-style:italic;font-size:13px}
+.dlgl{display:flex;flex-direction:column;gap:6px;max-height:50vh;overflow:auto;margin:8px 0}.dlgl button{text-align:left;display:flex;flex-direction:column;gap:2px;padding:10px 12px}.dlgl span{font-weight:400;font-size:13px;color:var(--mut)}
 .exh{flex:1;display:flex;flex-direction:column;line-height:1.3}.exh small{color:var(--mut);font-size:13px}.exc .plus{font:800 22px var(--fd);color:var(--acc)}.exc[open]{border-color:var(--acc)}
 .exb{padding:0 14px 12px}.exb p{margin:6px 0;line-height:1.45}.exb ul{margin:0;padding-left:20px}.exb .row{margin-top:8px}.sk{max-width:200px;margin:4px auto 8px;border-radius:10px;overflow:hidden}
 .tsum{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:16px;padding:12px 14px;border-radius:14px;background:color-mix(in srgb,var(--acc) 14%,var(--card));border-left:5px solid var(--acc)}.tsum b{font:800 22px var(--fd)}.tsum span{color:var(--mut);font-size:14px}.tsum.over{background:color-mix(in srgb,var(--b) 14%,var(--card));border-color:var(--b)}.tsum.over span{color:var(--b)}
@@ -247,7 +250,13 @@ body.cmp .top{min-height:46px;padding:4px 12px}body.cmp .top h1{font-size:16px}b
 .zp{min-height:84px;background:#fff;color:#1e2123;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1;box-shadow:0 1px 2px rgba(0,0,0,.2)}.zp b{font:800 30px var(--fd)}.zp small{font:600 11px system-ui;color:#5f6870;margin-top:4px}.zp.f{background:#0288d1;color:#fff}.zp.f small{color:#d7eefc}.zp.z{background:#1e2123;color:#ffd23f}.zp.z small{color:#ffd23f}.zp:active{transform:scale(.97)}.zcourt.sw .zp{opacity:.5}
 .zres{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px;padding:8px 10px;border-radius:12px;background:var(--card);font-size:14px}.zres span{flex:1 1 100%}.zres div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;flex:1}.zres button{background:var(--bg);border:2px solid var(--line);font-size:14px}.zres .xk.on{border-color:var(--ok);color:var(--ok)}.zres .xe.on{border-color:var(--b);color:var(--b)}.zres .xi.on{border-color:var(--acc)}
 .zres>div{flex:1 1 100%}.zres .zzl{flex:1 1 100%;font-size:13px;color:var(--mut);margin-top:2px}.zres .zz{grid-template-columns:repeat(4,minmax(0,1fr))}.zres .zz button b{font:800 18px var(--fd);margin-right:3px}.zres .zz button.on{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 20%,var(--card))}.zres .zz .zz3.on{border-color:var(--b);color:var(--b)}
-.zmr.z4{grid-template-columns:96px repeat(4,minmax(0,1fr))}.zhelp{margin-top:12px}.zhelp ol,.zhelp ul{margin:0;padding:0 14px 12px 32px;font-size:14px;line-height:1.5}.zhelp li{margin:3px 0}
+.zmr.z4{grid-template-columns:96px repeat(4,minmax(0,1fr))}.zmr.z3{grid-template-columns:96px repeat(3,minmax(0,1fr)) 60px}.zmr.z3 .zmc:last-child b{font-size:14px}
+.zmod{display:grid;gap:6px;margin-top:8px}.zmod button{display:flex;align-items:center;gap:10px;text-align:left;padding:8px 10px;min-height:48px;background:var(--card);border:2px solid transparent}.zmod button b{flex:none;width:26px;height:26px;border-radius:6px;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;font:800 16px var(--fd);color:var(--acc-ink)}.zmod button.on{border-color:var(--acc)}.zmod button.on b{background:var(--acc);border-color:var(--acc)}.zmod span{font-weight:700;font-size:15px;line-height:1.2}.zmod small{display:block;font-weight:500;font-size:12px;color:var(--mut)}
+.zkrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin-top:6px}.zkrow button{min-height:38px;padding:0 4px;font-size:14px;border:2px solid var(--line);background:var(--bg)}.zkrow button.on{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 20%,var(--card))}
+.zgt{display:block;width:100%;aspect-ratio:100/72;max-height:260px;margin:6px auto 0;border-radius:12px;background:#e8c59a;touch-action:manipulation;cursor:crosshair}.zgt .ct{fill:#f0d3ad;stroke:#fff;stroke-width:.6}.zgt .ln{stroke:#fff;stroke-width:.4}.zgt .nt{stroke:#1e2123;stroke-width:1.4}.zgt text{font:700 4px system-ui;fill:#8a6a45;text-anchor:middle;pointer-events:none}.zgt .old{fill:#1e2123;opacity:.28}.zgt .org{fill:#0288d1}
+.zsc{display:block;width:100%;max-width:520px;aspect-ratio:100/80;margin:8px auto 0;border-radius:12px;background:#e8c59a}.zsc .ct{fill:#f0d3ad;stroke:#fff;stroke-width:.6}.zsc .ln{stroke:#fff;stroke-width:.4}.zsc .nt{stroke:#1e2123;stroke-width:1.4}.zsc .zt{font:800 5px system-ui;fill:#1e2123;opacity:.55;text-anchor:middle}.zsc .tr{stroke:#1e2123;stroke-width:.25;opacity:.35}
+.zleg{display:flex;flex-wrap:wrap;gap:4px 12px;justify-content:center;font-size:12px;color:var(--mut);margin-top:4px}.zleg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px;vertical-align:-1px}
+.zpl.n2 .zplh,.zpl.n2 .zplr{grid-template-columns:minmax(0,1fr) 70px}.zpl.n2 .zplh span:nth-child(n+3),.zpl.n2 .zplr span:nth-child(n+3){display:none}.zhelp{margin-top:12px}.zhelp ol,.zhelp ul{margin:0;padding:0 14px 12px 32px;font-size:14px;line-height:1.5}.zhelp li{margin:3px 0}
 .zlive{margin-top:10px;padding:10px 12px;border-radius:12px;border-left:5px solid var(--acc);background:color-mix(in srgb,var(--acc) 10%,var(--card));font-size:14px;line-height:1.45}.zlive .hint{margin:0}
 .zview{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:13px;color:var(--mut)}.zview span{flex:1}.zview button{flex:none;min-height:36px;font-size:13px;padding:0 10px}
 .zzrow{display:grid;grid-template-columns:72px repeat(4,minmax(0,1fr));gap:4px;margin-top:6px;align-items:center}.zzl{font:700 12px system-ui;color:var(--mut);line-height:1.1}.zzl small{display:block;font-weight:500;font-size:10px}
@@ -280,7 +289,7 @@ body.cmp .top{min-height:46px;padding:4px 12px}body.cmp .top h1{font-size:16px}b
 
 <script>
 {
-const VERSION='3.8.3 · Dez 2026';
+const VERSION='3.10.0 · Dez 2026';
 const app=document.getElementById('app'),bar=document.getElementById('bar');
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
@@ -514,12 +523,15 @@ function vbPCanvas(m,pi){const p=m.players[pi],rows=[...setKeys(m).map(String),'
   c.textAlign='left';c.fillStyle='#9aa3ab';c.font=F(500,21);c.fillText('Pkt = Angriff+, Block+, Service+  ·  Fehler/Bilanz ohne Sonstiges',X0,y+36);
   c.fillText(new Date().toLocaleString('de-AT',{dateStyle:'short',timeStyle:'short'}),X0,H-22);return cv}
 /* Minimales PDF (A4 hoch) mit dem Statistikbild als JPEG – keine externe Bibliothek */
-function pdfBytes(cv){const jpg=atob(cv.toDataURL('image/jpeg',0.92).split(',')[1]);const PW=595.28,PH=841.89,M=28;
-  let w=PW-2*M,h=w*cv.height/cv.width;if(h>PH-2*M){h=PH-2*M;w=h*cv.width/cv.height}const x=(PW-w)/2,y=PH-M-h,f=n=>n.toFixed(2);
-  const cs=`q ${f(w)} 0 0 ${f(h)} ${f(x)} ${f(y)} cm /Im0 Do Q`;
-  const obj=['<< /Type /Catalog /Pages 2 0 R >>','<< /Type /Pages /Kids [3 0 R] /Count 1 >>',`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${f(PW)} ${f(PH)}] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>`,
-   `<< /Type /XObject /Subtype /Image /Width ${cv.width} /Height ${cv.height} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpg.length} >>\nstream\n${jpg}\nendstream`,
-   `<< /Length ${cs.length} >>\nstream\n${cs}\nendstream`];
+function pdfBytes(cv){return pdfMulti([cv],28,0.92)}
+/* Mehrseitiges PDF: je Canvas eine A4-Seite (Bild), Rand M in pt */
+function pdfMulti(cvs,M,q){const PW=595.28,PH=841.89,f=n=>n.toFixed(2),n=cvs.length;
+  const obj=['<< /Type /Catalog /Pages 2 0 R >>',`<< /Type /Pages /Kids [${cvs.map((_,i)=>(3+i*3)+' 0 R').join(' ')}] /Count ${n} >>`];
+  cvs.forEach((cv,i)=>{const jpg=atob(cv.toDataURL('image/jpeg',q).split(',')[1]),b=3+i*3;
+    let w=PW-2*M,h=w*cv.height/cv.width;if(h>PH-2*M){h=PH-2*M;w=h*cv.width/cv.height}const x=(PW-w)/2,y=PH-M-h,cs=`q ${f(w)} 0 0 ${f(h)} ${f(x)} ${f(y)} cm /Im0 Do Q`;
+    obj.push(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${f(PW)} ${f(PH)}] /Resources << /XObject << /Im0 ${b+1} 0 R >> >> /Contents ${b+2} 0 R >>`,
+     `<< /Type /XObject /Subtype /Image /Width ${cv.width} /Height ${cv.height} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpg.length} >>\nstream\n${jpg}\nendstream`,
+     `<< /Length ${cs.length} >>\nstream\n${cs}\nendstream`)});
   let out='%PDF-1.4\n%\xE2\xE3\xCF\xD3\n';const off=[];obj.forEach((o,i)=>{off.push(out.length);out+=`${i+1} 0 obj\n${o}\nendobj\n`});
   const xr=out.length;out+=`xref\n0 ${obj.length+1}\n0000000000 65535 f \n`+off.map(o=>String(o).padStart(10,'0')+' 00000 n \n').join('')+`trailer\n<< /Size ${obj.length+1} /Root 1 0 R >>\nstartxref\n${xr}\n%%EOF`;
   const u=new Uint8Array(out.length);for(let i=0;i<out.length;i++)u[i]=out.charCodeAt(i)&255;return u}
@@ -797,7 +809,8 @@ function cbSVG(c=CB,live=true){const[vx,vy,vw,vh]=VB;
 function viewHub(){return `<div class="hub">
   <button class="tile t6" data-a="coach"><svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="2.5"><rect x="8" y="4" width="32" height="40" rx="3"/><path d="M8 24h32"/><circle cx="18" cy="14" r="3" fill="#fff"/><circle cx="30" cy="34" r="3" fill="#fff"/><path d="M20 16l8 14" stroke-dasharray="3 3"/></svg><b>Taktikboard</b>Aufstellungen, Laufwege, Standardsituationen und Spielsysteme</button>
   <button class="tile t3" data-a="tp"><svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="2.5"><rect x="8" y="8" width="32" height="34" rx="3"/><path d="M8 16h32M16 4v8M32 4v8M14 24h8M14 32h14"/></svg><b>Trainingsplanung</b>Übungsbibliothek und Trainingseinheiten planen</button>
-  <button class="tile t2" data-a="zahub"><svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="2.5"><rect x="6" y="6" width="36" height="36" rx="3"/><path d="M6 18h36"/><circle cx="24" cy="30" r="3" fill="#fff"/><path d="M24 27L12 12M24 27l0-15M24 27L36 12" stroke-dasharray="3 3"/></svg><b>Zuspieler-Analyse</b>Wen bevorzugt der Zuspieler? Verteilung je Rotation und Annahme</button></div>`}
+  <button class="tile t2" data-a="zahub"><svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="2.5"><rect x="6" y="6" width="36" height="36" rx="3"/><path d="M6 18h36"/><circle cx="24" cy="30" r="3" fill="#fff"/><path d="M24 27L12 12M24 27l0-15M24 27L36 12" stroke-dasharray="3 3"/></svg><b>Zuspieler-Analyse</b>Wen bevorzugt der Zuspieler? Verteilung je Rotation und Annahme</button>
+  <button class="tile t1" data-a="zahubg"><svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="2.5"><rect x="6" y="6" width="36" height="30" rx="3"/><path d="M6 36h36" stroke-width="4"/><path d="M24 44L14 16M24 44L34 20" stroke-dasharray="3 3"/><circle cx="14" cy="14" r="3" fill="#fff"/><circle cx="34" cy="18" r="3" fill="#fff"/></svg><b>Angriffsanalyse</b>Wohin schlägt wer? Shot-Chart, Linie/Diagonal/Kurz, Schlagart</button></div>`}
 const preKey=()=>'vb'+CB.n;
 function viewCoach(){
   return `<div class="cbl"><div class="cbmain">
@@ -920,7 +933,7 @@ function normEx(o){if(!o||typeof o!=='object')return null;const sk=o.sk&&cbOk(o.
    d:clampInt(o.d,1,120,10),p:str(o.p,30),m:str(o.m,120),z:str(o.z,300),w:str(o.w,1500),v:(Array.isArray(o.v)?o.v:[]).map(x=>str(x,200)).filter(Boolean).slice(0,8),sk}}
 function normUnit(u){if(!u||typeof u!=='object')return null;const it={};
   PHS.forEach(([k])=>{it[k]=(u.it&&Array.isArray(u.it[k])?u.it[k]:[]).slice(0,30).map(x=>({x:str(x&&x.x,24),d:clampInt(x&&x.d,1,120,10),nt:str(x&&x.nt,120)})).filter(x=>x.x)});
-  return{id:str(u.id,24)||uid(),t:str(u.t,60)||'Training',dt:/^\d{4}-\d{2}-\d{2}$/.test(u.dt||'')?u.dt:'',team:str(u.team,24),dur:clampInt(u.dur,15,240,90),age:okAge(u.age)?u.age:'',lvl:okLvl(u.lvl)?+u.lvl:0,goal:str(u.goal,200),it}}
+  return{id:str(u.id,24)||uid(),t:str(u.t,60)||'Training',dt:/^\d{4}-\d{2}-\d{2}$/.test(u.dt||'')?u.dt:'',team:str(u.team,24),dur:clampInt(u.dur,15,240,90),age:okAge(u.age)?u.age:'',lvl:okLvl(u.lvl)?+u.lvl:0,goal:str(u.goal,200),f:str(u.f,40),nt:str(u.nt,2000),it}}
 let TP=LS.get('vbc.tp',null);if(!TP||typeof TP!=='object')TP={};
 TP.prof=TP.prof&&okAge(TP.prof.age)&&okLvl(TP.prof.lvl)?{age:TP.prof.age,lvl:+TP.prof.lvl}:null;
 TP.units=(Array.isArray(TP.units)?TP.units:[]).map(normUnit).filter(Boolean).slice(0,100);
@@ -935,6 +948,26 @@ const grpLbl=g=>g?AGES[g.age]+' · '+LVLS[g.lvl]:'nicht festgelegt';
 const fits=(e,g)=>!g||((!e.a.length||e.a.includes(g.age))&&(!e.n.length||e.n.includes(g.lvl)));
 const uSum=u=>PHS.reduce((s,[k])=>s+u.it[k].reduce((a,x)=>a+x.d,0),0);
 const fmtDate=dt=>{if(!dt)return 'ohne Datum';const[y,m,d]=dt.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('de-AT',{weekday:'short',day:'2-digit',month:'2-digit',year:'numeric'})};
+const WD=['So','Mo','Di','Mi','Do','Fr','Sa'];
+const sugName=u=>{const tm=teamById(u.team);let s='Training';if(u.dt){const[y,m,d]=u.dt.split('-').map(Number);s=WD[new Date(y,m-1,d).getDay()]+' '+String(d).padStart(2,'0')+'.'+String(m).padStart(2,'0')+'.'+y}return str(s+(tm?' · '+tm.name:''),60)};
+const defFold=u=>{const tm=teamById(u.team);return tm?str(tm.name,40):'Allgemein'};
+const uFold=u=>u.f||defFold(u);
+const folders=()=>[...new Set(TP.units.map(uFold))].sort((a,b)=>a.localeCompare(b,'de'));
+const exPh=e=>e.c==='auf'?'auf':e.c==='spf'?'spiel':e.c==='aus'?'ab':'haupt';
+let SEL=[],SELU=null,TPS={q:'',f:'all'},TPL=false,FREN='';
+/* Neue Einheit (leer oder als Kopie von base): Datum heute, Name vorgeschlagen, Rückblick-Notizen nicht übernehmen */
+function newUnit(base){if(TP.units.length>=100){toast('Max. 100 Einheiten – bitte alte löschen');return null}
+  const n=normUnit(base?JSON.parse(JSON.stringify(base)):{age:TP.prof&&TP.prof.age,lvl:TP.prof&&TP.prof.lvl,team:sv.teamId&&teamById(sv.teamId)?sv.teamId:'',dur:90});
+  n.id=uid();n.dt=today();n.nt='';n.t=sugName(n);TP.units.unshift(n);tpSave();return n}
+function addSel(u){let n=0,sk=0;SEL.forEach(id=>{const e=exById(id);if(!e)return;const ph=exPh(e);if(u.it[ph].length>=30){sk++;return}u.it[ph].push({x:e.id,d:e.d,nt:''});n++});
+  SEL=[];SELU=null;tpSave();TU=u.id;go('tpu');toast(n+' Übung'+(n===1?'':'en')+' übernommen'+(sk?' · '+sk+' übersprungen (max. 30 je Phase)':''))}
+const unitHay=u=>{const tm=teamById(u.team);return [u.t,u.goal,u.nt,uFold(u),tm?tm.name:'',...PHS.flatMap(([k])=>u.it[k].map(x=>{const e=exById(x.x);return (e?e.t:'')+' '+x.nt}))].join(' ').toLowerCase()};
+function snip(t,q){const i=t.toLowerCase().indexOf(q);if(i<0)return '';const a=Math.max(0,i-30);return (a?'…':'')+t.slice(a,i+q.length+50)+(i+q.length+50<t.length?'…':'')}
+function tpList(){const q=TPS.q.trim().toLowerCase(),fs=folders();if(TPS.f!=='all'&&!fs.includes(TPS.f))TPS.f='all';
+  const us=TP.units.filter(u=>(TPS.f==='all'||uFold(u)===TPS.f)&&(!q||unitHay(u).includes(q))).sort((a,b)=>(b.dt||'').localeCompare(a.dt||''));
+  if(!us.length)return `<p class="hint">${TP.units.length?'Keine Einheit passt zu Suche bzw. Mappe.':'Noch keine Einheit geplant.'}</p>`;
+  return fs.filter(f=>us.some(u=>uFold(u)===f)).map(f=>{const L=us.filter(u=>uFold(u)===f);return `<div class="fold"><b>📁 ${esc(f)}</b><span>${L.length}</span></div>`+L.map(u=>{const tm=teamById(u.team),s=uSum(u),sn=q&&u.nt?snip(u.nt,q):'';
+    return `<button class="tcard" data-a="tpopen" data-v="${esc(u.id)}"><b>${esc(u.t)}</b><span>${esc(fmtDate(u.dt))}${tm?' · '+esc(tm.name):''} · ${s} / ${u.dur} min${s>u.dur?' ⚠':''}${u.nt?' · 📝':''}</span>${sn?`<span class="snip">${esc(sn)}</span>`:''}</button>`}).join('')}).join('')}
 const TPIC='<svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="2.5"><rect x="8" y="8" width="32" height="34" rx="3"/><path d="M8 16h32M16 4v8M32 4v8M14 24h8M14 32h14"/></svg>';
 
 function profForm(cur,act){return `<div class="pre"><span class="lbl">Altersklasse</span><div class="chips">${Object.entries(AGES).map(([k,l])=>`<button class="chip ${cur&&cur.age===k?'on':''}" data-a="${act}" data-k="age" data-v="${k}">${l}</button>`).join('')}</div>
@@ -946,33 +979,42 @@ function viewTP(){let h='';
     <button class="cta" data-a="tpprofok" ${d.age&&d.lvl?'':'disabled'}>Übernehmen</button>${TP.prof?'<button style="width:100%;margin-top:8px" data-a="tpprofx">Abbrechen</button>':''}</div>`;
     if(!TP.prof)return h}
   else h+=`<div class="resume"><div><b>Zielgruppe</b><br><span class="hint">${esc(grpLbl(TP.prof))}</span></div><button data-a="tpprofed">Ändern</button></div>`;
-  h+=`<button class="cta" data-a="tpnew">+ Neue Trainingseinheit</button>
-  <div class="grid2" style="margin-top:10px"><button class="tcard" data-a="tplib"><b>Übungsbibliothek</b><span>${allEx().filter(e=>fits(e,TP.prof)).length} passende von ${allEx().length}</span></button><button class="tcard" data-a="tpexnew"><b>+ Eigene Übung</b><span>${TP.own.length} angelegt</span></button></div>
-  <div class="sec"><h2>Trainingseinheiten (${TP.units.length})</h2></div>`;
-  const us=[...TP.units].sort((a,b)=>(b.dt||'').localeCompare(a.dt||''));
-  h+=us.length?us.map(u=>{const tm=teamById(u.team),s=uSum(u);return `<button class="tcard" data-a="tpopen" data-v="${esc(u.id)}"><b>${esc(u.t)}</b><span>${esc(fmtDate(u.dt))}${tm?' · '+esc(tm.name):''} · ${s} / ${u.dur} min</span></button>`}).join(''):'<p class="hint">Noch keine Einheit geplant.</p>';
+  if(TPL)h+=`<div class="resume"><div><b>Vorlage wählen</b><br><span class="hint">Tippe auf die Einheit, die kopiert werden soll. Datum und Name werden neu gesetzt.</span></div><button data-a="tptplx">Abbrechen</button></div>`;
+  else h+=`<button class="cta" data-a="tpnew">+ Neue Trainingseinheit</button><button style="width:100%;margin-top:8px" data-a="tptpl" ${TP.units.length?'':'disabled'}>⧉ Aus Vorlage oder früherem Training</button>`;
+  h+=`<div class="grid2" style="margin-top:10px"><button class="tcard" data-a="tplib"><b>Übungskatalog</b><span>${allEx().filter(e=>fits(e,TP.prof)).length} passende von ${allEx().length} · mehrere auswählbar</span></button><button class="tcard" data-a="tpexnew"><b>+ Eigene Übung</b><span>${TP.own.length} angelegt</span></button></div>
+  <div class="row" style="margin-top:8px"><button data-a="tpxexp" ${TP.own.length?'':'disabled'}>Eigene Übungen exportieren</button><button data-a="tpximp">Übungen importieren</button></div><input type="file" id="tpxfile" accept=".json,application/json" hidden>
+  <div class="sec"><h2>Trainingsmappe (${TP.units.length})</h2></div>`;
+  const fs=folders();
+  if(TP.units.length)h+=`<input id="tpsq" type="search" placeholder="Suchen in Titel, Notizen, Übungen …" value="${esc(TPS.q)}" aria-label="Trainings durchsuchen">
+  ${fs.length>1?`<div class="chips hs" style="margin-top:10px"><button class="chip ${TPS.f==='all'?'on':''}" data-a="tpfold" data-v="all">Alle Mappen</button>${fs.map(f=>`<button class="chip ${TPS.f===f?'on':''}" data-a="tpfold" data-v="${esc(f)}">${esc(f)}</button>`).join('')}</div>`:''}
+  ${TPS.f!=='all'||fs.length===1?`<div class="cbrow"><button data-a="tpfren" data-v="${esc(TPS.f!=='all'?TPS.f:fs[0])}">Mappe „${esc(TPS.f!=='all'?TPS.f:fs[0])}“ umbenennen</button></div>`:''}`;
+  h+=`<div id="tpul">${tpList()}</div>`;
   return h+`<p class="src">Übungen in eigenen Worten zusammengefasst nach den jeweils angegebenen Quellen. Trainingspläne und eigene Übungen bleiben nur auf diesem Gerät.</p>`}
 
 function exCard(e,g){const add=TPK?`<button data-a="tpput" data-v="${esc(e.id)}" style="background:var(--acc);color:var(--acc-ink)">+ Hinzufügen</button>`:'';
-  return `<details class="exc"><summary><span class="exh"><b>${esc(e.t)}</b><small>${esc(EXCAT[e.c])} · ${e.d} min${e.p?' · '+esc(e.p):''}${e.own?' · eigene':''}${g&&!fits(e,g)?' · passt nicht zur Zielgruppe':''}</small></span>${TPK?'<span class="plus">+</span>':''}</summary>
+  const card=`<details class="exc"><summary><span class="exh"><b>${esc(e.t)}</b><small>${esc(EXCAT[e.c])} · ${e.d} min${e.p?' · '+esc(e.p):''}${e.own?' · eigene':''}${g&&!fits(e,g)?' · passt nicht zur Zielgruppe':''}</small></span>${TPK?'<span class="plus">+</span>':''}</summary>
   <div class="exb">${e.sk?`<div class="sk">${cbSVG(e.sk,false)}</div>`:''}${e.z?`<p><b>Ziel:</b> ${esc(e.z)}</p>`:''}${e.w?`<p>${esc(e.w)}</p>`:''}
   ${e.v.length?`<p><b>Varianten:</b></p><ul>${e.v.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
   <p class="hint">${e.m?'Material: '+esc(e.m)+' · ':''}${e.a.length?e.a.map(a=>esc(AGES[a])).join(', '):'alle Altersklassen'} · ${e.n.length?e.n.map(n=>LVLS[n]).join(', '):'alle Niveaus'}${e.q?'<br>Quelle: '+esc(EXSRC[e.q]||''):''}</p>
-  <div class="row">${add}${e.own?`<button data-a="tpexed" data-v="${esc(e.id)}">Bearbeiten</button>`:`<button data-a="tpexcp" data-v="${esc(e.id)}">Als eigene Übung anpassen</button>`}</div></div></details>`}
+  <div class="row">${add}${e.own?`<button data-a="tpexed" data-v="${esc(e.id)}">Bearbeiten</button>`:`<button data-a="tpexcp" data-v="${esc(e.id)}">Als eigene Übung anpassen</button>`}</div></div></details>`;
+  if(TPK)return card;const on=SEL.includes(e.id);
+  return `<div class="exw"><button class="sel ${on?'on':''}" data-a="tpsel" data-v="${esc(e.id)}" aria-pressed="${on}" aria-label="${esc(e.t)} auswählen">✓</button>${card}</div>`}
 function libList(){const g=grp(),q=TPF.q.trim().toLowerCase();
   const L=allEx().filter(e=>(TPF.c==='all'||e.c===TPF.c)&&(!TPF.fit||fits(e,g))&&(!q||(e.t+' '+e.z+' '+e.w).toLowerCase().includes(q)));
   return `<p class="hint" style="margin:10px 0 4px">${L.length} Übung${L.length===1?'':'en'}</p>`+(L.map(e=>exCard(e,g)).join('')||'<p class="hint">Keine Übung passt zu Filter und Suche.</p>')}
-function viewLib(){const g=grp(),u=TPK&&unitById(TPK.u);
-  return `${u?`<div class="resume"><div><b>Auswahl für ${esc(PHS.find(p=>p[0]===TPK.ph)[1])}</b><br><span class="hint">${esc(u.t)} · ${uSum(u)} / ${u.dur} min</span></div><button data-a="back">Fertig</button></div>`:''}
+function viewLib(){const g=grp(),u=TPK&&unitById(TPK.u),su=!TPK&&SELU&&unitById(SELU);
+  return `${su?`<div class="resume"><div><b>Übungen für „${esc(su.t)}“</b><br><span class="hint">Mit ✓ auswählen, dann unten „Hinzufügen“. Die Phase wird aus der Kategorie zugeordnet.</span></div></div>`:''}${!TPK&&!su?'<p class="hint" style="margin:14px 0 0">Übungen mit ✓ auswählen und daraus eine neue Einheit erstellen oder sie einer bestehenden hinzufügen.</p>':''}${u?`<div class="resume"><div><b>Auswahl für ${esc(PHS.find(p=>p[0]===TPK.ph)[1])}</b><br><span class="hint">${esc(u.t)} · ${uSum(u)} / ${u.dur} min</span></div><button data-a="back">Fertig</button></div>`:''}
   <input id="tpq" type="search" placeholder="Übung suchen …" value="${esc(TPF.q)}" style="margin-top:14px" aria-label="Übung suchen">
   <div class="chips" style="margin-top:10px"><button class="chip ${TPF.c==='all'?'on':''}" data-a="tpcat" data-v="all">Alle</button>${Object.entries(EXCAT).map(([k,l])=>`<button class="chip ${TPF.c===k?'on':''}" data-a="tpcat" data-v="${k}">${l}</button>`).join('')}</div>
   <div class="cbrow"><button class="chip ${TPF.fit?'on':''}" data-a="tpfit">Nur passend: ${esc(grpLbl(g))}</button>${TPK?'':'<button data-a="tpexnew">+ Eigene Übung</button>'}</div>
   <div id="tplist">${libList()}</div>`}
 
 function viewUnit(){const u=unitById(TU);if(!u)return viewTP();const s=uSum(u),over=s>u.dur;
-  return `<div class="sec"><h2>Einheit</h2><input data-uf="t" value="${esc(u.t)}" maxlength="60" aria-label="Titel">
+  const fl=[...new Set([...folders(),...TEAMS.map(t=>str(t.name,40)),'Allgemein'])];
+  return `<div class="sec"><h2>Einheit</h2><div class="row"><input data-uf="t" value="${esc(u.t)}" maxlength="60" aria-label="Titel"><button data-a="tpsug" style="flex:0 0 auto" title="Name aus Wochentag, Datum und Mannschaft" aria-label="Name vorschlagen">↻ Name</button></div>
   <div class="grid2" style="margin-top:8px"><label><span class="lbl">Datum</span><input type="date" data-uf="dt" value="${esc(u.dt)}"></label><label><span class="lbl">Dauer (min)</span><input type="number" inputmode="numeric" min="15" max="240" data-uf="dur" value="${u.dur}"></label></div>
   <label><span class="lbl" style="margin-top:8px">Team</span><select data-uf="team"><option value="">– ohne Team –</option>${TEAMS.map(t=>`<option value="${esc(t.id)}" ${u.team===t.id?'selected':''}>${esc(t.name)}</option>`).join('')}</select></label>
+  <label><span class="lbl" style="margin-top:8px">Mappe</span><input data-uf="f" list="tpfl" value="${esc(uFold(u))}" maxlength="40" aria-label="Mappe"><datalist id="tpfl">${fl.map(x=>`<option value="${esc(x)}">`).join('')}</datalist></label>
   <label><span class="lbl" style="margin-top:8px">Schwerpunkt / Ziel</span><input data-uf="goal" value="${esc(u.goal)}" maxlength="200" placeholder="z. B. Annahme im Dreierriegel"></label>
   <details class="ug"><summary>Zielgruppe: ${esc(grpLbl(u.age&&u.lvl?u:null))}</summary>${profForm(u,'tpug')}</details></div>
   <div class="tsum ${over?'over':''}"><b>${s} / ${u.dur} min</b><span>${over?'Plan ist '+(s-u.dur)+' min zu lang':u.dur-s+' min frei'}</span></div>
@@ -980,13 +1022,51 @@ function viewUnit(){const u=unitById(TU);if(!u)return viewTP();const s=uSum(u),o
    ${L.map((x,i)=>{const e=exById(x.x);return `<div class="it"><div class="itt"><b>${e?esc(e.t):'<i>Übung gelöscht</i>'}</b><input data-nt="${k}.${i}" value="${esc(x.nt)}" maxlength="120" placeholder="Notiz" aria-label="Notiz"></div>
     <input type="number" inputmode="numeric" min="1" max="120" data-id="${k}.${i}" value="${x.d}" aria-label="Minuten"><div class="itb"><button data-a="tpup" data-v="${k}.${i}" aria-label="Nach oben" ${i||k!=='auf'?'':'disabled'}>↑</button><button data-a="tpdn" data-v="${k}.${i}" aria-label="Nach unten" ${i<L.length-1||k!=='ab'?'':'disabled'}>↓</button><button data-a="tprm" data-v="${k}.${i}" aria-label="Entfernen">×</button></div></div>`}).join('')}
    <button class="addx" data-a="tppick" data-v="${k}">+ Übung</button></div>`}).join('')}
+  <button style="width:100%;margin-top:12px" data-a="tpmulti">+ Mehrere Übungen aus dem Katalog</button>
+  <div class="sec"><h2>Notizen</h2><textarea data-uf="nt" class="ta" rows="4" maxlength="2000" placeholder="Hinweise zum Ablauf, Rückblick: Was lief gut, was nicht?" aria-label="Notizen">${esc(u.nt)}</textarea></div>
   <div class="share"><a class="wa" href="${esc(waHref(unitText(u)))}" target="_blank" rel="noopener noreferrer">WhatsApp</a><button data-a="tpshare">Teilen …</button><button data-a="tpcopy">Kopieren</button></div>
+  <button class="cta" style="margin-top:10px" data-a="tppdf">PDF zum Drucken</button>
   <div class="grid2" style="margin-top:10px"><button data-a="tpdup">Als Vorlage duplizieren</button><button class="danger" data-a="tpkill">Löschen</button></div>`}
 function unitText(u){const tm=teamById(u.team),L=[`*${u.t}*`,`${fmtDate(u.dt)}${tm?' · '+tm.name:''} · ${uSum(u)}/${u.dur} min`];
   if(u.age&&u.lvl)L.push('Zielgruppe: '+grpLbl(u));if(u.goal)L.push('Schwerpunkt: '+u.goal);
   PHS.forEach(([k,l])=>{const it=u.it[k];if(!it.length)return;L.push('',`_${l} (${it.reduce((a,x)=>a+x.d,0)} min)_`);it.forEach(x=>{const e=exById(x.x);L.push(`• ${e?e.t:'?'} – ${x.d} min${x.nt?' ('+x.nt+')':''}`)})});
+  if(u.nt)L.push('','_Notizen_',u.nt);
   return L.join('\n')}
 
+/* Trainingseinheit als A4-PDF (150 dpi): Kopf, Phasen mit Übungen, Notizen + Linien zum Mitschreiben */
+function unitCanvases(u){const W=1240,H=1754,M=80,CW=W-2*M,TX=M+130,TW=W-M-TX,FT=H-70,F=(wg,sz,it)=>`${it?'italic ':''}${wg} ${sz}px system-ui, sans-serif`;
+  const meas=document.createElement('canvas').getContext('2d');
+  const wrap=(t,font,w)=>{meas.font=font;const out=[];String(t||'').split('\n').forEach(par=>{let ln='';par.split(/\s+/).filter(Boolean).forEach(wd=>{const tt=ln?ln+' '+wd:wd;if(meas.measureText(tt).width>w&&ln){out.push(ln);ln=wd}else ln=tt});out.push(ln)});return out};
+  const pages=[];let c,y;
+  const page=first=>{const cv=document.createElement('canvas');cv.width=W;cv.height=H;c=cv.getContext('2d');pages.push(cv);c.fillStyle='#fff';c.fillRect(0,0,W,H);c.textBaseline='alphabetic';
+    if(first){const tm=teamById(u.team),s=uSum(u);c.fillStyle='#1e2123';c.fillRect(0,0,W,200);c.fillStyle='#03a9f4';c.fillRect(0,200,W,8);
+      c.fillStyle='#fff';c.font=F(800,50);c.fillText(u.t.slice(0,44),M,82);c.font=F(500,28);
+      c.fillText([fmtDate(u.dt),tm?tm.name:'','Mappe: '+uFold(u)].filter(Boolean).join('  ·  ').slice(0,80),M,128);
+      c.fillStyle=s>u.dur?'#ffb3ae':'#9fdcfb';c.fillText((`${s} / ${u.dur} min${s>u.dur?'  (zu lang)':''}`+(u.age&&u.lvl?'  ·  '+grpLbl(u):'')).slice(0,80),M,170);y=250;
+      if(u.goal){c.fillStyle='#1e2123';wrap('Schwerpunkt: '+u.goal,F(700,28),CW).forEach(l=>{c.font=F(700,28);c.fillText(l,M,y);y+=38});y+=10}}
+    else{c.fillStyle='#1e2123';c.font=F(700,26);c.fillText(u.t.slice(0,60),M,70);c.fillStyle='#03a9f4';c.fillRect(M,86,CW,4);y=130}};
+  const need=h=>{if(y+h>FT-20)page(false)};
+  page(true);
+  PHS.forEach(([k,l])=>{const L=u.it[k];if(!L.length)return;need(130);
+    c.fillStyle='#e1f4fd';c.fillRect(M,y,CW,54);c.fillStyle='#03a9f4';c.fillRect(M,y,8,54);c.fillStyle='#1e2123';c.font=F(800,30);c.fillText(l,M+24,y+38);
+    c.font=F(700,26);const ps=L.reduce((a,x)=>a+x.d,0)+' min';c.fillText(ps,W-M-20-c.measureText(ps).width,y+37);y+=78;
+    L.forEach(x=>{const e=exById(x.x),tl=wrap(e?e.t:'(Übung gelöscht)',F(700,30),TW),
+      meta=e?[EXCAT[e.c],e.p,e.m?'Material: '+e.m:''].filter(Boolean).join('  ·  '):'',ml=meta?wrap(meta,F(400,22),TW):[],
+      zl=e&&e.z?wrap('Ziel: '+e.z,F(600,24),TW):[],wl=e&&e.w?wrap(e.w,F(400,24),TW):[],nl=x.nt?wrap('Notiz: '+x.nt,F(600,24,1),TW):[];
+      const h=tl.length*40+ml.length*30+zl.length*33+wl.length*33+nl.length*33+34;need(Math.min(h,FT-160));
+      c.fillStyle='#1e2123';c.font=F(800,34);c.fillText(x.d+"'",M,y+30);c.font=F(400,20);c.fillStyle='#6b7378';c.fillText('Min.',M,y+56);
+      let yy=y+30;const out=(L2,font,col,lh)=>L2.forEach(t=>{if(yy>FT-30){page(false);yy=y+30}c.font=font;c.fillStyle=col;c.fillText(t,TX,yy);yy+=lh});
+      out(tl,F(700,30),'#1e2123',40);out(ml,F(400,22),'#6b7378',30);out(zl,F(600,24),'#1e2123',33);out(wl,F(400,24),'#30363a',33);out(nl,F(600,24,1),'#0277bd',33);
+      y=yy+4;c.strokeStyle='#d6dde1';c.lineWidth=2;c.beginPath();c.moveTo(M,y);c.lineTo(W-M,y);c.stroke();y+=26})});
+  const nl=u.nt?wrap(u.nt,F(400,26),CW):[];need(80+Math.min(nl.length,6)*36+4*60);
+  c.fillStyle='#1e2123';c.font=F(800,30);c.fillText('Notizen',M,y+30);y+=56;
+  nl.forEach(t=>{need(36);c.font=F(400,26);c.fillStyle='#30363a';c.fillText(t,M,y+26);y+=36});y+=20;
+  if(FT-20-y<4*60){page(false)}c.strokeStyle='#c7d0d5';c.lineWidth=2;for(let ly=y+50;ly<FT-30;ly+=60){c.beginPath();c.moveTo(M,ly);c.lineTo(W-M,ly);c.stroke()}
+  pages.forEach((cv,i)=>{const g=cv.getContext('2d');g.font=F(500,20);g.fillStyle='#6b7378';g.fillText('Volleyball Coaching',M,H-40);const p='Seite '+(i+1)+' / '+pages.length;g.fillText(p,W-M-g.measureText(p).width,H-40)});
+  return pages}
+function unitPDF(u){let b;try{b=pdfMulti(unitCanvases(u),0,0.85)}catch(_){toast('PDF konnte nicht erstellt werden');return}
+  const nm='Training_'+(u.t.normalize('NFKD').replace(/[^\w-]+/g,'_').replace(/_+/g,'_').slice(0,50)||'Einheit')+'.pdf';
+  deliver(b,nm,'application/pdf',()=>toast('PDF-Export hier nicht möglich'))}
 function viewExEd(){const e=TX;if(!e)return viewTP();
   return `<div class="sec"><h2>Titel</h2><input id="xt" value="${esc(e.t)}" maxlength="60"></div>
   <div class="sec"><h2>Kategorie</h2><div class="chips">${Object.entries(EXCAT).map(([k,l])=>`<button class="chip ${e.c===k?'on':''}" data-a="txc" data-v="${k}">${l}</button>`).join('')}</div></div>
@@ -1015,16 +1095,32 @@ function tpAction(a,v,b){const u=unitById(TU);
     if(k==='age'&&okAge(v))tgt.age=v;if(k==='lvl'&&okLvl(v))tgt.lvl=+v;if(a==='tpug')tpSave();break}
   case'tpprofok':if(profDraft&&okAge(profDraft.age)&&okLvl(profDraft.lvl)){TP.prof={age:profDraft.age,lvl:+profDraft.lvl};tpSave()}profDraft=null;profEdit=false;break;
   case'tpprofed':profEdit=true;profDraft={...TP.prof};break;case'tpprofx':profEdit=false;profDraft=null;break;
-  case'tpnew':{if(TP.units.length>=100){toast('Max. 100 Einheiten – bitte alte löschen');return true}
-    const n=normUnit({id:uid(),t:'Training',dt:today(),dur:90,age:TP.prof&&TP.prof.age,lvl:TP.prof&&TP.prof.lvl,team:sv.teamId||''});TP.units.unshift(n);tpSave();TU=n.id;go('tpu');break}
-  case'tpopen':if(unitById(v)){TU=v;go('tpu')}break;
-  case'tplib':TPK=null;exFrom='tplib';go('tplib');break;
+  case'tpnew':{const n=newUnit();if(!n)return true;TU=n.id;go('tpu');break}
+  case'tptpl':TPL=true;break;case'tptplx':TPL=false;break;
+  case'tpopen':{const o=unitById(v);if(!o)return true;if(TPL){TPL=false;const n=newUnit(o);if(!n)return true;TU=n.id;toast('Kopie von „'+o.t+'“ angelegt – jetzt anpassen');go('tpu');break}TU=v;go('tpu');break}
+  case'tplib':TPK=null;SELU=null;exFrom='tplib';go('tplib');break;
+  case'tpmulti':if(!u)return true;TPK=null;SELU=u.id;SEL=[];TPF.c='all';TPF.q='';exFrom='tplib';go('tplib');break;
+  case'tpsel':{const e=exById(v);if(!e)return true;const i=SEL.indexOf(e.id);if(i<0){if(SEL.length>=40){toast('Max. 40 auf einmal');return true}SEL.push(e.id)}else SEL.splice(i,1);
+    b.classList.toggle('on',i<0);b.setAttribute('aria-pressed',String(i<0));selBar();return true}
+  case'tpselx':SEL=[];break;
+  case'tpmk':{if(!SEL.length)return true;const tu=SELU&&unitById(SELU);if(tu){addSel(tu);break}const n=newUnit();if(!n)return true;addSel(n);break}
+  case'tpto':{if(!SEL.length)return true;const L=[...TP.units].sort((a,b)=>(b.dt||'').localeCompare(a.dt||'')).slice(0,12);if(!L.length){toast('Noch keine Einheit vorhanden');return true}
+    dlg(`<p><b>${SEL.length} Übung${SEL.length===1?'':'en'} hinzufügen zu …</b></p><div class="dlgl">${L.map(x=>`<button data-a="tpto2" data-v="${esc(x.id)}"><b>${esc(x.t)}</b><span>${esc(fmtDate(x.dt))} · ${esc(uFold(x))}</span></button>`).join('')}</div>`,[{t:'Abbrechen'}]);return true}
+  case'tpto2':{const x=unitById(v);document.getElementById('dlg').innerHTML='';if(!x)return true;addSel(x);break}
+  case'tpsug':if(!u)return true;u.t=sugName(u);tpSave();break;
+  case'tpfold':if(v==='all'||folders().includes(v))TPS.f=v;break;
+  case'tpfren':{const old=folders().includes(v)?v:null;if(!old)return true;FREN=old;
+    dlg(`<p><b>Mappe umbenennen</b></p><input id="tpfn" value="${esc(old)}" maxlength="40" aria-label="Neuer Name">`,[{t:'Abbrechen'},{t:'Umbenennen',p:1,f:()=>{const nm=str(FREN.trim(),40);if(!nm||nm===old)return;
+      TP.units.forEach(x=>{if(uFold(x)===old)x.f=nm===defFold(x)?'':nm});tpSave();TPS.f=nm;render()}}]);return true}
+  case'tppdf':if(u)unitPDF(u);return true;
+  case'tpxexp':{if(!TP.own.length)return true;const j=JSON.stringify({app:'volleyball-coaching',type:'exercises',v:1,date:today(),ex:TP.own});deliver(j,'Volleyball_Uebungen_'+today()+'.json','application/json',()=>copyText(j));return true}
+  case'tpximp':{const f=document.getElementById('tpxfile');if(f)f.click();return true}
   case'tppick':if(u&&PHS.some(p=>p[0]===v)){TPK={u:u.id,ph:v};TPF.c=PHS.find(p=>p[0]===v)[2];TPF.q='';go('tplib')}break;
   case'tpput':{const pu=TPK&&unitById(TPK.u),e=exById(v);if(!pu||!e)return true;if(pu.it[TPK.ph].length>=30){toast('Max. 30 Übungen pro Phase');return true}
     pu.it[TPK.ph].push({x:e.id,d:e.d,nt:''});tpSave();toast('„'+e.t+'“ hinzugefügt · '+uSum(pu)+'/'+pu.dur+' min');return true}
   case'tpcat':if(v==='all'||EXCAT[v])TPF.c=v;break;case'tpfit':TPF.fit=!TPF.fit;break;
   case'tpup':case'tpdn':case'tprm':{if(!u)return true;const[k,i]=parseKI(v);if(!k||!u.it[k][i])return true;if(a==='tprm')u.it[k].splice(i,1);else moveIt(u,k,i,a==='tpup'?-1:1);tpSave();break}
-  case'tpdup':{if(!u)return true;if(TP.units.length>=100){toast('Max. 100 Einheiten');return true}const n=normUnit(JSON.parse(JSON.stringify(u)));n.id=uid();n.t=str(u.t+' (Kopie)',60);n.dt=today();TP.units.unshift(n);tpSave();TU=n.id;toast('Kopie angelegt');go('tpu');break}
+  case'tpdup':{if(!u)return true;const n=newUnit(u);if(!n)return true;TU=n.id;toast('Kopie angelegt');go('tpu');break}
   case'tpkill':if(!u)return true;dlg(`<p><b>Einheit „${esc(u.t)}“ löschen?</b><br><span class="hint">${esc(fmtDate(u.dt))}</span></p>`,[{t:'Abbrechen'},{t:'Löschen',p:1,f:()=>{TP.units=TP.units.filter(x=>x.id!==u.id);tpSave();TU=null;go('tp');render()}}]);return true;
   case'tpshare':if(u)shareTxt(unitText(u));return true;case'tpcopy':if(u)copyText(unitText(u));return true;
   case'tpexnew':TX=normEx({id:uid(),t:'',a:TP.prof?[TP.prof.age]:[],n:TP.prof?[TP.prof.lvl]:[]});TX.t='';exFrom=view;go('tpex');break;
@@ -1042,13 +1138,16 @@ function tpAction(a,v,b){const u=unitById(TU);
   render();return true}
 function tpChange(el){const u=unitById(TU);
   if(el.dataset.uf!==undefined&&u){const f=el.dataset.uf;
+    const auto=u.t===sugName(u),of=uFold(u);
     if(f==='t')u.t=str(el.value.trim(),60)||u.t;else if(f==='dt'){if(/^\d{4}-\d{2}-\d{2}$/.test(el.value)||!el.value)u.dt=el.value}
-    else if(f==='dur'){u.dur=clampInt(el.value,15,240,90);el.value=u.dur}else if(f==='team'){if(!el.value||teamById(el.value))u.team=el.value}else if(f==='goal')u.goal=str(el.value.trim(),200);
-    tpSave();if(f==='dur'||f==='team'||f==='t'){const y=scrollY;render();scrollTo(0,y)}return true}
+    else if(f==='dur'){u.dur=clampInt(el.value,15,240,90);el.value=u.dur}else if(f==='team'){if(!el.value||teamById(el.value)){u.team=el.value;if(of!==uFold(u)&&u.f)u.f=''}}else if(f==='goal')u.goal=str(el.value.trim(),200);
+    else if(f==='f'){const nm=str(el.value.trim(),40);u.f=!nm||nm===defFold(u)?'':nm}else if(f==='nt')u.nt=str(el.value,2000);
+    if((f==='dt'||f==='team')&&auto)u.t=sugName(u);
+    tpSave();if(f==='dur'||f==='team'||f==='t'||f==='dt'||f==='f'){const y=scrollY;render();scrollTo(0,y)}return true}
   if(el.dataset.id!==undefined&&u){const[k,i]=parseKI(el.dataset.id);if(k&&u.it[k][i]){u.it[k][i].d=clampInt(el.value,1,120,10);tpSave();const y=scrollY;render();scrollTo(0,y)}return true}
   if(el.dataset.nt!==undefined&&u){const[k,i]=parseKI(el.dataset.nt);if(k&&u.it[k][i]){u.it[k][i].nt=str(el.value.trim(),120);tpSave()}return true}
   return false}
-document.addEventListener('input',e=>{if(e.target.id==='tpq'&&view==='tplib'){TPF.q=str(e.target.value,60);const l=document.getElementById('tplist');if(l)l.innerHTML=libList()}});
+document.addEventListener('input',e=>{if(e.target.id==='tpfn'){FREN=e.target.value;return}if(e.target.id==='tpsq'&&view==='tp'){TPS.q=str(e.target.value,60);const l=document.getElementById('tpul');if(l)l.innerHTML=tpList();return}if(e.target.id==='tpq'&&view==='tplib'){TPF.q=str(e.target.value,60);const l=document.getElementById('tplist');if(l)l.innerHTML=libList()}});
 
 /* ---------- Regelkunde (Kurzfassung in eigenen Worten, Stand Dez. 2026). Reiter Halle | Beach | Änderungen. Präfix „Neu ab 2025:“ = Regeländerung (Markierung) ---------- */
 const RULES={src:'FIVB Official Volleyball Rules 2025–2028 (V05, vom ÖVV auf volleynet.at als gültig veröffentlicht) inkl. FIVB/CEV-Schiedsrichterrichtlinien 2025; NÖVV Wettspielordnung 2026, NÖVV Ausschreibung Allgemeine Klasse 2026.',sec:[
@@ -1151,14 +1250,25 @@ function bkImport(file){if(!file)return;if(file.size>5*1024*1024){toast('Datei z
     dlg(`<p><b>Backup einspielen?</b><br>${r.ts?'Vom '+esc(fmtD(r.ts))+'. ':''}Enthält: ${esc(L.join(', ')||'Einstellungen')}.<br><span class="hint">Die aktuellen Daten auf diesem Gerät werden dabei ersetzt. Tipp: vorher selbst ein Backup erstellen.</span></p>`,
      [{t:'Abbrechen'},{t:'Ersetzen',p:1,f:()=>{Object.entries(r.out).forEach(([k,v])=>LS.set(k,v));toast('Backup eingespielt – App wird neu geladen');setTimeout(()=>location.reload(),900)}}])};
   rd.readAsText(file)}
+/* Eigene Übungen aus Datei importieren (Format {type:'exercises',ex:[…]} oder Array); alles wird über normEx bereinigt */
+function exImport(file){if(!file)return;if(file.size>1024*1024){toast('Datei zu groß (max. 1 MB)');return}
+  const rd=new FileReader();rd.onerror=()=>toast('Datei konnte nicht gelesen werden');
+  rd.onload=()=>{let L=null;try{const d=JSON.parse(String(rd.result));L=Array.isArray(d)?d:d&&Array.isArray(d.ex)?d.ex:d&&d.data&&d.data['vbc.tp']&&Array.isArray(d.data['vbc.tp'].own)?d.data['vbc.tp'].own:null}catch(_){}
+    if(!L||!L.length){dlg('<p><b>Import nicht möglich</b><br>Die Datei enthält keine Übungen.</p>',[{t:'OK'}]);return}
+    const xs=L.slice(0,300).map(normEx).filter(Boolean).map(x=>{if(BUILT.some(b=>b.id===x.id))x.id=uid();return x});
+    const upd=xs.filter(x=>TP.own.some(o=>o.id===x.id)).length,neu=xs.length-upd,room=200-TP.own.length;
+    dlg(`<p><b>${xs.length} Übung${xs.length===1?'':'en'} importieren?</b><br>${neu} neu${upd?', '+upd+' schon vorhanden (werden mit der Datei-Version überschrieben)':''}.${neu>room?`<br><span class="hint">Nur ${Math.max(0,room)} neue passen noch (max. 200 eigene Übungen).</span>`:''}</p>`,
+     [{t:'Abbrechen'},{t:'Importieren',p:1,f:()=>{let a=0,c=0;xs.forEach(x=>{const i=TP.own.findIndex(o=>o.id===x.id);if(i>=0){TP.own[i]=x;c++}else if(TP.own.length<200){TP.own.push(x);a++}});tpSave();toast(a+' neu, '+c+' aktualisiert');render()}}])};
+  rd.readAsText(file)}
+document.addEventListener('change',e=>{if(e.target.id==='tpxfile'){exImport(e.target.files&&e.target.files[0]);e.target.value=''}});
 document.addEventListener('change',e=>{if(e.target.id==='bkfile'){bkImport(e.target.files&&e.target.files[0]);e.target.value=''}});
 
 /* ---------- Info & Quellen ---------- */
 function viewInfo(){return `<div class="info"><div class="exbox"><div class="exhd"><b>Datensicherung</b></div>
-  <p class="hint" style="margin:6px 0 10px">Sichert Kader, gespeicherte Spiele, laufendes Spiel, Trainingseinheiten, eigene Übungen, Zuspieler-Analysen, Taktikboard und Einstellungen in einer Datei. Auf einem anderen Gerät wieder einspielen, um umzuziehen.</p>
+  <p class="hint" style="margin:6px 0 10px">Sichert Kader, gespeicherte Spiele, laufendes Spiel, Trainingseinheiten, eigene Übungen, Zuspieler- und Angriffsanalysen, Taktikboard und Einstellungen in einer Datei. Auf einem anderen Gerät wieder einspielen, um umzuziehen.</p>
   <div class="grid2"><button data-a="bkexp" style="background:var(--acc);color:var(--acc-ink)">Backup erstellen</button><button data-a="bkimp">Backup einspielen</button></div>
-  <input type="file" id="bkfile" accept=".json,application/json" hidden></div><h3>Volleyball Coaching</h3><p>Version ${esc(VERSION)}. Hilfsmittel für Trainer: Spielstand, Spielerstatistik, Kader, Regelkunde, Aufgaben der Offiziellen, Taktikboard, Trainingsplanung und Zuspieler-Analyse.</p>
-  <h3>Datenschutz</h3><p>Alle Daten (Spiele, Kader, Taktikboard, Anpfiffzeit, Trainingspläne, eigene Übungen, Zuspieler-Analysen) bleiben ausschließlich auf diesem Gerät. Keine Anmeldung, kein Tracking, keine Werbung, keine externen Schriften. Geteilt wird nur, was du selbst über „Teilen“, WhatsApp oder einen Export versendest. Die Web-Version liegt auf GitHub Pages: Beim Aufruf verarbeitet der Hoster GitHub technisch notwendige Zugriffsdaten (z. B. IP-Adresse); die App selbst überträgt nichts. Fremde Spielerdaten, vor allem von Minderjährigen, nur mit Einverständnis weitergeben.</p>
+  <input type="file" id="bkfile" accept=".json,application/json" hidden></div><h3>Volleyball Coaching</h3><p>Version ${esc(VERSION)}. Hilfsmittel für Trainer: Spielstand, Spielerstatistik, Kader, Regelkunde, Aufgaben der Offiziellen, Taktikboard, Trainingsplanung sowie Zuspieler- und Angriffsanalyse.</p>
+  <h3>Datenschutz</h3><p>Alle Daten (Spiele, Kader, Taktikboard, Anpfiffzeit, Trainingspläne, eigene Übungen, Zuspieler- und Angriffsanalysen) bleiben ausschließlich auf diesem Gerät. Keine Anmeldung, kein Tracking, keine Werbung, keine externen Schriften. Geteilt wird nur, was du selbst über „Teilen“, WhatsApp oder einen Export versendest. Die Web-Version liegt auf GitHub Pages: Beim Aufruf verarbeitet der Hoster GitHub technisch notwendige Zugriffsdaten (z. B. IP-Adresse); die App selbst überträgt nichts. Fremde Spielerdaten, vor allem von Minderjährigen, nur mit Einverständnis weitergeben.</p>
   ${FEEDBACK?`<h3>Feedback</h3><p>Fehler gefunden oder eine Idee? <a href="${esc(fbHref())}">Feedback per E-Mail senden</a></p><p class="hint">Öffnet dein E-Mail-Programm mit Version und Gerät im Text; gesendet wird erst, wenn du selbst auf Senden tippst.</p>`:''}
   <h3>Quellen</h3><p>Regelkunde: Kurzfassung in eigenen Worten nach den FIVB-Volleyballregeln 2025–2028 (Halle und Beach), den NÖVV-Bestimmungen 2026 und der ÖVV-Ausschreibung Beach 2026.</p>
   <p>Offizielle & Spielvorbereitung: zusammengefasst und bearbeitet nach <a href="https://disk.eduloop.de/loop/DiSK_-_Digitaler_Schiedsrichterkurs" target="_blank" rel="noopener noreferrer">DiSK – Digitaler Schiedsrichterkurs</a> von Gernot Schirmbacher, lizenziert unter <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.de" target="_blank" rel="noopener noreferrer">CC BY-NC-SA 4.0</a>. Dieser Abschnitt der App wird unter derselben Lizenz weitergegeben und nicht kommerziell genutzt. Kein offizielles Angebot von DiSK, ÖVV oder NÖVV.</p>
@@ -1183,13 +1293,30 @@ const RN=['I','II','III','IV','V','VI'];
 const ZAMAX=30,ZAACT=1500;
 /* Zuspielqualität (optional je Angriff): # perfekt, + gut (spielbar), − schlecht (nur Notangriff), = Fehler (Doppel/Netz/unspielbar) */
 const ZAZ=[['#','Perfekt'],['+','Gut'],['-','Schlecht'],['=','Fehler']];const ZAZL={'#':'perfekt','+':'gut','-':'schlecht','=':'Fehler'};const zaZs=k=>k==='-'?'−':k;
+/* Bausteine je Analyse (vor dem Start gewählt, jederzeit änderbar). Angreifer wird immer erfasst.
+   q Annahme, z Zuspielqualität, g Angriffsziel (Tipp ins Gegnerfeld), k Schlagart, x Ergebnis. Alte Analysen ohne m = Zuspieler-Vorlage. */
+const ZAM=[['q','Annahme','# + − = Abw.'],['z','Zuspielqualität','# + − ='],['g','Angriffsziel','Tipp ins Gegnerfeld'],['k','Schlagart','hart, Lob/Finte, Blockout'],['x','Ergebnis','Punkt, im Spiel, Fehler/Block']];
+const ZAPRE={zsp:['Zuspieler','Verteilung nach Rotation, Annahme und Zuspiel',{q:1,z:1,g:0,k:0,x:1}],ang:['Angriff','Ziel und Schlagart je Angreifer',{q:0,z:0,g:1,k:1,x:1}],kom:['Kompakt','nur Angreifer und Ergebnis',{q:0,z:0,g:0,k:0,x:1}]};
+const zaM0=()=>({...ZAPRE.zsp[2]});
+const normM=m=>{const d=zaM0(),o={};ZAM.forEach(([k])=>o[k]=m&&typeof m==='object'&&k in m?(m[k]?1:0):d[k]);return o};
+const zaPk=m=>Object.keys(ZAPRE).find(k=>ZAM.every(([x])=>ZAPRE[k][2][x]===m[x]))||'';
+const zaKind=a=>a.m.g&&!a.m.q?'Angriffsanalyse':a.m.q||a.m.z?'Zuspieler-Analyse':'Analyse';
+/* Schlagart und Richtung. Ziel g=[x,y]: x 0–100 von links nach rechts (Blick wie im Feld, Netz oben), y 0–100 vom Netz zur Grundlinie des Gegners.
+   Richtung relativ zur Angriffsposition o (0 links/IV, 1 Mitte, 2 rechts/II): kurz = im 3-m-Raum, Linie = gerade (±22 % ≈ 2 m), sonst Diagonal. */
+const ZAK=[['h','Hart'],['l','Lob/Finte'],['b','Blockout']];const ZAKL={h:'hart',l:'Lob/Finte',b:'Blockout'};
+const ZAD=[['l','Linie'],['d','Diagonal'],['k','Kurz']];const ZADL={l:'Linie',d:'Diagonal',k:'Kurz'};
+const zaO=x=>x.o!=null?x.o:x.c==='A'?0:x.c==='D'||x.c==='Z'?2:1;
+const zaDir=x=>!x.g?'':x.g[1]<=33?'k':Math.abs(x.g[0]-[17,50,83][zaO(x)])<=22?'l':'d';
+/* Zone im Gegnerfeld aus dessen Sicht: vorne (bis 3 m) von links 2 3 4, hinten 1 6 5 */
+const zaZone=g=>{const c=g[0]<33.4?0:g[0]<66.7?1:2;return g[1]<=33?[2,3,4][c]:[1,6,5][c]};
 const zaLu0=()=>[['','Z'],['','A'],['','M'],['','D'],['','A'],['','M']].map(([no,r])=>({no,r}));
 function normZAa(a){if(!a||typeof a!=='object'||!Array.isArray(a.lu)||a.lu.length!==6)return null;
   const lu=a.lu.map(p=>({no:/^\d{1,2}$/.test(String(p&&p.no))?String(+p.no):'',r:Object.prototype.hasOwnProperty.call(ZAR,p&&p.r)?p.r:'A'}));
-  const acts=(Array.isArray(a.acts)?a.acts:[]).slice(-ZAACT).map(x=>x&&typeof x==='object'?{s:clampInt(x.s,1,5,1),r:clampInt(x.r,0,6,0),q:ZAQL[x.q]!=null?x.q:'',n:/^\d{1,2}$/.test(String(x.n))?String(+x.n):'',c:ZACL[x.c]?x.c:'',x:['k','i','e'].includes(x.x)?x.x:'i',z:ZAZL[x.z]&&x.c?x.z:'',t:x.t?1:0}:null).filter(Boolean);
-  return{id:str(a.id,24)||uid(),ts:typeof a.ts==='number'?a.ts:Date.now(),side:a.side==='own'?'own':'opp',ctx:a.ctx==='train'?'train':'match',name:str(a.name,24)||'Analyse',teamId:a.teamId?str(a.teamId,24):null,lu,set:clampInt(a.set,1,5,1),tight:!!a.tight,acts}}
+  const acts=(Array.isArray(a.acts)?a.acts:[]).slice(-ZAACT).map(x=>x&&typeof x==='object'?{s:clampInt(x.s,1,5,1),r:clampInt(x.r,0,6,0),q:ZAQL[x.q]!=null?x.q:'',n:/^\d{1,2}$/.test(String(x.n))?String(+x.n):'',c:ZACL[x.c]?x.c:'',x:['k','i','e'].includes(x.x)?x.x:'i',z:ZAZL[x.z]&&x.c?x.z:'',t:x.t?1:0,...(x.c&&Array.isArray(x.g)&&x.g.length===2?{g:[clampInt(x.g[0],0,100,50),clampInt(x.g[1],0,100,50)]}:{}),...(x.c&&ZAKL[x.k]?{k:x.k}:{}),...(x.c&&x.o!=null&&[0,1,2].includes(+x.o)?{o:+x.o}:{})}:null).filter(Boolean);
+  return{id:str(a.id,24)||uid(),ts:typeof a.ts==='number'?a.ts:Date.now(),side:a.side==='own'?'own':'opp',ctx:a.ctx==='train'?'train':'match',name:str(a.name,24)||'Analyse',teamId:a.teamId?str(a.teamId,24):null,lu,set:clampInt(a.set,1,5,1),tight:!!a.tight,m:normM(a.m),acts}}
 let ZA=LS.get('vbc.za',null);if(!ZA||typeof ZA!=='object'||!Array.isArray(ZA.list))ZA={list:[]};ZA.list=ZA.list.map(normZAa).filter(Boolean).slice(0,ZAMAX);
 const zaSave=()=>LS.set('vbc.za',ZA);
+let ZAg=null,ZAcfg=false,ZAnp='zsp',ZAp='',ZAall=false;/* ZAg: Index des Angriffs, dessen Ziel offen ist; ZAp: Angreifer-Filter Shot-Chart */
 let ZAz=null,ZAid=null,ZAtab='rec',ZAq=null,ZAH=[],ZAf={s:'all',t:false},ZAsw=false,ZAv=LS.get('vbc.zav','att')==='base'?'base':'att';
 /* Angriffsformation nach dem Positionswechsel: Anzeige-Zellen [IV,III,II,V,VI,I] → Index in a.lu.
    Vorne: Außen IV, Mitte III, Diagonal bzw. Z II. Hinten: Mitte/Libero V, Außen VI (Pipe), Diagonal bzw. Z I. */
@@ -1197,7 +1324,7 @@ function zaForm(a){if(ZAv==='base')return[3,2,1,4,5,0];const cells=Array(6).fill
   const place=(idx,pref,off)=>{const rest=[];idx.forEach(i=>{const c=off+pref[a.lu[i].r];if(pref[a.lu[i].r]!=null&&cells[c]<0)cells[c]=i;else rest.push(i)});
     rest.forEach(i=>{const c=[0,1,2].map(x=>x+off).find(x=>cells[x]<0);cells[c]=i})};
   place([3,2,1],{A:0,M:1,D:2,Z:2},0);place([4,5,0],{M:0,A:1,D:2,Z:2},3);return cells}
-let zs={side:'opp',ctx:'match',name:'',teamId:null,lu:zaLu0()};
+let zs={side:'opp',ctx:'match',name:'',teamId:null,lu:zaLu0(),m:zaM0()};
 const zaCur=()=>ZA.list.find(a=>a.id===ZAid);
 const zaRot=a=>a.lu.findIndex(p=>p.r==='Z')+1;
 const zaSnap=a=>{ZAH.push(JSON.stringify(a));if(ZAH.length>100)ZAH.shift()};
@@ -1207,6 +1334,17 @@ const zaCell=(k,p,front)=>p.r==='Z'?'Z (2. Ball)':!front?(ZAv==='att'&&k===4?'Hi
 const zaRotL=r=>r?'Z auf '+RN[r-1]:'ohne Z';
 const pct=(n,d)=>d?Math.round(100*n/d):0;
 const ZAX={k:'Punkt',i:'im Spiel',e:'Fehler/Block'};
+const zaHas=(a,k)=>!!a.m[k]||a.acts.some(x=>k==='q'?x.q:k==='z'?x.z:k==='g'?x.g:k==='k'?x.k:k==='x'?x.c&&x.x!=='i':0);
+/* Bausteine wählen: Vorlagen + Häkchen (pre = Aktionspräfix) */
+function zaMEd(m,pre){const pk=zaPk(m);
+  return `<div class="chips">${Object.entries(ZAPRE).map(([k,[l]])=>`<button class="chip ${pk===k?'on':''}" data-a="${pre}p" data-v="${k}" aria-pressed="${pk===k}">${esc(l)}</button>`).join('')}</div>
+  <div class="zmod">${ZAM.map(([k,l,sub])=>`<button class="${m[k]?'on':''}" data-a="${pre}m" data-v="${k}" aria-pressed="${!!m[k]}"><b>${m[k]?'✓':''}</b><span>${esc(l)}<small>${esc(sub)}</small></span></button>`).join('')}</div>
+  <p class="hint">${pk?esc(ZAPRE[pk][0]+': '+ZAPRE[pk][1])+'. ':'Eigene Auswahl. '}Der Angreifer (Tipp im Feld) wird immer erfasst. Erfassung und Auswertung zeigen nur, was gewählt ist. Je weniger Bausteine, desto weniger Tipps pro Angriff.</p>`}
+/* Gegnerfeld (Netz unten): Geometrie in viewBox 100×H, Feld x 5–95, Tiefe 0–100 % ↔ y NY…TOP */
+const ZGF={X0:5,W:90,TOP:4,NY:68};
+const zgX=x=>ZGF.X0+x*ZGF.W/100,zgY=(y,F=ZGF)=>F.NY-y*(F.NY-F.TOP)/100;
+function zgCourt(F,zones){const y3=zgY(33.3,F);
+  return `<rect class="ct" x="${ZGF.X0}" y="${F.TOP}" width="${ZGF.W}" height="${F.NY-F.TOP}"/>${zones||''}<line class="ln" x1="${ZGF.X0}" y1="${y3}" x2="${ZGF.X0+ZGF.W}" y2="${y3}"/><line class="nt" x1="1" y1="${F.NY}" x2="99" y2="${F.NY}"/>`}
 
 /* Auswertung */
 const zaAtt=(a,f)=>a.acts.filter(x=>x.c&&(f.s==='all'||x.s===+f.s)&&(!f.t||x.t));
@@ -1228,6 +1366,39 @@ function zaSummary(a,f){const L=zaAtt(a,f);
   const LZ=L.filter(x=>x.c!=='Z');
   const z={all:zaZD(LZ),byQ:['#','+','-','T'].map(q=>[q,zaZD(LZ.filter(x=>x.q===q))]),byC:['A','M','D','H'].map(c=>[c,zaZD(LZ.filter(x=>x.c===c))]),byR:[1,2,3,4,5,6].map(r=>[r,zaZD(LZ.filter(x=>x.r===r))]),att:ZAZ.map(([k])=>[k,zaKE(LZ.filter(x=>x.z===k))]),ns:LZ.length};
   return{L,all:zaDist(L),byR,byQ,pl:zaPlayers(L),recv:recv.length,rc,z}}
+function zaGS(L){const o={n:0,d:{l:0,d:0,k:0},dl:{l:[],d:[],k:[]},z:[0,0,0,0,0,0,0],k:{h:0,l:0,b:0},nk:0};
+  L.forEach(x=>{if(x.g){o.n++;const d=zaDir(x);o.d[d]++;o.dl[d].push(x);o.z[zaZone(x.g)]++}if(x.k){o.nk++;o.k[x.k]++}});return o}
+const zaTop=(L,f)=>[...new Set(L.filter(f).map(x=>x.c==='Z'?'Z':x.n||'?'))];
+const zaPK=x=>x.c==='Z'?'Z':x.n||'?';
+/* Angriffe für die Ziel-Auswertung: diese Analyse (Filter) oder alle Analysen desselben Kader-Teams */
+function zaGL(a,f){const base=ZAall&&a.teamId?ZA.list.filter(z=>z.teamId===a.teamId).flatMap(z=>z.acts.filter(x=>x.c&&(!f.t||x.t))):zaAtt(a,f);return base}
+/* Shot-Chart als SVG: Zonen-Heat, Linien von der Angriffsposition, Punkte nach Ergebnis (Ring = Lob/Finte, Quadrat = Blockout) */
+function zaShot(L){const F={TOP:4,NY:72},G=zaGS(L),zc=[[1,0,1],[6,1,1],[5,2,1],[2,0,0],[3,1,0],[4,2,0]];
+  const zones=zc.map(([z,c,b])=>{const x=ZGF.X0+c*ZGF.W/3,y0=b?F.TOP:zgY(33.3,F),h=b?zgY(33.3,F)-F.TOP:F.NY-zgY(33.3,F),p=pct(G.z[z],G.n);
+    return `<rect x="${x}" y="${y0}" width="${ZGF.W/3}" height="${h}" fill="#03a9f4" fill-opacity="${(p/100*0.8).toFixed(2)}"/><text class="zt" x="${x+ZGF.W/6}" y="${y0+h/2+2}">${G.n?p+'%':''}</text>`}).join('');
+  const col={k:'#11865a',e:'#d9443d',i:'#1e2123'};
+  const pts=L.filter(x=>x.g).map(x=>{const ox=[17,50,83][zaO(x)],X=zgX(x.g[0]),Y=zgY(x.g[1],F),c=col[x.x]||col.i;
+    return `<line class="tr" x1="${zgX(ox)}" y1="${F.NY+5}" x2="${X}" y2="${Y}"/>`+(x.k==='l'?`<circle cx="${X}" cy="${Y}" r="1.5" fill="none" stroke="${c}" stroke-width=".8"/>`:x.k==='b'?`<rect x="${X-1.4}" y="${Y-1.4}" width="2.8" height="2.8" fill="${c}"/>`:`<circle cx="${X}" cy="${Y}" r="1.5" fill="${c}"/>`)}).join('');
+  return `<svg class="zsc" viewBox="0 0 100 80" role="img" aria-label="Angriffsziele im Gegnerfeld">${zgCourt(F,zones)}${pts}<text class="zt" x="50" y="78.5" style="font-size:3.4px;opacity:.7">Netz · Angreifer unten</text></svg>
+  <div class="zleg"><span><i style="background:#11865a"></i>Punkt</span><span><i style="background:#1e2123"></i>im Spiel</span><span><i style="background:#d9443d"></i>Fehler/Block</span><span>● hart · ○ Lob/Finte · ■ Blockout</span></div>`}
+function zaDRow(lbl,L){const G=zaGS(L);return `<div class="zmr z3"><div class="zml"><b>${esc(lbl)}</b><small>${G.n} Ziele</small></div>${ZAD.map(([k])=>{const p=pct(G.d[k],G.n);return `<div class="zmc" style="${G.n?heat(p):''}">${G.n?`<b>${p}%</b><small>${G.d[k]||''}</small>`:'<small>–</small>'}</div>`}).join('')}<div class="zmc">${(()=>{const e=zaKE(L.filter(x=>x.g));return e.n?`<b>${e.eff}%</b><small>Eff.</small>`:'<small>–</small>'})()}</div></div>`}
+function zaGoal(a,f){const LA=zaGL(a,f),keys=zaTop(LA,x=>x.g),cnt=k=>LA.filter(x=>x.g&&zaPK(x)===k).length;keys.sort((p,q)=>cnt(q)-cnt(p));
+  if(ZAp&&!keys.includes(ZAp))ZAp='';const L=ZAp?LA.filter(x=>zaPK(x)===ZAp):LA,G=zaGS(L),others=a.teamId&&ZA.list.filter(z=>z.teamId===a.teamId&&z.id!==a.id).length;
+  const nm=k=>k==='Z'?'2. Ball Z':zaName(a,k)||'?';
+  let h=`<div class="sec"><h2>Angriffsziele${ZAp?': '+esc(nm(ZAp)):''} (${G.n})</h2>`;
+  if(others)h+=`<div class="chips" style="margin-bottom:8px"><button class="chip ${!ZAall?'on':''}" data-a="zaall" data-v="0">Diese Analyse</button><button class="chip ${ZAall?'on':''}" data-a="zaall" data-v="1">Alle Analysen ${esc((teamById(a.teamId)||{}).name||'')} (${others+1})</button></div>`;
+  if(keys.length)h+=`<div class="chips hs"><button class="chip ${!ZAp?'on':''}" data-a="zapl" data-v="">Alle</button>${keys.map(k=>`<button class="chip ${ZAp===k?'on':''}" data-a="zapl" data-v="${esc(k)}">${esc(k==='Z'?'2. Ball Z':'#'+k)} <small>${cnt(k)}</small></button>`).join('')}</div>`;
+  if(!G.n)return h+'<p class="hint">Noch keine Ziele erfasst. Beim Erfassen nach dem Angreifer die Stelle im Gegnerfeld antippen, wo der Ball hingeht.</p></div>';
+  h+=zaShot(L);
+  const hd=`<div class="zmr z3 zmh"><span></span>${ZAD.map(([,l])=>`<span>${l}</span>`).join('')}<span>Eff.</span></div>`;
+  h+=`<h3 style="margin:12px 0 4px;font-size:14px">Richtung</h3><div class="zm">${hd}${zaDRow(ZAp?'Gesamt':'Alle',L)}`;
+  const zg=L.filter(x=>x.z==='#'||x.z==='+'),zb=L.filter(x=>x.z==='-'||x.z==='=');if(zg.some(x=>x.g)&&zb.some(x=>x.g))h+=zaDRow('Zuspiel # +',zg)+zaDRow('Zuspiel − =',zb);
+  const qb=L.filter(x=>x.q==='-'||x.q==='T');if(qb.some(x=>x.g)&&qb.length<L.length)h+=zaDRow('Annahme − / Abw.',qb);
+  if(!ZAp)['A','M','D','H'].forEach(c=>{const Lc=L.filter(x=>x.c===c);if(Lc.some(x=>x.g)&&Lc.length<L.length)h+=zaDRow(ZACL[c],Lc)});
+  h+='</div>';
+  if(G.nk)h+=`<div class="opp" style="margin-top:8px"><b>Schlagart (${G.nk}):</b> ${ZAK.filter(([k])=>G.k[k]).map(([k,l])=>`${l} ${pct(G.k[k],G.nk)}%`).join(' · ')}</div>`;
+  if(!ZAp&&keys.length>1)h+=`<h3 style="margin:12px 0 4px;font-size:14px">Je Angreifer</h3><div class="zm">${hd}${keys.map(k=>zaDRow(k==='Z'?'2. Ball Z':'#'+k,LA.filter(x=>zaPK(x)===k))).join('')}</div>`;
+  return h+`<p class="hint">Linie = gerade vor dem Angreifer (ca. ±2 m), Diagonal = schräg, Kurz = innerhalb der 3-m-Linie. Zonen aus Sicht des Gegners (vorne 2 3 4, hinten 1 6 5). Eff. = (Punkte − Fehler) ÷ Angriffe mit Ziel. Aussagekräftig ab etwa 10 Zielen je Angreifer.</p></div>`}
 function zaLive(a){const r=zaRot(a),L=a.acts.filter(x=>x.c&&x.r===r),d=zaDist(L),bad=zaDist(L.filter(x=>x.q==='-'));
   const line=d=>ZAC.filter(([k])=>d.c[k]).sort((p,q)=>d.c[q[0]]-d.c[p[0]]).map(([k,l])=>`${l} ${pct(d.c[k],d.n)}%${k!=='Z'&&d.top[k]?' (#'+d.top[k]+')':''}`).join(' · ');
   return `<div class="zlive"><b>${esc(zaRotL(r))}</b> · ${d.n} Angriffe${d.n?'<br>'+esc(line(d)):''}${bad.n?`<br><span class="hint">Bei schlechter Annahme (${bad.n}): ${esc(line(bad))}</span>`:''}</div>`}
@@ -1235,8 +1406,8 @@ function zaLive(a){const r=zaRot(a),L=a.acts.filter(x=>x.c&&x.r===r),d=zaDist(L)
 /* Ansichten */
 function viewZA(){const L=[...ZA.list].sort((p,q)=>q.ts-p.ts);
   return `<button class="cta" style="margin-top:16px" data-a="zanew">+ Neue Analyse</button>
-  <div class="sec"><h2>Gespeicherte Analysen (${L.length}/${ZAMAX})</h2>${L.map(a=>`<div class="hrow"><button class="hopen" data-a="zaopen" data-v="${esc(a.id)}"><b>${esc(a.name)}</b><span>${a.side==='own'?'Eigener Z':'Gegner-Z'} · ${a.ctx==='train'?'Training':'Match'} · ${a.acts.filter(x=>x.c).length} Angriffe</span><small>${esc(fmtD(a.ts))}</small></button><button class="hdel" data-a="zadel" data-v="${esc(a.id)}" aria-label="Analyse löschen">×</button></div>`).join('')||'<p class="hint">Noch keine Analyse.</p>'}</div>
-  <p class="hint" style="margin-top:16px">Methode „Setter Distribution“ wie in Data Volley/VolleyStation, vereinfacht für eine Person: je Angriffsaufbau Annahmequalität und Angreifer antippen. Daraus ergibt sich, wen der Zuspieler je Rotation und Annahme bevorzugt. Gegner nur mit Rückennummern, alles bleibt auf diesem Gerät.</p>`}
+  <div class="sec"><h2>Gespeicherte Analysen (${L.length}/${ZAMAX})</h2>${L.map(a=>`<div class="hrow"><button class="hopen" data-a="zaopen" data-v="${esc(a.id)}"><b>${esc(a.name)}</b><span>${esc(zaKind(a))} · ${a.side==='own'?'Eigenes Team':'Gegner'} · ${a.ctx==='train'?'Training':'Match'} · ${a.acts.filter(x=>x.c).length} Angriffe</span><small>${esc(fmtD(a.ts))}</small></button><button class="hdel" data-a="zadel" data-v="${esc(a.id)}" aria-label="Analyse löschen">×</button></div>`).join('')||'<p class="hint">Noch keine Analyse.</p>'}</div>
+  <p class="hint" style="margin-top:16px">Zuspieler-Analyse: Methode „Setter Distribution“ wie in Data Volley/VolleyStation, vereinfacht für eine Person – wen bevorzugt der Zuspieler je Rotation und Annahme? Angriffsanalyse: wohin und wie schlägt jeder Angreifer (Shot-Chart, Linie/Diagonal/Kurz). Vor dem Start wählst du, was erfasst wird. Gegner nur mit Rückennummern, alles bleibt auf diesem Gerät.</p>`}
 /* Spielerfeld je Position: mit Kader-Team Auswahl aus dem Kader, sonst Rückennummer frei */
 function zaPlSel(lu,i,key,t){const cur=lu[i].no,inT=t.players.some(p=>String(p.no)===cur);
   return `<select data-${key}n="${i}" aria-label="Spieler Pos. ${RN[i]}"><option value="">– Spieler –</option>${cur&&!inT?`<option value="${esc(cur)}" selected>#${esc(cur)} (nicht im Kader)</option>`:''}${t.players.map(p=>{const v=String(p.no),o=lu.findIndex(x=>x.no===v);
@@ -1244,7 +1415,8 @@ function zaPlSel(lu,i,key,t){const cur=lu[i].no,inT=t.players.some(p=>String(p.n
 function zaLuEd(lu,key,t){const ord=[3,2,1,4,5,0];/* Feldansicht: vorne IV III II, hinten V VI I */
   return `<div class="zlu">${ord.map(i=>`<label><span class="lbl">Pos. ${RN[i]}</span>${t&&t.players.length?zaPlSel(lu,i,key,t):`<input type="number" inputmode="numeric" min="0" max="99" placeholder="Nr." data-${key}n="${i}" value="${esc(lu[i].no)}">`}<select data-${key}r="${i}" aria-label="Funktion Pos. ${RN[i]}">${Object.entries(ZAR).map(([k,l])=>`<option value="${k}" ${lu[i].r===k?'selected':''}>${l}</option>`).join('')}</select></label>`).join('')}</div>`}
 function viewZAS(){
-  return `<div class="sec"><h2>Welcher Zuspieler?</h2><div class="chips"><button class="chip ${zs.side==='opp'?'on':''}" data-a="zaside" data-v="opp">Gegner</button><button class="chip ${zs.side==='own'?'on':''}" data-a="zaside" data-v="own">Eigenes Team</button></div></div>
+  return `<div class="sec"><h2>Was erfassen?</h2>${zaMEd(zs.m,'zas')}</div>
+  <div class="sec"><h2>Welches Team?</h2><div class="chips"><button class="chip ${zs.side==='opp'?'on':''}" data-a="zaside" data-v="opp">Gegner</button><button class="chip ${zs.side==='own'?'on':''}" data-a="zaside" data-v="own">Eigenes Team</button></div></div>
   <div class="sec"><h2>Anlass</h2><div class="chips"><button class="chip ${zs.ctx==='match'?'on':''}" data-a="zactx" data-v="match">Match</button><button class="chip ${zs.ctx==='train'?'on':''}" data-a="zactx" data-v="train">Training</button></div></div>
   ${TEAMS.length?`<div class="sec"><h2>Team aus dem Kader (Spieler, Namen, Funktionen)</h2><div class="chips"><button class="chip ${!zs.teamId?'on':''}" data-a="zateam" data-v="">Ohne</button>${TEAMS.map(t=>`<button class="chip ${zs.teamId===t.id?'on':''}" data-a="zateam" data-v="${esc(t.id)}">${esc(t.name)}</button>`).join('')}</div></div>`:''}
   <div class="sec"><h2>Bezeichnung</h2><input data-zsname value="${esc(zs.name)}" maxlength="24" placeholder="${zs.side==='opp'?'z. B. Gegner, Runde 5':'z. B. Training Di'}" aria-label="Bezeichnung"></div>
@@ -1253,27 +1425,37 @@ function viewZAS(){
 function viewZAP(){const a=zaCur();if(!a){view='za';return viewZA()}
   let h=`<div class="pnav"><button class="${ZAtab==='rec'?'on':''}" data-a="zatab" data-v="rec" aria-pressed="${ZAtab==='rec'}">Erfassen</button><button class="${ZAtab==='sum'?'on':''}" data-a="zatab" data-v="sum" aria-pressed="${ZAtab==='sum'}">Auswertung</button></div>`;
   return h+(ZAtab==='rec'?zaRec(a):zaSum(a))}
-function zaRec(a){const r=zaRot(a),last=a.acts[a.acts.length-1],ord=zaForm(a);
+/* Zielauswahl nach dem Angreifer: Gegnerfeld (Netz unten), frühere Ziele dieses Angreifers blass */
+function zaTgt(a,last){const nm=last.c==='Z'?'2. Ball Z':zaName(a,last.n)||ZACL[last.c],ox=[17,50,83][zaO(last)];
+  const old=a.acts.filter(x=>x!==last&&x.g&&zaPK(x)===zaPK(last)).slice(-30).map(x=>`<circle class="old" cx="${zgX(x.g[0])}" cy="${zgY(x.g[1])}" r="1.3"/>`).join('');
+  const zn=`<line class="ln" x1="${ZGF.X0+ZGF.W/3}" y1="${ZGF.TOP}" x2="${ZGF.X0+ZGF.W/3}" y2="${ZGF.NY}" stroke-dasharray="1 1.5"/><line class="ln" x1="${ZGF.X0+2*ZGF.W/3}" y1="${ZGF.TOP}" x2="${ZGF.X0+2*ZGF.W/3}" y2="${ZGF.NY}" stroke-dasharray="1 1.5"/>`;
+  return `<div class="zview"><span>Ziel von <b>${esc(nm)}</b> antippen</span><button data-a="zagx">ohne Ziel</button></div>
+  ${a.m.k?`<div class="zkrow">${ZAK.map(([k,l])=>`<button class="${(last.k||'')===k?'on':''}" data-a="zak" data-v="${k}" aria-pressed="${last.k===k}">${l}</button>`).join('')}</div>`:''}
+  <svg class="zgt" data-a="zag" viewBox="0 0 100 72" preserveAspectRatio="none" role="button" aria-label="Ziel im Gegnerfeld antippen">${zgCourt(ZGF,zn)}<text x="${ZGF.X0+ZGF.W/6}" y="14">1</text><text x="50" y="14">6</text><text x="${ZGF.X0+5*ZGF.W/6}" y="14">5</text><text x="${ZGF.X0+ZGF.W/6}" y="60">2</text><text x="50" y="60">3</text><text x="${ZGF.X0+5*ZGF.W/6}" y="60">4</text>${old}<circle class="org" cx="${zgX(ox)}" cy="70.5" r="1.4"/></svg>`}
+function zaRec(a){const r=zaRot(a),last=a.acts[a.acts.length-1],ord=zaForm(a),m=a.m;
+  if(ZAg!=null&&(!m.g||ZAg!==a.acts.length-1||!last||!last.c))ZAg=null;const pend=ZAg!=null;
   let h=`<div class="zbar"><button data-a="zarot" data-v="-1" aria-label="Zurückrotieren">↺</button><b>${esc(zaRotL(r))}<small>Rotation</small></b><button data-a="zarot" data-v="1" aria-label="Weiterrotieren">↻</button>
    <button data-a="zaset" class="zs">Satz ${a.set}<small>tippen = nächster</small></button><button data-a="zatight" class="zs ${a.tight?'on':''}" aria-pressed="${a.tight}" title="Crunch Time">CT<small>ab 20 / TB 10</small></button></div>
-  <div class="zq">${ZAQ.map(([k,l,s])=>`<button class="${ZAq===k?'on':''} q${k==='-'?'m':k==='='?'e':k==='#'?'p':k==='+'?'g':'t'}" data-a="zaq" data-v="${esc(k)}" aria-pressed="${ZAq===k}"><b>${esc(s)}</b><small>${l}</small></button>`).join('')}</div>
-  ${(()=>{const ed=!ZAq&&last&&last.c&&last.c!=='Z',cur=ed?last.z:ZAz;return `<div class="zzrow"><span class="zzl">Zuspiel<small>${ed?'letzter Angriff':'optional'}</small></span>${ZAZ.map(([k,l],j)=>`<button class="${cur===k?'on':''} zz${j}" data-a="zazp" data-v="${esc(k)}" aria-pressed="${cur===k}" title="${esc(l)}"><b>${esc(zaZs(k))}</b></button>`).join('')}</div>`})()}
-  <div class="zview"><span>${ZAv==='att'?'Angriff: Formation nach Positionswechsel':'Grundaufstellung (Rotation)'}</span><button data-a="zaview">${ZAv==='att'?'⇄ Grundaufst.':'⇄ Angriff'}</button></div>
+  ${m.q?`<div class="zq">${ZAQ.map(([k,l,s])=>`<button class="${ZAq===k?'on':''} q${k==='-'?'m':k==='='?'e':k==='#'?'p':k==='+'?'g':'t'}" data-a="zaq" data-v="${esc(k)}" aria-pressed="${ZAq===k}"><b>${esc(s)}</b><small>${l}</small></button>`).join('')}</div>`:''}
+  ${!m.z?'':(()=>{const ed=m.q&&!ZAq&&last&&last.c&&last.c!=='Z',cur=ed?last.z:ZAz;return `<div class="zzrow"><span class="zzl">Zuspiel<small>${ed?'letzter Angriff':'optional'}</small></span>${ZAZ.map(([k,l],j)=>`<button class="${cur===k?'on':''} zz${j}" data-a="zazp" data-v="${esc(k)}" aria-pressed="${cur===k}" title="${esc(l)}"><b>${esc(zaZs(k))}</b></button>`).join('')}</div>`})()}
+  ${pend?zaTgt(a,last):`<div class="zview"><span>${ZAv==='att'?'Angriff: Formation nach Positionswechsel':'Grundaufstellung (Rotation)'}</span><button data-a="zaview">${ZAv==='att'?'⇄ Grundaufst.':'⇄ Angriff'}</button></div>
   <div class="zcourt${ZAsw?' sw':''}"><div class="znet">Netz</div>${ord.map((i,k)=>{const p=a.lu[i],front=i>=1&&i<=3;
-    return `<button class="zp${p.r==='Z'?' z':''}${front?' f':''}" data-a="zatap" data-v="${i}" ${ZAsw?'disabled':''}><b>${p.no?'#'+esc(p.no):'?'}</b>${zaPN(a,p.no)?`<small>${esc(zaPN(a,p.no))}</small>`:''}<small>${ZAv==='base'?RN[i]+' · ':''}${esc(zaCell(k,p,front))}</small></button>`}).join('')}</div>`;
-  if(last&&last.c)h+=`<div class="zres"><span>Letzter: ${(()=>{const nm=last.c==='Z'?'':zaName(a,last.n);return nm?`<b>${esc(nm)}</b> ${esc(ZACL[last.c])}`:`<b>${esc(ZACL[last.c])}</b>`})()}${last.q?' · '+esc(ZAQ.find(q=>q[0]===last.q)[2]):''}</span><div>${Object.entries(ZAX).map(([k,l])=>`<button class="${last.x===k?'on':''} x${k}" data-a="zax" data-v="${k}">${l}</button>`).join('')}</div></div>`;
+    return `<button class="zp${p.r==='Z'?' z':''}${front?' f':''}" data-a="zatap" data-v="${i}" ${ZAsw?'disabled':''}><b>${p.no?'#'+esc(p.no):'?'}</b>${zaPN(a,p.no)?`<small>${esc(zaPN(a,p.no))}</small>`:''}<small>${ZAv==='base'?RN[i]+' · ':''}${esc(zaCell(k,p,front))}</small></button>`}).join('')}</div>`}`;
+  if(last&&last.c)h+=`<div class="zres"><span>Letzter: ${(()=>{const nm=last.c==='Z'?'':zaName(a,last.n);return nm?`<b>${esc(nm)}</b> ${esc(ZACL[last.c])}`:`<b>${esc(ZACL[last.c])}</b>`})()}${last.q?' · '+esc(ZAQ.find(q=>q[0]===last.q)[2]):''}${last.g?' · '+esc(ZADL[zaDir(last)])+' (Zone '+zaZone(last.g)+')':''}${!pend&&m.g&&!last.g?' · <button data-a="zagr" style="min-height:28px;padding:0 8px;font-size:12px">Ziel nachtragen</button>':''}</span>${m.k&&!pend?`<div class="zkrow" style="margin:0">${ZAK.map(([k,l])=>`<button class="${(last.k||'')===k?'on':''}" data-a="zak" data-v="${k}" aria-pressed="${last.k===k}">${l}</button>`).join('')}</div>`:''}${m.x?`<div>${Object.entries(ZAX).map(([k,l])=>`<button class="${last.x===k?'on':''} x${k}" data-a="zax" data-v="${k}">${l}</button>`).join('')}</div>`:''}</div>`;
   else if(last&&last.q==='=')h+=`<div class="zres"><span>Letzter: <b>Annahmefehler</b> (${esc(zaRotL(last.r))})</span></div>`;
   h+=zaLive(a);
-  h+=`<div class="row" style="margin-top:10px"><button data-a="zasw" class="${ZAsw?'on':''}" style="${ZAsw?'background:var(--acc);color:var(--acc-ink)':''}">${ZAsw?'✓ Wechsel fertig':'⇄ Wechsel / Aufstellung'}</button></div>`;
+  h+=`<div class="row" style="margin-top:10px"><button data-a="zasw" class="${ZAsw?'on':''}" style="${ZAsw?'background:var(--acc);color:var(--acc-ink)':''}">${ZAsw?'✓ Wechsel fertig':'⇄ Wechsel / Aufstellung'}</button><button data-a="zacfg" style="flex:0 0 auto;${ZAcfg?'background:var(--acc);color:var(--acc-ink)':''}" aria-pressed="${ZAcfg}">${ZAcfg?'✓ Fertig':'⚙ Was erfassen'}</button></div>`;
+  if(ZAcfg)h+=zaMEd(a.m,'zac');
   if(ZAsw)h+=zaLuEd(a.lu,'zp',a.teamId&&teamById(a.teamId))+'<p class="hint">Änderungen gelten ab sofort. Rotation über ↺ ↻.</p>';
   const rec=a.acts.slice(-6).reverse();
-  if(rec.length)h+=`<div class="sec"><h2>Letzte Eingaben</h2>${rec.map((x,j)=>{const i=a.acts.length-1-j;return `<div class="zlog"><span>S${x.s} · ${esc(zaRotL(x.r))} · ${esc(x.q?ZAQ.find(q=>q[0]===x.q)[2]:'–')} → <b>${esc(x.c?(x.c==='Z'?'2. Ball Z':(zaName(a,x.n)||'?')+' '+ZACL[x.c]):'Annahmefehler')}</b>${x.c?' · '+esc(ZAX[x.x]):''}${x.z?' · Zsp. '+esc(zaZs(x.z)):''}${x.t?' · eng':''}</span><button data-a="zadela" data-v="${i}" aria-label="Eingabe löschen">×</button></div>`}).join('')}</div>`;
+  if(rec.length)h+=`<div class="sec"><h2>Letzte Eingaben</h2>${rec.map((x,j)=>{const i=a.acts.length-1-j;return `<div class="zlog"><span>S${x.s} · ${esc(zaRotL(x.r))} · ${m.q||x.q?esc(x.q?ZAQ.find(q=>q[0]===x.q)[2]:'–')+' → ':''}<b>${esc(x.c?(x.c==='Z'?'2. Ball Z':(zaName(a,x.n)||'?')+' '+ZACL[x.c]):'Annahmefehler')}</b>${x.c&&m.x?' · '+esc(ZAX[x.x]):''}${x.z?' · Zsp. '+esc(zaZs(x.z)):''}${x.g?' · '+esc(ZADL[zaDir(x)]):''}${x.k&&x.k!=='h'?' · '+esc(ZAKL[x.k]):''}${x.t?' · CT':''}</span><button data-a="zadela" data-v="${i}" aria-label="Eingabe löschen">×</button></div>`}).join('')}</div>`;
   h+=`<div class="rules zhelp"><details><summary>Anleitung: so erfasst du</summary><ol>
    <li><b>Annahme</b> des beobachteten Teams antippen: # perfekt (Z hat alle Optionen), + gut (Z kommt hin, Mitte schwierig), − schlecht (Z muss laufen, meist nur Außen), = Annahmefehler (wird sofort gespeichert), Abw. = Angriff nach Abwehr oder Freeball.</li>
    <li><b>Angreifer</b> im Feld antippen, der den Ball bekommt. Tipp auf den Z = 2. Ball (Angriff oder Finte des Z).</li>
    <li>Optional vor dem Angreifer das <b>Zuspiel</b> bewerten (Zeile direkt über dem Feld): # perfekt (Angreifer hat alle Möglichkeiten), + gut (angreifbar, kleine Abweichung), − schlecht (nur Notangriff oder Lob), = Fehler (Doppel, Netz, unspielbar). Ist keine Annahme offen, ändert die Zeile das Zuspiel des letzten Angriffs. Nach dem Angreifer optional das <b>Ergebnis</b> (Punkt, im Spiel, Fehler/Block).</li>
-   <li><b>Rotation</b> mit ↻ weiterschalten, wenn das beobachtete Team rotiert. „Satz“ antippen = nächster Satz, „Eng“ ab 20 Punkten einschalten.</li>
-   <li>Auswechslungen über „Wechsel / Aufstellung“. Falsch erfasst: × bei „Letzte Eingaben“ oder Rückgängig.</li></ol>
+   <li><b>Rotation</b> mit ↻ weiterschalten, wenn das beobachtete Team rotiert. „Satz“ antippen = nächster Satz, „CT“ (Crunch Time) ab 20 Punkten einschalten.</li>
+   <li><b>Angriffsziel</b> (falls gewählt): Nach dem Angreifer erscheint das Gegnerfeld. Die Stelle antippen, wo der Ball landet bzw. abgewehrt wird; „ohne Ziel“ überspringt. <b>Schlagart</b> ist auf „Hart“ vorbelegt, nur bei Lob/Finte oder Blockout umtippen.</li>
+   <li>Auswechslungen über „Wechsel / Aufstellung“, Bausteine über „⚙ Was erfassen“. Falsch erfasst: × bei „Letzte Eingaben“ oder Rückgängig.</li></ol>
    <p class="hint" style="padding:0 14px 12px;margin:0">Das Feld zeigt die Angriffsformation nach dem Positionswechsel (vorne Außen links, Mitte, Diagonal bzw. Z rechts; hinten Pipe in der Mitte), umschaltbar auf die Grundaufstellung.</p></details></div>`;
   return h}
 function zaSum(a){const f=ZAf,S=zaSummary(a,f),sets=Math.max(1,...a.acts.map(x=>x.s),a.set);
@@ -1285,15 +1467,19 @@ function zaSum(a){const f=ZAf,S=zaSummary(a,f),sets=Math.max(1,...a.acts.map(x=>
    <li><b>Nach Annahmequalität:</b> Bei schlechter Annahme bleibt dem Z meist nur Außen oder hinten. Diese Zeile ist für den Block am wichtigsten.</li>
    <li><b>Zuspielqualität:</b> Anteil der bewerteten Zuspiele je Stufe (2. Bälle des Z zählen nicht). Darunter: wie erfolgreich die Angriffe je Zuspielqualität waren.</li>
    <li><b>Angreifer:</b> Anteil = Anteil an allen Angriffen, Punkt/Fehler aus dem optionalen Ergebnis, Eff. = (Punkte − Fehler) ÷ Angriffe.</li>
+   <li><b>Angriffsziele</b> (falls erfasst): Shot-Chart im Gegnerfeld, Prozent je Zone, Richtung Linie/Diagonal/Kurz mit Effizienz, Schlagart. Oben einen Angreifer wählen = sein Profil. Mit Kader-Team lassen sich alle Analysen dieses Teams zusammenfassen (Gegnerprofil über mehrere Spiele).</li>
    <li><b>Filter:</b> Satz wählen oder „Crunch Time“ = nur Aktionen, die mit dem CT-Button markiert wurden (ab 20 Punkten, Tiebreak ab 10). Aussagekräftig ab etwa 10 Angriffen je Zeile.</li></ul></details></div>`;
   if(!S.L.length)return h+'<p class="hint" style="margin-top:14px">Noch keine Angriffe erfasst.</p>'+zaExport(a);
+  const hq=zaHas(a,'q'),hz=zaHas(a,'z'),hg=zaHas(a,'g'),hx=zaHas(a,'x');
+  if(hg)h+=zaGoal(a,f);
   h+=`<div class="sec"><h2>Verteilung gesamt (${S.all.n} Angriffe)</h2><div class="zm">${zaHead()}${zaRow('Alle','',S.all,a)}</div></div>
-  <div class="sec"><h2>Nach Rotation</h2><div class="zm">${zaHead()}${S.byR.map(([r,d])=>zaRow('Z '+RN[r-1],d.n+' Angr.',d,a)).join('')}</div></div>
-  <div class="sec"><h2>Nach Annahmequalität</h2><div class="zm">${zaHead()}${S.byQ.map(([q,d])=>zaRow(ZAQ.find(x=>x[0]===q)[2],d.n+' Angr.',d,a)).join('')}</div></div>
-  <div class="sec"><h2>Angreifer</h2><div class="zpl"><div class="zplh"><span>Spieler</span><span>Anteil</span><span>Punkt</span><span>Fehler</span><span>Eff.</span></div>
+  <div class="sec"><h2>Nach Rotation</h2><div class="zm">${zaHead()}${S.byR.filter(([,d])=>d.n).map(([r,d])=>zaRow('Z '+RN[r-1],d.n+' Angr.',d,a)).join('')}</div></div>
+  ${hq?`<div class="sec"><h2>Nach Annahmequalität</h2><div class="zm">${zaHead()}${S.byQ.map(([q,d])=>zaRow(ZAQ.find(x=>x[0]===q)[2],d.n+' Angr.',d,a)).join('')}</div></div>`:''}
+  <div class="sec"><h2>Angreifer</h2><div class="zpl${hx?'':' n2'}"><div class="zplh"><span>Spieler</span><span>Anteil</span><span>Punkt</span><span>Fehler</span><span>Eff.</span></div>
   ${S.pl.map(p=>{const eff=p.n?Math.round(100*(p.kk-p.e)/p.n):0;return `<div class="zplr"><span><b>${esc(p.k==='Z'?'2. Ball Z':zaName(a,p.no)||'?')}</b><small>${esc(Object.entries(p.c).map(([c,n])=>ZACL[c]+' '+n).join(' · '))}</small></span><span class="num">${pct(p.n,S.all.n)}%<small>${p.n}</small></span><span class="num g">${p.kk}</span><span class="num r">${p.e}</span><span class="num ${eff>0?'pos':eff<0?'neg':''}">${eff}%</span></div>`}).join('')}</div>
-  <p class="hint">Prozent = Anteil der Zuspiele je Zeile, darunter der häufigste Angreifer. Eff. = (Punkte − Fehler) ÷ Angriffe. Hinten = Hinterfeldangriff, 2. Ball = Angriff/Finte des Z.</p></div>`;
-  const Z=S.z;h+=`<div class="sec"><h2>Zuspielqualität (${Z.all.n} von ${Z.ns} bewertet)</h2>`;
+  <p class="hint">Prozent = Anteil der Zuspiele je Zeile, darunter der häufigste Angreifer.${hx?' Eff. = (Punkte − Fehler) ÷ Angriffe.':''} Hinten = Hinterfeldangriff, 2. Ball = Angriff/Finte des Z.</p></div>`;
+  const Z=S.z;if(!hz)return h+(S.recv?`<div class="opp"><b>Annahme (${S.recv}):</b> ${['#','+','-','='].map(q=>`${esc(ZAQ.find(x=>x[0]===q)[2])} ${pct(S.rc[q]||0,S.recv)}%`).join(' · ')}</div>`:'')+zaExport(a);
+  h+=`<div class="sec"><h2>Zuspielqualität (${Z.all.n} von ${Z.ns} bewertet)</h2>`;
   if(!Z.all.n)h+='<p class="hint">Noch keine Zuspiele bewertet. Beim Erfassen nach dem Angreifer unter „Zuspiel“ # + − = antippen.</p>';
   else{const hd=`<div class="zmr z4 zmh"><span></span>${ZAZ.map(([k,l])=>`<span>${esc(zaZs(k))} ${l}</span>`).join('')}</div>`;
     h+=`<div class="zm">${hd}${zaZRow('Alle',Z.all.n+' bew.',Z.all)}</div>
@@ -1307,22 +1493,26 @@ function zaSum(a){const f=ZAf,S=zaSummary(a,f),sets=Math.max(1,...a.acts.map(x=>
   return h+zaExport(a)}
 
 /* Export */
-function zaText(a){const f=ZAf,S=zaSummary(a,f),L=[`*Zuspieler-Analyse: ${a.name}*`,`${a.side==='own'?'Eigener Z':'Gegner-Z'} · ${a.ctx==='train'?'Training':'Match'} · ${f.s==='all'?'Gesamt':'Satz '+f.s}${f.t?' · nur eng':''} · ${S.all.n} Angriffe`,''];
+function zaText(a){const f=ZAf,S=zaSummary(a,f),L=[`*${zaKind(a)}: ${a.name}*`,`${a.side==='own'?'Eigenes Team':'Gegner'} · ${a.ctx==='train'?'Training':'Match'} · ${f.s==='all'?'Gesamt':'Satz '+f.s}${f.t?' · nur Crunch Time':''} · ${S.all.n} Angriffe`,''];
+  if(zaHas(a,'g')){const LA=zaGL(a,f),keys=zaTop(LA,x=>x.g);if(keys.length){L.push(`*Angriffsziele*${ZAall&&a.teamId?' (alle Analysen des Teams)':''}`);
+    keys.map(k=>[k,LA.filter(x=>zaPK(x)===k)]).sort((p,q)=>q[1].length-p[1].length).forEach(([k,Lk])=>{const G=zaGS(Lk);
+      L.push(`${k==='Z'?'2. Ball Z':zaName(a,k)||'?'} (${G.n}): ${ZAD.map(([d,l])=>`${l} ${pct(G.d[d],G.n)}%`).join(', ')}${G.nk?' · '+ZAK.filter(([s])=>G.k[s]).map(([s,l])=>`${l} ${pct(G.k[s],G.nk)}%`).join(', '):''}`)});L.push('')}}
   const ln=d=>ZAC.filter(([k])=>d.c[k]).sort((p,q)=>d.c[q[0]]-d.c[p[0]]).map(([k,l])=>`${l} ${pct(d.c[k],d.n)}%${k!=='Z'&&d.top[k]?' (#'+d.top[k]+')':''}`).join(', ');
   L.push('Gesamt: '+ln(S.all),'','*Nach Rotation*');S.byR.forEach(([r,d])=>{if(d.n)L.push(`Z ${RN[r-1]} (${d.n}): ${ln(d)}`)});
-  L.push('','*Nach Annahme*');S.byQ.forEach(([q,d])=>{if(d.n)L.push(`${ZAQL[q]} (${d.n}): ${ln(d)}`)});
+  if(S.byQ.some(([,d])=>d.n)){L.push('','*Nach Annahme*');S.byQ.forEach(([q,d])=>{if(d.n)L.push(`${ZAQL[q]} (${d.n}): ${ln(d)}`)})}
   L.push('','*Angreifer*');S.pl.forEach(p=>L.push(`${p.k==='Z'?'2. Ball Z':zaName(a,p.no)||'?'}: ${pct(p.n,S.all.n)}% (${p.n}), Punkte ${p.kk}, Fehler ${p.e}`));
   const Z=S.z;if(Z.all.n){L.push('',`*Zuspielqualität* (${Z.all.n} von ${Z.ns} bewertet)`,ZAZ.map(([k,l])=>`${l} ${pct(Z.all.c[k],Z.all.n)}%`).join(', '));
     Z.byQ.forEach(([q,d])=>{if(d.n)L.push(`${ZAQL[q]} (${d.n}): ${ZAZ.map(([k,l])=>`${l} ${pct(d.c[k],d.n)}%`).join(', ')}`)});
     Z.att.forEach(([k,o])=>{if(o.n)L.push(`Angriff nach Zuspiel ${ZAZL[k]} (${o.n}): Punkte ${o.kp}%, Eff. ${o.eff}%`)})}
   return L.join('\n')}
-function zaCSV(a){const q=v=>'"'+String(v).replace(/"/g,'""')+'"';const L=['Nr;Satz;Rotation;Annahme;Angreifer;Kategorie;Ergebnis;Zuspiel;Crunch Time'];
-  a.acts.forEach((x,i)=>L.push([i+1,x.s,x.r?'Z '+RN[x.r-1]:'',q(ZAQL[x.q]),x.c==='Z'?'Z':x.n?'#'+x.n:'',q(x.c?ZACL[x.c]:''),q(x.c?ZAX[x.x]:''),q(x.z?ZAZL[x.z]:''),x.t?'ja':''].join(';')));return L.join('\n')}
+function zaCSV(a){const q=v=>'"'+String(v).replace(/"/g,'""')+'"';const L=['Nr;Satz;Rotation;Annahme;Angreifer;Kategorie;Ergebnis;Zuspiel;Crunch Time;Ziel X (0 links-100 rechts);Ziel Y (0 Netz-100 Grundlinie);Zone;Richtung;Schlagart'];
+  a.acts.forEach((x,i)=>L.push([i+1,x.s,x.r?'Z '+RN[x.r-1]:'',q(x.q||a.m.q?ZAQL[x.q]:''),x.c==='Z'?'Z':x.n?'#'+x.n:'',q(x.c?ZACL[x.c]:''),q(x.c&&a.m.x?ZAX[x.x]:''),q(x.z?ZAZL[x.z]:''),x.t?'ja':'',x.g?x.g[0]:'',x.g?x.g[1]:'',x.g?zaZone(x.g):'',q(x.g?ZADL[zaDir(x)]:''),q(x.k?ZAKL[x.k]:'')].join(';')));return L.join('\n')}
 function zaCanvas(a){const f=ZAf,S=zaSummary(a,f),W=1080,X0=36,RH=50,rows=[['Alle',S.all],...S.byR.filter(([,d])=>d.n).map(([r,d])=>['Z '+RN[r-1],d]),null,...S.byQ.filter(([,d])=>d.n).map(([q,d])=>[ZAQ.find(x=>x[0]===q)[2]+' Annahme',d])];
-  const ZQ=S.z.att.filter(([,o])=>o.n),H=230+RH*(rows.length+1)+60+RH*(S.pl.length+1)+80+(ZQ.length?60+RH*(ZQ.length+1):0);const cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');const F=(w,s)=>`${w} ${s}px system-ui, sans-serif`;c.textBaseline='middle';
+  const ZQ=S.z.att.filter(([,o])=>o.n),GL=zaHas(a,'g')?zaGL(a,f):[],GK=zaTop(GL,x=>x.g).map(k=>[k,GL.filter(x=>zaPK(x)===k)]).sort((p,q)=>q[1].length-p[1].length),GH=GK.length?60+640+RH*(GK.length+1)+20:0,H=230+GH+RH*(rows.length+1)+60+RH*(S.pl.length+1)+80+(ZQ.length?60+RH*(ZQ.length+1):0);const cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');const F=(w,s)=>`${w} ${s}px system-ui, sans-serif`;c.textBaseline='middle';
   c.fillStyle='#fff';c.fillRect(0,0,W,H);c.fillStyle='#1e2123';c.fillRect(0,0,W,150);c.fillStyle='#03a9f4';c.fillRect(0,150,W,6);
-  c.fillStyle='#fff';c.font=F(800,42);c.fillText(('Zuspieler-Analyse: '+a.name).slice(0,44),X0,58);c.font=F(500,26);c.fillText(`${a.side==='own'?'Eigener Z':'Gegner-Z'} · ${a.ctx==='train'?'Training':'Match'} · ${f.s==='all'?'Gesamt':'Satz '+f.s}${f.t?' · nur eng':''} · ${S.all.n} Angriffe`,X0,110);
-  const cw=(W-2*X0-220)/5;let y=196;c.font=F(600,22);c.fillStyle='#5f6870';c.textAlign='center';ZAC.forEach(([,l],i)=>c.fillText(l,X0+220+cw*i+cw/2,y));y+=26;
+  c.fillStyle='#fff';c.font=F(800,42);c.fillText((zaKind(a)+': '+a.name).slice(0,44),X0,58);c.font=F(500,26);c.fillText(`${a.side==='own'?'Eigenes Team':'Gegner'} · ${a.ctx==='train'?'Training':'Match'} · ${f.s==='all'?'Gesamt':'Satz '+f.s}${f.t?' · nur Crunch Time':''} · ${S.all.n} Angriffe`,X0,110);
+  let y=196;if(GK.length){const sel=ZAp?GL.filter(x=>zaPK(x)===ZAp):GL;y=zaCvShot(c,F,a,sel,X0,y,W,RH,GK)}
+  const cw=(W-2*X0-220)/5;c.font=F(600,22);c.fillStyle='#5f6870';c.textAlign='center';ZAC.forEach(([,l],i)=>c.fillText(l,X0+220+cw*i+cw/2,y));y+=26;
   rows.forEach(rw=>{if(!rw){y+=16;return}const[l,d]=rw;c.textAlign='left';c.fillStyle='#1e2123';c.font=F(700,24);c.fillText(l,X0+8,y+RH/2-8);c.font=F(500,17);c.fillStyle='#5f6870';c.fillText(d.n+' Angriffe',X0+8,y+RH/2+14);
     ZAC.forEach(([k],i)=>{const p=pct(d.c[k],d.n),x=X0+220+cw*i;c.fillStyle=`rgba(3,169,244,${(p/100*0.85).toFixed(2)})`;c.fillRect(x+3,y+3,cw-6,RH-6);c.fillStyle='#1e2123';c.textAlign='center';c.font=F(800,24);c.fillText(p+'%',x+cw/2,y+RH/2-7);
       c.font=F(500,16);c.fillStyle='#3a4652';c.fillText(d.c[k]&&k!=='Z'&&d.top[k]?'#'+d.top[k]:'',x+cw/2,y+RH/2+15)});y+=RH});
@@ -1332,29 +1522,48 @@ function zaCanvas(a){const f=ZAf,S=zaSummary(a,f),W=1080,X0=36,RH=50,rows=[['All
   if(ZQ.length){y+=40;c.fillStyle='#1e2123';c.font=F(800,26);c.fillText(`Zuspielqualität (${S.z.all.n} von ${S.z.ns} bewertet)`,X0,y);y+=34;c.font=F(600,20);c.fillStyle='#5f6870';[['Zuspiel',X0+8],['Anteil',X0+420],['Angriffe',X0+560],['Punkte',X0+700],['Eff.',X0+840]].forEach(([t,x])=>c.fillText(t,x,y));y+=10;
     ZQ.forEach(([k,o],i)=>{if(i%2===0){c.fillStyle='#f2f6fb';c.fillRect(X0,y,W-2*X0,RH)}const cy=y+RH/2;c.fillStyle='#1e2123';c.font=F(700,24);c.fillText(zaZs(k)+' '+ZAZL[k],X0+8,cy);c.font=F(600,24);c.fillText(pct(o.n,S.z.all.n)+'%',X0+420,cy);c.fillText(String(o.n),X0+560,cy);c.fillStyle='#11865a';c.fillText(o.kp+'%',X0+700,cy);c.fillStyle=o.eff<0?'#d9443d':'#1e2123';c.fillText(o.eff+'%',X0+840,cy);y+=RH})}
   c.fillStyle='#9aa3ab';c.font=F(500,20);c.fillText(new Date().toLocaleString('de-AT',{dateStyle:'short',timeStyle:'short'})+' · Volleyball Coaching',X0,H-28);return cv}
-const zaFname=(a,ext)=>{const d=new Date(),ds=d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0');return ('Zuspieler_'+a.name).normalize('NFKD').replace(/[^\w-]+/g,'_').replace(/_+/g,'_').slice(0,60)+'_'+ds+'.'+ext};
+/* Shot-Chart + Richtung je Angreifer ins Export-Bild; Rückgabe: neue y-Position */
+function zaCvShot(c,F,a,L,X0,y,W,RH,GK){const S=6.4,ox=X0+(W-2*X0-100*S)/2,G=zaGS(L),Fv={TOP:4,NY:72},px=x=>ox+zgX(x)*S,py=v=>y+30+zgY(v,Fv)*S;
+  c.textAlign='left';c.fillStyle='#1e2123';c.font=F(800,26);c.fillText(`Angriffsziele${ZAp?' '+(ZAp==='Z'?'2. Ball Z':zaName(a,ZAp)):''} (${G.n})${ZAall&&a.teamId?' · alle Analysen':''}`,X0,y);
+  c.fillStyle='#e8c59a';c.fillRect(ox,y+30,100*S,80*S);c.fillStyle='#f0d3ad';c.fillRect(px(0),py(100),90*S,py(0)-py(100));
+  [[1,0,1],[6,1,1],[5,2,1],[2,0,0],[3,1,0],[4,2,0]].forEach(([z,cc,b])=>{const x=px(cc*100/3),y0=b?py(100):py(33.3),h=(b?py(33.3):py(0))-y0,p=pct(G.z[z],G.n);
+    c.fillStyle=`rgba(3,169,244,${(p/100*0.8).toFixed(2)})`;c.fillRect(x,y0,30*S,h);c.fillStyle='rgba(30,33,35,.6)';c.textAlign='center';c.font=F(800,30);if(G.n)c.fillText(p+'%',x+15*S,y0+h/2)});
+  c.strokeStyle='#fff';c.lineWidth=3;c.strokeRect(px(0),py(100),90*S,py(0)-py(100));c.beginPath();c.moveTo(px(0),py(33.3));c.lineTo(px(100),py(33.3));c.stroke();c.strokeStyle='#1e2123';c.lineWidth=8;c.beginPath();c.moveTo(ox+S,py(0));c.lineTo(ox+99*S,py(0));c.stroke();
+  const col={k:'#11865a',e:'#d9443d',i:'#1e2123'};c.lineWidth=1.5;
+  L.filter(x=>x.g).forEach(x=>{const X=px(x.g[0]),Y=py(x.g[1]),cl=col[x.x]||col.i;c.strokeStyle='rgba(30,33,35,.3)';c.beginPath();c.moveTo(px([17,50,83][zaO(x)]),py(0)+30);c.lineTo(X,Y);c.stroke();
+    c.fillStyle=cl;c.strokeStyle=cl;if(x.k==='b')c.fillRect(X-9,Y-9,18,18);else{c.beginPath();c.arc(X,Y,9,0,7);if(x.k==='l'){c.lineWidth=4;c.stroke();c.lineWidth=1.5}else c.fill()}});
+  y+=30+80*S+40;c.textAlign='left';c.font=F(600,20);c.fillStyle='#5f6870';[['Angreifer',X0+8],['Ziele',X0+470],['Linie',X0+600],['Diagonal',X0+720],['Kurz',X0+860],['Eff.',X0+960]].forEach(([t,x])=>c.fillText(t,x,y));y+=10;
+  GK.forEach(([k,Lk],i)=>{const g=zaGS(Lk),e=zaKE(Lk.filter(x=>x.g));if(i%2===0){c.fillStyle='#f2f6fb';c.fillRect(X0,y,W-2*X0,RH)}const cy=y+RH/2;c.fillStyle='#1e2123';c.font=F(700,24);c.fillText((k==='Z'?'2. Ball Z':zaName(a,k)||'?').slice(0,28),X0+8,cy);
+    c.font=F(600,24);c.fillText(String(g.n),X0+470,cy);c.fillText(pct(g.d.l,g.n)+'%',X0+600,cy);c.fillText(pct(g.d.d,g.n)+'%',X0+720,cy);c.fillText(pct(g.d.k,g.n)+'%',X0+860,cy);c.fillStyle=e.eff<0?'#d9443d':'#1e2123';c.fillText(e.eff+'%',X0+960,cy);y+=RH});
+  return y+70}
+const zaFname=(a,ext)=>{const d=new Date(),ds=d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0');return ((a.m.g&&!a.m.q?'Angriff_':'Zuspieler_')+a.name).normalize('NFKD').replace(/[^\w-]+/g,'_').replace(/_+/g,'_').slice(0,60)+'_'+ds+'.'+ext};
 function zaExportAs(k,a){if(k==='txt')return shareTxt(zaText(a));
   if(k==='csv'){const csv='\ufeff'+zaCSV(a);return deliver(csv,zaFname(a,'csv'),'text/csv',()=>copyText(csv))}
   const cv=zaCanvas(a);if(k==='pdf')return deliver(pdfBytes(cv),zaFname(a,'pdf'),'application/pdf',()=>toast('PDF-Export hier nicht möglich'));
-  cv.toBlob(bl=>{if(!bl)return toast('Bild konnte nicht erstellt werden');bl.arrayBuffer().then(ab=>deliver(new Uint8Array(ab),zaFname(a,'png'),'image/png',()=>dlg(`<div class="imgbox"><img src="${cv.toDataURL('image/png')}" alt="Zuspieler-Analyse"></div>`,[{t:'Schließen'}])))},'image/png')}
+  cv.toBlob(bl=>{if(!bl)return toast('Bild konnte nicht erstellt werden');bl.arrayBuffer().then(ab=>deliver(new Uint8Array(ab),zaFname(a,'png'),'image/png',()=>dlg(`<div class="imgbox"><img src="${cv.toDataURL('image/png')}" alt="${esc(zaKind(a))}"></div>`,[{t:'Schließen'}])))},'image/png')}
 function zaExport(a){return `<div class="exbox"><div class="exhd"><b>Exportieren</b></div><div class="exbt"><a class="wa" href="${esc(waHref(zaText(a)))}" target="_blank" rel="noopener noreferrer">WhatsApp</a><button data-a="zaex" data-v="txt">Teilen …</button><button data-a="zaex" data-v="png">Bild</button><button data-a="zaex" data-v="pdf">PDF</button><button data-a="zaex" data-v="csv">CSV</button></div><p class="hint">Export nach aktuellem Filter; CSV enthält alle Einzelaktionen.</p></div>`}
 
 /* Aktionen; Rückgabe true = erledigt */
 function zaLuOk(lu){const z=lu.filter(p=>p.r==='Z').length;if(z!==1){toast('Genau ein Spieler muss Zuspiel sein');return false}
   const nos=lu.map(p=>p.no).filter(Boolean);if(new Set(nos).size!==nos.length){toast('Rückennummer doppelt');return false}return true}
-function zaAction(a,v){const A=zaCur();
+function zaAction(a,v,ev,el){const A=zaCur();
   switch(a){
-  case'zahub':go('za');break;
-  case'zanew':zs={side:'opp',ctx:'match',name:'',teamId:null,lu:zaLu0()};go('zas');break;
-  case'zaopen':if(!ZA.list.some(x=>x.id===v))return true;ZAid=v;ZAtab='rec';ZAq=null;ZAz=null;ZAH=[];ZAsw=false;ZAf={s:'all',t:false};go('zap');break;
+  case'zahub':ZAnp='zsp';go('za');break;
+  case'zahubg':ZAnp='ang';go('za');break;
+  case'zanew':zs={side:'opp',ctx:'match',name:'',teamId:null,lu:zaLu0(),m:{...ZAPRE[ZAnp][2]}};go('zas');break;
+  case'zaopen':if(!ZA.list.some(x=>x.id===v))return true;ZAid=v;ZAtab='rec';ZAq=null;ZAz=null;ZAg=null;ZAcfg=false;ZAp='';ZAall=false;ZAH=[];ZAsw=false;ZAf={s:'all',t:false};go('zap');break;
+  case'zasp':if(ZAPRE[v])zs.m={...ZAPRE[v][2]};break;
+  case'zasm':if(v in zs.m)zs.m[v]=zs.m[v]?0:1;break;
+  case'zapl':ZAp=str(v,3);break;
+  case'zaall':ZAall=v==='1';ZAp='';break;
   case'zadel':{const x=ZA.list.find(z=>z.id===v);if(!x)return true;dlg(`<p><b>Analyse löschen?</b><br>${esc(x.name)}<br><span class="hint">${esc(fmtD(x.ts))}</span></p>`,[{t:'Abbrechen'},{t:'Löschen',p:1,f:()=>{ZA.list=ZA.list.filter(z=>z.id!==x.id);zaSave();render()}}]);return true}
   case'zaside':zs.side=v==='own'?'own':'opp';break;
   case'zactx':zs.ctx=v==='train'?'train':'match';break;
   case'zateam':{if(!v){zs.teamId=null;break}const t=teamById(v);if(!t)return true;zs.teamId=v;if(!zs.name)zs.name=t.name;
     zs.lu.forEach(p=>{const q=t.players.find(x=>String(x.no)===p.no);if(q&&ZAR[q.pos])p.r=q.pos});break}
   case'zastart':{if(!zaLuOk(zs.lu))return true;if(ZA.list.length>=ZAMAX){toast('Max. '+ZAMAX+' Analysen – bitte alte löschen');return true}
-    const x=normZAa({id:uid(),ts:Date.now(),side:zs.side,ctx:zs.ctx,name:zs.name||(zs.side==='opp'?'Gegner':'Eigenes Team'),teamId:zs.teamId,lu:zs.lu,set:1,acts:[]});ZA.list.push(x);zaSave();
-    ZAid=x.id;ZAtab='rec';ZAq=null;ZAH=[];ZAsw=false;ZAf={s:'all',t:false};view='zap';window.scrollTo(0,0);wake();break}
+    const x=normZAa({id:uid(),ts:Date.now(),side:zs.side,ctx:zs.ctx,name:zs.name||(zs.side==='opp'?'Gegner':'Eigenes Team'),teamId:zs.teamId,lu:zs.lu,set:1,m:zs.m,acts:[]});ZA.list.push(x);zaSave();
+    ZAid=x.id;ZAtab='rec';ZAq=null;ZAz=null;ZAg=null;ZAcfg=false;ZAp='';ZAall=false;ZAH=[];ZAsw=false;ZAf={s:'all',t:false};view='zap';window.scrollTo(0,0);wake();break}
   case'zatab':ZAtab=v==='sum'?'sum':'rec';break;
   case'zafs':ZAf.s=v==='all'?'all':String(clampInt(v,1,5,1));break;
   case'zaft':ZAf.t=!ZAf.t;break;
@@ -1362,9 +1571,19 @@ function zaAction(a,v){const A=zaCur();
   case'zaex':if(A&&['txt','png','pdf','csv'].includes(v))zaExportAs(v,A);return true;
   default:{if(!A)return false;
     switch(a){
-    case'zaq':{if(!ZAQL[v]||v==='')return true;if(v==='='){zaSnap(A);A.acts.push({s:A.set,r:zaRot(A),q:'=',n:'',c:'',x:'i',t:A.tight?1:0});ZAq=null;toast('Annahmefehler erfasst');break}ZAq=ZAq===v?null:v;break}
+    case'zaq':{if(!ZAQL[v]||v==='')return true;ZAg=null;if(v==='='){zaSnap(A);A.acts.push({s:A.set,r:zaRot(A),q:'=',n:'',c:'',x:'i',t:A.tight?1:0});ZAq=null;toast('Annahmefehler erfasst');break}ZAq=ZAq===v?null:v;break}
     case'zatap':{const i=clampInt(v,0,5,-1),p=A.lu[i];if(!p||ZAsw)return true;const front=i>=1&&i<=3,c=p.r==='Z'?'Z':front?p.r:'H';
-      zaSnap(A);A.acts.push({s:A.set,r:zaRot(A),q:ZAq||'',n:p.no,c,x:'i',t:A.tight?1:0,...(ZAz&&c!=='Z'?{z:ZAz}:{})});if(A.acts.length>ZAACT)A.acts.shift();ZAq=null;ZAz=null;break}
+      const k=zaForm(A).indexOf(i),o=ZAv==='att'&&k>=0?k%3:null;
+      zaSnap(A);A.acts.push({s:A.set,r:zaRot(A),q:A.m.q?ZAq||'':'',n:p.no,c,x:'i',t:A.tight?1:0,...(ZAz&&c!=='Z'&&A.m.z?{z:ZAz}:{}),...(A.m.k?{k:'h'}:{}),...(o!=null?{o}:{})});if(A.acts.length>ZAACT)A.acts.shift();ZAq=null;ZAz=null;ZAg=A.m.g?A.acts.length-1:null;break}
+    case'zag':{const l=A.acts[A.acts.length-1];if(ZAg==null||!l||!l.c||!ev||!el)return true;const r=el.getBoundingClientRect();if(!r.width||!r.height)return true;
+      const sx=(ev.clientX-r.left)/r.width*100,sy=(ev.clientY-r.top)/r.height*72,cl=v=>Math.max(0,Math.min(100,Math.round(v)));
+      zaSnap(A);l.g=[cl((sx-ZGF.X0)/ZGF.W*100),cl((ZGF.NY-sy)/(ZGF.NY-ZGF.TOP)*100)];ZAg=null;break}
+    case'zagx':ZAg=null;break;
+    case'zagr':{const l=A.acts[A.acts.length-1];if(!A.m.g||!l||!l.c)return true;ZAg=A.acts.length-1;break}
+    case'zak':{const l=A.acts[A.acts.length-1];if(!l||!l.c||!ZAKL[v])return true;zaSnap(A);l.k=v;break}
+    case'zacfg':ZAcfg=!ZAcfg;break;
+    case'zacp':if(ZAPRE[v]){zaSnap(A);A.m={...ZAPRE[v][2]}}if(!A.m.g)ZAg=null;if(!A.m.q)ZAq=null;if(!A.m.z)ZAz=null;break;
+    case'zacm':if(v in A.m){zaSnap(A);A.m[v]=A.m[v]?0:1}if(!A.m.g)ZAg=null;if(!A.m.q)ZAq=null;if(!A.m.z)ZAz=null;break;
     case'zazp':{if(!ZAZL[v])return true;const l=A.acts[A.acts.length-1];if(!ZAq&&l&&l.c&&l.c!=='Z'){zaSnap(A);l.z=l.z===v?'':v}else ZAz=ZAz===v?null:v;break}
     case'zax':{const l=A.acts[A.acts.length-1];if(!l||!l.c||!ZAX[v])return true;zaSnap(A);l.x=v;break}
     case'zaz':{const l=A.acts[A.acts.length-1];if(!l||!l.c||l.c==='Z'||!ZAZL[v])return true;zaSnap(A);l.z=l.z===v?'':v;break}
@@ -1374,7 +1593,7 @@ function zaAction(a,v){const A=zaCur();
     case'zasw':if(ZAsw&&!zaLuOk(A.lu))return true;ZAsw=!ZAsw;break;
     case'zadela':{const i=clampInt(v,0,ZAACT,-1);if(!A.acts[i])return true;zaSnap(A);A.acts.splice(i,1);break}
     case'zafin':{const id=A.id,nm=A.name;dlg(`<p><b>Analyse beenden?</b><br>${esc(nm)} · ${A.acts.length} Eingaben<br><span class="hint">Speichern oder verwerfen?</span></p>`,[{t:'Weiter erfassen'},{t:'Verwerfen',f:()=>discardAsk('Analyse',nm,()=>{ZA.list=ZA.list.filter(z=>z.id!==id);zaSave();ZAH=[];go('za');render();toast('Analyse verworfen')})},{t:'Speichern',p:1,f:()=>{zaSave();ZAH=[];go('za');render();toast('Analyse gespeichert')}}]);return true}
-    case'zaundo':{if(!ZAH.length)return true;try{const o=normZAa(JSON.parse(ZAH.pop()));if(o){const k=ZA.list.findIndex(x=>x.id===A.id);ZA.list[k]=o}}catch(_){}break}
+    case'zaundo':{if(!ZAH.length)return true;ZAg=null;try{const o=normZAa(JSON.parse(ZAH.pop()));if(o){const k=ZA.list.findIndex(x=>x.id===A.id);ZA.list[k]=o}}catch(_){}break}
     default:return false}}}
   zaSave();render();return true}
 function zaChange(el){const d=el.dataset;let lu=null,i=-1,k='';
@@ -1400,7 +1619,10 @@ const IC={
  off:'<svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="2.5"><rect x="9" y="6" width="14" height="20" rx="2" fill="#ffd23f" stroke="none"/><rect x="25" y="10" width="14" height="20" rx="2" fill="#e4002b" stroke="none"/><path d="M10 38c4-6 12-6 16 0M30 40l8-4"/><circle cx="18" cy="34" r="3"/></svg>',
  coach:'<svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="2.5"><rect x="8" y="4" width="32" height="40" rx="3"/><path d="M8 24h32"/><circle cx="18" cy="14" r="3" fill="#fff"/><circle cx="30" cy="34" r="3" fill="#fff"/><path d="M20 16l8 14" stroke-dasharray="3 3"/></svg>'};
 /* ---------- Anleitung (Menüpunkt). REGEL: bei jedem Release mit neuer VERSION diesen Text prüfen und „Neu in dieser Version“ ersetzen. ---------- */
-const HELP_NEW=['Dashboard: laufendes Spiel direkt auf der Karte „Beenden“ → Speichern oder Verwerfen (mit Sicherheitsabfrage), ohne es erst zu öffnen; gespeichertes Spiel per „Schließen“ von der Karte nehmen (bleibt im Verlauf) (3.8.3)',
+const HELP_NEW=['Neu: Angriffsanalyse (Coaching → Angriffsanalyse): vor dem Start wählen, was erfasst wird (Vorlagen Zuspieler, Angriff, Kompakt oder eigene Auswahl). Nach dem Angreifer das Ziel im Gegnerfeld antippen, Schlagart hart/Lob/Blockout. Auswertung mit Shot-Chart, Zonen, Linie/Diagonal/Kurz und Profil je Angreifer, auch über mehrere Analysen eines Teams (3.10.0)',
+ 'Erfassung zeigt nur die gewählten Bausteine, jederzeit über „⚙ Was erfassen“ änderbar; Auswertung zeigt nur Abschnitte mit Daten (3.10.0)',
+ 'Trainingsmappe: Einheiten in Mappen je Mannschaft, Mehrfachauswahl im Katalog, Notizen und Suche (3.9)',
+ 'Dashboard: laufendes Spiel direkt auf der Karte „Beenden“ → Speichern oder Verwerfen (mit Sicherheitsabfrage), ohne es erst zu öffnen; gespeichertes Spiel per „Schließen“ von der Karte nehmen (bleibt im Verlauf) (3.8.3)',
  'Gesamtprüfung (3.8.2): vorzeitig beendete Spiele zeigen „Vorzeitig beendet“ statt eines falschen Siegers; Zuspieler-Analyse nennt den Filter jetzt einheitlich „Crunch Time“ (CT-Button); Zeitplan der Offiziellen passt auch auf schmale Handys; einheitliche Farben in Grafiken und Exporten; CSV-Export gegen Formel-Einschleusung in Excel geschützt',
  'Info: Offenlegung nach Mediengesetz und Hinweis zum Hosting (GitHub Pages) ergänzt; Quellenangaben vervollständigt (3.8.2)',
  'Regelkunde: Annahme-Aufstellung nach FIVB-Richtlinie 2025 (Positionen bis zum Aufwurf, danach Bewegung frei) und neue Auslegung der Doppelberührung präzisiert (3.8.1)',
@@ -1436,12 +1658,18 @@ const HELP=[
  ['Kader',`<ul><li>Mehrere Teams mit Nr., Name und Position. Namen lassen sich jederzeit nachtragen, sie werden in Setup und laufendes Spiel übernommen.</li>
   <li><b>Export</b> als JSON (zum Teilen/Übertragen) oder CSV. <b>Import</b> aus Datei oder eingefügtem Text, mit Vorschau: als neues Team oder in ein bestehendes Team (Abgleich nach Nr.).</li>
   <li>volleynet.at: Teamseite im Browser öffnen, alles markieren und kopieren, in „Kader importieren“ einfügen.</li></ul>`],
- ['Zuspieler-Analyse',`<ul><li>Coaching → Zuspieler-Analyse. Für den Gegner- oder den eigenen Zuspieler, im Match oder Training. Spieler aus dem Kader je Position wählbar (Funktion nur Vorbelegung).</li>
+ ['Zuspieler- und Angriffsanalyse',`<ul><li>Coaching → Zuspieler-Analyse oder Angriffsanalyse (gemeinsame Liste). Für Gegner oder eigenes Team, im Match oder Training. Spieler aus dem Kader je Position wählbar (Funktion nur Vorbelegung).</li>
+  <li><b>Was erfassen?</b> Vor dem Start Vorlage wählen: Zuspieler (Annahme, Zuspiel, Ergebnis), Angriff (Ziel, Schlagart, Ergebnis) oder Kompakt (nur Ergebnis); einzelne Bausteine per Häkchen. Der Angreifer wird immer erfasst. Während der Analyse über „⚙ Was erfassen“ änderbar.</li>
+  <li><b>Angriffsziel:</b> nach dem Angreifer erscheint das Gegnerfeld, Stelle antippen (blasse Punkte = frühere Ziele dieses Angreifers). Schlagart ist auf „Hart“ vorbelegt.</li>
   <li>Von oben nach unten: <b>Annahme</b> (# + − = Abw.), optional <b>Zuspiel</b> (# + − =), dann <b>Angreifer</b> im Feld antippen = gespeichert. Danach optional das Ergebnis. Ohne offene Annahme korrigiert die Zuspiel-Zeile den letzten Angriff.</li>
   <li>Rotation mit ↻, „Satz“ = nächster Satz, „CT“ = Crunch Time (ab 20, Tiebreak ab 10) manuell markieren. Wechsel über „Wechsel / Aufstellung“.</li><li>Fertig: <b>Beenden</b> unten → Speichern oder Verwerfen. Bis dahin wird automatisch zwischengespeichert.</li>
-  <li>Auswertung: Verteilung gesamt, je Rotation und Annahmequalität, Zuspielqualität, Angreifer mit Effizienz. Export wie bei der Statistik. Ausführliche Hilfe direkt in der Analyse.</li></ul>`],
+  <li>Auswertung: Angriffsziele (Shot-Chart, Zonen, Linie/Diagonal/Kurz, Schlagart, je Angreifer; mit Kader-Team auch über alle Analysen des Teams), Verteilung gesamt und je Rotation, Annahme- und Zuspielqualität, Angreifer mit Effizienz. Es erscheint nur, was erfasst wurde. Export wie bei der Statistik. Ausführliche Hilfe direkt in der Analyse.</li></ul>`],
  ['Taktikboard und Training',`<ul><li><b>Taktikboard</b>: 3 gg 3, 4 gg 4, 6 gg 6. Spieler und Ball ziehen, Laufwege zeichnen. 5:1-Annahme (Dreierriegel Z1–Z6), 4 Abwehrvarianten, Spielsysteme.</li>
-  <li><b>Trainingsplanung</b>: Zielgruppe (Alter, Niveau) wählen, Übungen aus der Bibliothek suchen und filtern, Einheit mit Phasen und Minuten zusammenstellen, als Vorlage duplizieren, eigene Übungen mit Skizze, per WhatsApp teilen.</li></ul>`],
+  <li><b>Trainingsplanung</b>: Zielgruppe (Alter, Niveau) wählen. Im <b>Übungskatalog</b> Übungen suchen, filtern und mit ✓ mehrere auswählen, dann „Neue Einheit“ oder „Zu Einheit …“. Die Phase (Aufwärmen, Hauptteil, Spielform, Abschluss) wird aus der Kategorie zugeordnet und lässt sich mit ↑↓ verschieben.</li>
+  <li><b>Trainingsmappe</b>: Einheiten liegen in Mappen, standardmäßig eine pro Mannschaft (änderbar je Einheit, Mappe umbenennen in der Übersicht). Name wird aus Wochentag, Datum und Mannschaft vorgeschlagen („↻ Name“). Suche durchsucht Titel, Notizen und Übungen.</li>
+  <li><b>Einheit</b>: Minuten je Übung, Warnung wenn die Summe die geplante Dauer überschreitet, Notizen (z. B. Rückblick nach dem Training), „+ Mehrere Übungen aus dem Katalog“, <b>PDF zum Drucken</b> (A4 mit Ablauf und Notizlinien), Teilen per WhatsApp.</li>
+  <li><b>Vorlage</b>: „Aus Vorlage oder früherem Training“ bzw. „Als Vorlage duplizieren“ kopiert eine Einheit mit heutigem Datum; danach anpassen und Übungen ergänzen.</li>
+  <li><b>Eigene Übungen</b> mit Skizze anlegen, als Datei exportieren und auf anderen Geräten importieren (gleiche Übung wird aktualisiert).</li></ul>`],
  ['Regelkunde und Offizielle',`<ul><li><b>Regelkunde</b>: Reiter Halle (FIVB 2025–2028, NÖVV), Beach (FIVB 2025–2028, ÖVV) und Änderungen (neue Saison). Neuerungen sind markiert. Suchfeld oben durchsucht alle Reiter: mehrere Wörter = alle müssen vorkommen, Umlaute egal; durchsucht auch die Aufgaben der Offiziellen. Verbindlich ist das Original.</li>
   <li><b>Offizielle</b>: Zeitplan vor dem Spiel ab Anpfiffzeit, nächster Schritt hervorgehoben. Aufgaben von 1./2. SR, Schreiber, Linienrichter, Coach und Team.</li></ul>`],
  ['Daten, Backup und App installieren',`<ul><li>Alle Daten bleiben auf dem Gerät (kein Konto, kein Server). Geteilt wird nur, was du selbst exportierst.</li>
@@ -1455,7 +1683,7 @@ function viewHome(){let h='';
   if(M)h+=`<div class="resume"><div><b>${M.done?'Letztes Spiel':'Laufendes Spiel'}</b><br><span class="hint">${esc(M.names[0])} – ${esc(M.names[1])} · ${esc(KL[M.kind]||'')}</span></div><div class="rsb"><button data-a="resume" ${M.done?'':'style="background:var(--acc);color:var(--acc-ink)"'}>${M.done?'Ansehen':'Fortsetzen'}</button>${M.done&&isSaved(M)?'<button data-a="hclose" aria-label="Karte schließen (Spiel ist im Verlauf)">Schließen</button>':'<button data-a="hfin">Beenden</button>'}</div></div>`;
   h+=`<div class="dash">
   <button class="tile t1" data-a="go">${IC.both}<b>Neues Spiel</b>Scoren, Statistik oder beides</button>
-  <button class="tile t2" data-a="coachhub">${IC.coach}<b>Coaching</b>Taktikboard, Trainingsplanung, Zuspieler-Analyse</button>
+  <button class="tile t2" data-a="coachhub">${IC.coach}<b>Coaching</b>Taktikboard, Trainingsplanung, Zuspieler- und Angriffsanalyse</button>
   <button class="tile t4" data-a="rules">${IC.rules}<b>Regelkunde</b>Halle, Beach, Änderungen</button>
   <button class="tile t5" data-a="off">${IC.off}<b>Offizielle</b>Aufgaben, Zeitplan vor dem Spiel</button>
 </div>
@@ -1478,10 +1706,10 @@ function viewSetupVB(){const k=sv.kind;
   return h+`<button class="cta" data-a="startvb">Spiel starten</button>`}
 
 /* ---------- Navigation: jede Ansicht hat genau einen Elternknoten (Header-Zurück = Android-Zurück) ---------- */
-const parentOf=v=>({svb:'home',play:'home',hist:'home',old:'hist',teams:teamsFrom,team:'teams',timp:TIMPfrom,coachhub:'home',coach:'coachhub',tp:'coachhub',tplib:TPK?'tpu':'tp',tpu:'tp',tpex:exFrom==='tpex'?'tp':exFrom,rules:'home',off:'home',info:'home',help:'home',za:'coachhub',zas:'za',zap:'za'})[v]||'home';
-const TITLE={info:'Info & Backup',help:'Anleitung',svb:'Neues Spiel',hist:'Verlauf',old:'Gespeichertes Spiel',teams:'Kader',team:'Team bearbeiten',timp:'Kader importieren',coachhub:'Coaching',coach:'Taktikboard',tp:'Training',tplib:'Übungen',tpu:'Einheit',tpex:'Eigene Übung',rules:'Regelkunde',off:'Offizielle',za:'Zuspieler',zas:'Neue Analyse',zap:'Zuspieler'};
+const parentOf=v=>({svb:'home',play:'home',hist:'home',old:'hist',teams:teamsFrom,team:'teams',timp:TIMPfrom,coachhub:'home',coach:'coachhub',tp:'coachhub',tplib:TPK||SELU?'tpu':'tp',tpu:'tp',tpex:exFrom==='tpex'?'tp':exFrom,rules:'home',off:'home',info:'home',help:'home',za:'coachhub',zas:'za',zap:'za'})[v]||'home';
+const TITLE={info:'Info & Backup',help:'Anleitung',svb:'Neues Spiel',hist:'Verlauf',old:'Gespeichertes Spiel',teams:'Kader',team:'Team bearbeiten',timp:'Kader importieren',coachhub:'Coaching',coach:'Taktikboard',tp:'Training',tplib:'Übungen',tpu:'Einheit',tpex:'Eigene Übung',rules:'Regelkunde',off:'Offizielle',za:'Analysen',zas:'Neue Analyse',zap:'Analyse'};
 const BACKL={home:'Dashboard',team:'Team',tp:'Training',tplib:'Übungen',tpu:'Einheit',svb:'Spiel',hist:'Verlauf',teams:'Kader',coachhub:'Coaching',za:'Analysen'};
-function goBack(){const up=parentOf(view);if(view==='old')RO=null;if(view==='tplib'){if(TPK)TU=TPK.u;TPK=null}if(view==='tpex')TX=null;if(view==='tp'){profEdit=false;profDraft=null}if(view==='teams')teamsFrom='home';if(view==='zap')ZAsw=false;if(view==='timp')TIMP=null;go(up)}
+function goBack(){const up=parentOf(view);if(view==='old')RO=null;if(view==='tplib'){if(TPK)TU=TPK.u;TPK=null;if(SELU)TU=SELU;SELU=null;SEL=[]}if(view==='tp')TPL=false;if(view==='tpex')TX=null;if(view==='tp'){profEdit=false;profDraft=null}if(view==='teams')teamsFrom='home';if(view==='zap')ZAsw=false;if(view==='timp')TIMP=null;go(up)}
 function header(){const home=view==='home',up=parentOf(view);
   document.getElementById('ttl').innerHTML=home?'Volleyball Coaching':`<small>Volleyball Coaching</small>${esc(view==='play'&&M?KL[M.kind]||'Spiel':TITLE[view]||'')}`;
   document.getElementById('backBtn').hidden=home;document.getElementById('backLbl').textContent=BACKL[up]||'Zurück';
@@ -1503,16 +1731,21 @@ function render(){let h='';
   if(hit){const el=document.getElementById(hit);if(el){el.classList.remove('hit');void el.offsetWidth;el.classList.add('hit')}hit=null}
   bar.hidden=view!=='play'&&view!=='zap';
   if(view==='zap')bar.innerHTML=`<button data-a="zaundo" ${ZAH.length?'':'disabled'}>↶ Rückgängig</button><button data-a="zafin">Beenden</button><button data-a="zatab" data-v="${ZAtab==='rec'?'sum':'rec'}">${ZAtab==='rec'?'Auswertung':'Erfassen'}</button>`;
+  selBar();
   if(view==='play')bar.innerHTML=`<button data-a="undo" ${H.length?'':'disabled'}>↶ Rückgängig</button><button data-a="fin">${M&&isSaved(M)?'✓ Gespeichert':'Beenden'}</button><button data-a="new">Neues Spiel</button>`;
   clearInterval(offTimer);if(view==='off'&&otab==='zeit')offTimer=setInterval(()=>{const a=document.activeElement;if(view==='off'&&otab==='zeit'&&!(a&&a.id==='offT')){const y=window.scrollY;render();window.scrollTo(0,y)}},30000);
   save()}
 const go=v=>{view=v;window.scrollTo(0,0)};
+/* Auswahlleiste im Übungskatalog (Mehrfachauswahl) */
+function selBar(){if(view!=='tplib'||TPK||!SEL.length){if(view==='tplib')bar.hidden=true;return}
+  const su=SELU&&unitById(SELU),min=SEL.reduce((a,id)=>{const e=exById(id);return a+(e?e.d:0)},0);bar.hidden=false;
+  bar.innerHTML=`<button data-a="tpselx" style="flex:0 0 52px" aria-label="Auswahl aufheben">✕</button>${su?'':'<button data-a="tpto">Zu Einheit …</button>'}<button data-a="tpmk" style="background:var(--acc);color:var(--acc-ink)">${su?'Hinzufügen':'Neue Einheit'}<small style="display:block;font-weight:500;font-size:12px">${SEL.length} Übung${SEL.length===1?'':'en'} · ${min} min</small></button>`}
 
 /* ---------- Events ---------- */
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const a=b.dataset.a,v=b.dataset.v,t=+b.dataset.t;
   if(view==='old'&&!['back','home','hist','fil','srt','ex'].includes(a))return;
   if((a.startsWith('tp')&&a!=='tpadd'&&a!=='tpdel')||a.startsWith('tx')){if(tpAction(a,v,b))return}
-  if(a.startsWith('za')){zaAction(a,v);return}
+  if(a.startsWith('za')){zaAction(a,v,e,b);return}
   switch(a){
   case'home':RO=null;teamsFrom='home';go('home');break;
   case'back':goBack();break;
