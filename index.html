@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-title" content="Volleyball Coaching">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>Volleyball Coaching</title>
-<meta name="claude:search" content="Volleyball-App für Trainer: Punkte zählen, Spielerstatistik je Satz erfassen, Regelkunde, Aufgaben der Offiziellen mit Zeitplan vor dem Spiel und ein Taktikboard mit Standardsituationen. Startet mit einem Dashboard aus großen Kacheln in Anthrazit, Cyan und Koralle. Auch Scoreboard, Scouting-Bogen, Schiedsrichter-Checkliste, Zuspieler-Analyse (Scouting der Zuspielverteilung), Angriffsanalyse mit Shot-Chart (Angriffsziele je Angreifer).">
+<meta name="claude:search" content="Volleyball-App für Trainer: Punkte zählen, Spielerstatistik je Satz erfassen, Regelkunde, Aufgaben der Offiziellen mit Zeitplan vor dem Spiel und ein Taktikboard mit Standardsituationen. Startet mit einem Dashboard aus großen Kacheln in Anthrazit, Cyan und Koralle. Auch Scoreboard, Scouting-Bogen, Schiedsrichter-Checkliste, Zuspieler-Analyse (Scouting der Zuspielverteilung), Angriffsanalyse mit Shot-Chart (Angriffsziele je Angreifer), Tutorials zum Mittippen.">
 <style>
 /* VOICE: sachlich, schnell, am Spielfeldrand mit einer Hand bedienbar
    IDEA: Anzeigetafel + Trainermappe in der Halle – Dashboard aus Kacheln, darunter Werkzeuge
@@ -291,6 +291,14 @@ body.cmp .top{min-height:46px;padding:4px 12px}body.cmp .top h1{font-size:15px}b
 .zsum .zplh{font-size:11px}.zsum .zplh,.zsum .zplr{grid-template-columns:minmax(0,1fr) 54px 46px 46px 50px}.zsum .zplr{padding:5px 0}.zsum .zplr>span:first-child b{font-size:14px}.zsum .zplr>span:first-child small{font-size:11px}.zsum .zplr .num{font-size:15px}.zsum .zplr .num small{font-size:10px}
 .zsum .opp{padding:10px;font-size:14px}.zsum .hint{font-size:12px}
 @media (max-width:380px){.zsum .zmr{grid-template-columns:50px repeat(5,minmax(0,1fr))}.zsum .zmr.z4,.zsum .zmr.z3{grid-template-columns:70px repeat(4,minmax(0,1fr))}.zsum .zmr.z3{grid-template-columns:70px repeat(3,minmax(0,1fr)) 46px}}
+/* Tutorials (3.12.0) */
+.tprog{height:4px;border-radius:2px;background:var(--line);margin-top:8px;overflow:hidden}.tprog i{display:block;height:100%;background:var(--acc)}
+.ttx{margin-top:10px}.ttx small{font-size:11px;color:var(--mut)}.ttx h2{font-size:17px;margin:2px 0 4px}.ttx p{margin:0;font-size:14px;line-height:1.5}
+.tdemo{position:relative;margin-top:14px;padding:16px 8px 10px;border:2px dashed var(--line);border-radius:14px}.tlb{position:absolute;top:-9px;left:12px;background:var(--bg);padding:0 6px;font-size:11px;font-weight:600;color:var(--mut)}
+.tdemo .sec:first-child{margin-top:0}.tdemo .mxh,.tdemo .evh{position:static;box-shadow:none}.tdemo button:not(.tgt),.tdemo a,.tdemo select{cursor:default}.tdemo input:disabled,.tdemo select:disabled{opacity:1}
+.tdemo .tmk{outline:3px solid #ff9800;outline-offset:1px;border-radius:8px}.tdemo .tgt{outline:3px solid #ff9800;outline-offset:1px;animation:tgt 1.2s ease-in-out infinite}.tdemo .tdot{fill:rgba(255,152,0,.25);stroke:#ff9800;stroke-width:1.2}
+@keyframes tgt{50%{outline-offset:4px;outline-color:#ffc266}}
+.tdemo .setsel{flex-wrap:wrap}.foot .fw{grid-column:1/-1}.tutl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}.tutl button{font-size:13px;padding:6px 8px;line-height:1.2}.tutl button:only-child{grid-column:1/-1}
 </style>
 <header class="top"><button id="backBtn" data-a="back" hidden aria-label="Zurück"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg><span id="backLbl">Zurück</span></button><h1 id="ttl">Volleyball Coaching</h1><button id="homeBtn" data-a="home" hidden aria-label="Dashboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></button></header>
 <main class="wrap" id="app"></main>
@@ -300,7 +308,7 @@ body.cmp .top{min-height:46px;padding:4px 12px}body.cmp .top h1{font-size:15px}b
 
 <script>
 {
-const VERSION='3.11.2 · Dez 2026';
+const VERSION='3.12.0 · Dez 2026';
 const app=document.getElementById('app'),bar=document.getElementById('bar');
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
@@ -474,10 +482,10 @@ function shareTxt(txt){if(NATIVE){try{Android.shareText(txt);return}catch(_){}}t
 const waHref=txt=>'https://wa.me/?text='+encodeURIComponent(txt);
 
 function viewVB(){const m=M;if(m.ss==null)m.ss=Math.min(m.sets.length,vbMaxSets(m)-1);
-  if(m.kind==='score')return vbScore(m);
+  if(m.kind==='score')return vbScore(m)+'<div class="tutl"><button data-a="tut" data-v="score">Tutorial</button></div>';
   /* Eine Navigationszeile statt Umschalter + Tabs (spart Höhe): Spielstand | Erfassen | Auswertung */
   const nb=(v,l,on)=>`<button class="${on?'on':''}" data-a="vt" data-v="${v}" aria-pressed="${on}">${l}</button>`,st=m.kind==='stat'||vt==='stat';
-  const nav=`<div class="pnav${m.kind==='stat'?'':' n3'}">${m.kind==='stat'?'':nb('score','Spielstand',!st)}${nb('rec','Erfassen',st&&tab==='rec')}${nb('sum','Auswertung',st&&tab==='sum')}</div>`;
+  const nav=`<div class="pnav${m.kind==='stat'?'':' n3'}">${m.kind==='stat'?'':nb('score','Spielstand',!st)}${nb('rec','Erfassen',st&&tab==='rec')}${nb('sum','Auswertung',st&&tab==='sum')}<button data-a="tut" data-v="${st?'stat':'score'}">Tutorial</button></div>`;
   if(m.kind==='stat')return nav+vbStat(m);
   return nav+(vt==='score'?vbScore(m):vbStat(m))}
 function addForm(){return `<div class="row" style="margin-top:12px"><input id="sno" style="flex:0 0 76px" type="number" inputmode="numeric" placeholder="Nr." min="0" max="99"><input id="snm" placeholder="Name (optional)" maxlength="20"><button data-a="sadd" style="flex:0 0 auto">+ Spieler</button></div>`}
@@ -1493,6 +1501,7 @@ function zaLive(a){const r=zaRot(a),L=a.acts.filter(x=>x.c&&x.r===r),d=zaDist(L)
 /* Ansichten */
 function viewZA(){const L=[...ZA.list].sort((p,q)=>q.ts-p.ts);
   return `<button class="cta" style="margin-top:16px" data-a="zanew">+ Neue Analyse</button>
+  <div class="tutl"><button data-a="tut" data-v="zsp">Tutorial Zuspiel-Analyse</button><button data-a="tut" data-v="ang">Tutorial Angriffsanalyse</button></div>
   <div class="sec"><h2>Gespeicherte Analysen (${L.length}/${ZAMAX})</h2>${L.map(a=>`<div class="hrow"><button class="hopen" data-a="zaopen" data-v="${esc(a.id)}"><b>${esc(a.name)}</b><span>${esc(zaKind(a))} · ${a.side==='own'?'Eigenes Team':'Gegner'} · ${a.ctx==='train'?'Training':'Match'} · ${a.acts.filter(x=>x.c).length} Angriffe</span><small>${esc(fmtD(a.ts))}</small></button><button class="hdel" data-a="zadel" data-v="${esc(a.id)}" aria-label="Analyse löschen">×</button></div>`).join('')||'<p class="hint">Noch keine Analyse.</p>'}</div>
   <p class="hint" style="margin-top:16px">Zuspieler-Analyse: Methode „Setter Distribution“ wie in Data Volley/VolleyStation, vereinfacht für eine Person – wen bevorzugt der Zuspieler je Rotation und Annahme? Angriffsanalyse: wohin und wie schlägt jeder Angreifer (Shot-Chart, Linie/Diagonal/Kurz). Vor dem Start wählst du, was erfasst wird. Gegner nur mit Rückennummern, alles bleibt auf diesem Gerät.</p>`}
 /* Spielerfeld je Position: mit Kader-Team Auswahl aus dem Kader, sonst Rückennummer frei */
@@ -1510,7 +1519,7 @@ function viewZAS(){
   <div class="sec"><h2>Startaufstellung (Netz oben)</h2>${zaLuEd(zs.lu,'zs',zs.teamId&&teamById(zs.teamId))}<p class="hint">${zs.teamId&&teamById(zs.teamId)?'Spieler aus dem Kader je Position. Die Funktion wird aus dem Kader vorbelegt und ist darunter frei änderbar, falls jemand heute eine andere Position spielt. Bereits gesetzte Spieler tauschen die Position.':'Rückennummer und Funktion je Position.'} Genau ein Spieler muss Zuspiel sein. Libero nicht eintragen: Er greift nicht an.</p></div>
   <button class="cta" data-a="zastart">Analyse starten</button>`}
 function viewZAP(){const a=zaCur();if(!a){view='za';return viewZA()}
-  let h=`<div class="pnav"><button class="${ZAtab==='rec'?'on':''}" data-a="zatab" data-v="rec" aria-pressed="${ZAtab==='rec'}">Erfassen</button><button class="${ZAtab==='sum'?'on':''}" data-a="zatab" data-v="sum" aria-pressed="${ZAtab==='sum'}">Auswertung</button></div>`;
+  let h=`<div class="pnav"><button class="${ZAtab==='rec'?'on':''}" data-a="zatab" data-v="rec" aria-pressed="${ZAtab==='rec'}">Erfassen</button><button class="${ZAtab==='sum'?'on':''}" data-a="zatab" data-v="sum" aria-pressed="${ZAtab==='sum'}">Auswertung</button><button data-a="tut" data-v="${tutZk(a)}">Tutorial</button></div>`;
   return h+(ZAtab==='rec'?zaRec(a):`<div class="zsum">${zaSum(a)}</div>`)}
 /* Zielauswahl nach dem Angreifer: Gegnerfeld (Netz unten), frühere Ziele dieses Angreifers blass */
 function zaTgt(a,last){const nm=last.c==='Z'?'2. Ball Z':zaName(a,last.n)||ZACL[last.c],ox=[17,50,83][zaO(last)];
@@ -1705,8 +1714,150 @@ const IC={
  rules:'<svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="2.5"><path d="M8 8h14a4 4 0 0 1 4 4v30a4 4 0 0 0-4-4H8zM40 8H26v34a4 4 0 0 1 4-4h10z"/></svg>',
  off:'<svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="2.5"><rect x="9" y="6" width="14" height="20" rx="2" fill="#ffd23f" stroke="none"/><rect x="25" y="10" width="14" height="20" rx="2" fill="#e4002b" stroke="none"/><path d="M10 38c4-6 12-6 16 0M30 40l8-4"/><circle cx="18" cy="34" r="3"/></svg>',
  coach:'<svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="2.5"><rect x="8" y="4" width="32" height="40" rx="3"/><path d="M8 24h32"/><circle cx="18" cy="14" r="3" fill="#fff"/><circle cx="30" cy="34" r="3" fill="#fff"/><path d="M20 16l8 14" stroke-dasharray="3 3"/></svg>'};
+/* ---------- Tutorials: Schritt für Schritt je Sektion (Spielstand, Statistik, Zuspieler-, Angriffsanalyse) ----------
+   Die Beispiele kommen aus den echten Ansichten (viewSetupVB, vbStat, zaRec …) mit Demodaten und ändern sich daher mit der App mit.
+   tutWith tauscht den App-Zustand nur während des Zeichnens aus; eigene Spiele und Analysen werden nie verändert oder gespeichert.
+   Schritt: c Kapitel, t Titel, x Text (HTML), s Zustand, show Ausschnitte (CSS-Selektor oder „§Abschnittstitel“),
+   tap = Feld, das der Nutzer antippt (führt weiter), mark = nur hervorgehoben, cut = max. Spielerzeilen, dot = Zielpunkt im Gegnerfeld */
+function tutWith(s,f){const o=[M,vt,tab,fil,srt,KM,RM,EXS,TEAMS,ZA,ZAid,ZAtab,ZAq,ZAz,ZAg,ZAv,ZAp,ZAall,ZAf,ZAsw,ZAcfg,zs],sv0={...sv};
+  try{M=s.M||null;vt=s.vt||'stat';tab=s.tab||'rec';fil=s.fil||'all';srt=s.srt||'no';KM=!!s.KM;RM=!!s.RM;EXS='all';TEAMS=[];
+    ZA={list:s.a?[s.a]:[]};ZAid=s.a?s.a.id:null;ZAtab=s.tab||'rec';ZAq=s.q||null;ZAz=s.z||null;ZAg=s.g?s.a.acts.length-1:null;ZAv='att';ZAp=s.p||'';ZAall=false;ZAf={s:'all',t:false};ZAsw=false;ZAcfg=false;if(s.zs)zs=s.zs;if(s.sv)Object.assign(sv,s.sv);
+    return f()}
+  finally{[M,vt,tab,fil,srt,KM,RM,EXS,TEAMS,ZA,ZAid,ZAtab,ZAq,ZAz,ZAg,ZAv,ZAp,ZAall,ZAf,ZAsw,ZAcfg,zs]=o;Object.assign(sv,sv0)}}
+
+/* Demodaten Spiel: erfundene Spielerinnen; i = Anzahl der im Tutorial schon getippten Eingaben */
+const TUTP=[[5,'Lea','Z'],[7,'Anna','A'],[11,'Mia','M'],[9,'Sara','D'],[12,'Eva','A'],[3,'Nina','M'],[1,'Pia','L'],[14,'Jana','A']].map(([no,name,pos])=>({no,name,pos}));
+const tutSt=(ang,blk,srv,ann,son)=>({ang,blk,srv,ann,son});
+function tutM(i,o){const m={sport:'vb',kind:'both',stw:3,pts:25,dec:15,names:['Heim','Gast'],sets:[[25,21]],cur:[12,10],done:false,players:TUTP.map(p=>({...p})),lu:{0:{s:[0,1,2,3,4,5],o:[]}},ss:1,teamId:null,mlabel:'Best of 5 · 3 Gewinns. · 25/15',
+  st:{0:{0:tutSt([1,0,0],[1,0],[2,1],[0,0,0],[0,0]),1:tutSt([6,2,3],[1,0],[1,1],[4,1,2],[0,0]),2:tutSt([4,1,1],[2,1],[0,1],[0,0,0],[0,0]),3:tutSt([3,2,2],[1,0],[1,0],[0,0,0],[0,1]),4:tutSt([3,3,2],[0,0],[1,1],[5,2,1],[0,0]),5:tutSt([2,0,1],[1,0],[0,0],[0,0,0],[0,0]),6:tutSt([0,0,0],[0,0],[0,0],[7,1,2],[1,0])},
+    1:{0:tutSt([0,0,0],[0,0],[1,0],[0,0,0],[0,0]),1:tutSt([3,1,1],[0,0],[0,0],[2,1,1],[0,0]),2:tutSt([2,0,0],[1,0],[0,0],[0,0,0],[0,0]),3:tutSt([1,1,1],[0,0],[1,0],[0,0,0],[0,0]),4:tutSt([1,0,1],[0,0],[0,0],[2,0,1],[0,0]),6:tutSt([0,0,0],[0,0],[0,0],[3,0,1],[0,0])}},
+  op:{0:{ap:12,ef:5,fa:2,fs:2},1:{ap:6,ef:2,fa:1,fs:1}}};
+  if(i>=1){m.st[1][1].ang[0]++;m.cur[0]++}if(i>=2)m.st[1][6].ann[2]++;if(i>=3){m.st[1][0].srv[1]++;m.cur[1]++}if(i>=4){m.op[1].ap++;m.cur[1]++}if(i>=5){m.st[1][1].ang[0]--;m.cur[0]--}
+  return Object.assign(m,o)}
+const tutCr=()=>({cur:[21,19],cr:{0:{1:tutSt([2,1,0],[0,0],[0,0],[1,0,0],[0,0]),2:tutSt([1,0,0],[1,0],[0,0],[0,0,0],[0,0])}},opc:{0:{ap:1,ef:1,fa:1,fs:0}}});
+const tutScore=o=>({M:tutM(0,{kind:'score',players:[],sets:[],...o}),vt:'score'});
+
+/* Demodaten Analyse: 5:1-Aufstellung, je Rotation dieselben Angriffsmuster; bei schlechter Annahme fast nur Außen */
+const TUTL=[['5','Z'],['7','A'],['11','M'],['9','D'],['12','A'],['3','M']];
+const tutLu=r=>Array.from({length:6},(_,i)=>{const[no,rr]=TUTL[(i-(r-1)+6)%6];return{no,r:rr}});
+const TUTA=(()=>{const L=[],ZK={'#':'##+','+':'+#+','-':'-+-',T:'+-+'},SEQ='#+-+#T+-#+'.split(''),CS={'#':'MDMAZ','+':'AMDAH','-':'AAHA',T:'ADA'},XS='kkikeikkik',cnt={};
+  /* Ziele je Kategorie: Außen meist diagonal, Diagonalangreifer meist Linie, Mitte kurz/zentral, Hinterfeld lang */
+  const GS={A:[[80,78],[72,88],[16,86],[84,64],[66,72],[34,20]],D:[[86,84],[80,72],[24,80],[88,60],[60,18]],M:[[34,58],[68,62],[50,48],[24,70]],H:[[48,86],[22,82],[80,80]],Z:[[60,14],[40,20]]};
+  for(let r=1;r<=6;r++){const lu=tutLu(r);SEQ.forEach((q,j)=>{const n=cnt[q]=(cnt[q]||0)+1;let c=CS[q][n%CS[q].length];const fr=k=>[1,2,3].find(i=>lu[i].r===k);
+    if((c==='D'||c==='Z')&&fr(c)==null)c='A';let i=c==='H'?[0,4,5].find(k=>lu[k].r==='A'):fr(c);if(i==null){c='A';i=fr('A')}
+    const g=GS[c][(L.length+n)%GS[c].length],w=((L.length*7)%11)-5,o=c==='A'?0:c==='M'||c==='H'?1:2;
+    L.push({s:r<5?1:2,r,q,n:lu[i].no,c,x:q==='-'&&j%2?'e':XS[(L.length+r)%10],z:c==='Z'?'':ZK[q][n%3],t:j>7?1:0,g:[clampInt(g[0]+w,0,100,50),clampInt(g[1]+((L.length*5)%9)-4,0,100,50)],k:g[1]<30?'l':L.length%9===4?'b':'h',o})})}
+  return L})();
+function tutZ(kind,r,extra,all){const m={...ZAPRE[kind][2]};return{id:'tut',ts:0,side:'opp',ctx:'match',name:'Beispiel',teamId:null,lu:tutLu(r),set:1,tight:false,m,acts:[...(all?TUTA:TUTA.slice(0,8)),...(extra||[])].map(x=>{x={...x};if(!m.g){delete x.g;delete x.o}if(!m.k)delete x.k;if(!m.q)x.q='';if(!m.z)x.z='';return x})}}
+const tutX=(o,x)=>[{s:1,r:1,q:'',n:'7',c:'A',x:'i',z:'',t:0,o:0,...o,...x}];
+const tutZs=k=>({side:'opp',ctx:'match',name:'',teamId:null,lu:tutLu(1),m:{...ZAPRE[k][2]}});
+const TUTZ={q:'+',z:'#'},TUTG={g:[80,78],k:'h'},tutAng=()=>zaKE(TUTA.filter(x=>x.n==='7'));
+
+const V='Vorbereiten',E='Erfassen',W='Auswerten',B='Abschluss';
+const TUT={
+ score:{t:'Spielstand',d:'Punkte zählen, Sätze, Korrigieren, Speichern',tile:'t1',steps:[
+  {c:V,t:'Neues Spiel anlegen',x:'Dashboard → <b>Neues Spiel</b>. Unter „Was erfassen?“ wählst du <b>Nur Scoren</b>, wenn du keine Spielerstatistik brauchst.',s:()=>({sv:{kind:'score'}}),show:['§Was erfassen?'],mark:'[data-v=score]'},
+  {c:V,t:'Spielmodus wählen',x:'Der Modus setzt Gewinnsätze und Punkte. Du kannst die Werte darunter ändern, z. B. für ein Trainingsspiel bis 15. Ein Satz endet immer erst mit 2 Punkten Vorsprung.',s:()=>({sv:{kind:'score',mode:'bo5',stw:3,pts:25,dec:15}}),show:['§Spielmodus','§Bis zu welchem'],mark:'.chip.on'},
+  {c:E,t:'Punkt zählen',x:'Tippe auf die große Zahl des Teams, das den Punkt macht. <b>Probier es bei „Heim“.</b>',s:()=>tutScore(),show:['.meta','.board'],tap:'.team.A .big'},
+  {c:E,t:'Punkt zurücknehmen',x:'Es steht 13:10. Vertippt? <b>−1</b> zieht beim jeweiligen Team einen Punkt ab, <b>↶ Rückgängig</b> in der unteren Leiste nimmt die letzte Eingabe zurück. <b>Tippe auf −1.</b>',s:()=>tutScore({cur:[13,10]}),show:['.meta','.board'],tap:'.team.A [data-a=vbm]'},
+  {c:E,t:'Satzwechsel',x:'Den Satzgewinn erkennt die App selbst: Sie meldet ihn, beginnt den nächsten Satz bei 0:0 und zeigt die gespielten Sätze unter dem Stand. Die Punkte im Teamfeld stehen für gewonnene Sätze. Satzball wird kurz eingeblendet.',s:()=>tutScore({sets:[[25,21]],cur:[0,0]}),show:['.meta','.board','.hist'],mark:'.hist'},
+  {c:B,t:'Beenden und speichern',x:'Nach dem letzten Satz oder über <b>Beenden</b> in der unteren Leiste (auch vorzeitig) wählst du <b>Speichern</b> oder <b>Verwerfen</b>. Gespeicherte Spiele findest du am Dashboard unter <b>Verlauf</b>.',s:()=>tutScore({sets:[[25,21],[22,25],[25,18],[25,23]],cur:[0,0],done:true,winner:0}),show:['.board','.hist','.win'],mark:'.win'}]},
+
+ stat:{t:'Statistik',d:'Spielerstatistik erfassen, korrigieren, auswerten',tile:'t3',steps:[
+  {c:V,t:'Mit oder ohne Spielstand',x:'Dashboard → <b>Neues Spiel</b>. <b>Scoren + Statistik</b> führt den Spielstand aus den Statistik-Tipps mit. <b>Nur Statistik</b> erfasst Spieler ohne Spielstand, z. B. wenn jemand anderer zählt.',s:()=>({sv:{kind:'both'}}),show:['§Was erfassen?'],mark:'[data-v=both],[data-v=stat]'},
+  {c:V,t:'Team und Startsechs',x:'Team aus dem Kader wählen oder Spieler einzeln eintragen. Mit <b>★</b> markierst du die Startsechs. Sie steht beim Erfassen oben.',s:()=>({sv:{kind:'both',players:TUTP.map((p,i)=>({...p,s:i<6}))}}),show:['§Spieler für'],mark:'.pl.st .pst'},
+  {c:E,t:'So ist das Raster aufgebaut',x:'Jede Zeile ist ein Spieler, jede Spalte eine Aktion: <b>Ang</b>riff, <b>Blk</b> Block, <b>Srv</b> Service, <b>Ann</b>ahme, <b>Son</b>stiges. Oben im Feld <b>+</b>, unten <b>−</b>. Bei Angriff und Annahme gibt es dazwischen <b>0</b> für neutral. Über 1–5 wählst du den Satz.',s:()=>({M:tutM(0)}),show:['.setsel','.mx'],cut:3,mark:'.mxh'},
+  {c:E,t:'Angriffspunkt',x:'Anna (#7) punktet im Angriff. <b>Tippe bei #7 in der Spalte Ang auf +.</b>',s:()=>({M:tutM(0)}),show:['.setsel','.mx'],cut:3,tap:'[data-i="1"][data-k=ang][data-v="0"]'},
+  {c:E,t:'Der Stand zählt mit',x:'Der Stand ist auf 13:10 gesprungen. Plus bei Angriff, Block und Service gibt einen Punkt für dein Team, Minus einen für den Gegner. Annahme, Sonstiges und 0 ändern den Stand nie.',s:()=>({M:tutM(1)}),show:['.setsel','.mx'],cut:3,mark:'.stnow'},
+  {c:E,t:'Servicefehler',x:'Lea (#5) serviert ins Netz. <b>Tippe bei #5 in der Spalte Srv auf −.</b> Der Gegner bekommt den Punkt automatisch.',s:()=>({M:tutM(2)}),show:['.setsel','.mx'],cut:3,tap:'[data-i="0"][data-k=srv][data-v="1"]'},
+  {c:E,t:'Punkte über den Gegner',x:'<b>Ang.-Pkt</b> = der Gegner punktet im Angriff. <b>EF</b> = Eigenfehler des Gegners (Angriff, Service, Sonstiges), das ist ein Punkt für dich. <b>Tippe auf Ang.-Pkt.</b>',s:()=>({M:tutM(3)}),show:['.setsel','.oppr.opt'],tap:'[data-k=ap]'},
+  {c:E,t:'Falsche Eingabe',x:'Die letzte Eingabe nimmt <b>↶ Rückgängig</b> unten zurück. Liegt der Fehler weiter zurück, brauchst du den Korrekturmodus. <b>Tippe auf ✎.</b>',s:()=>({M:tutM(4)}),show:['.setsel','.mx'],cut:3,tap:'[data-a=km]'},
+  {c:E,t:'Korrigieren',x:'Die Felder sind jetzt gestrichelt umrandet, jeder Tipp zieht 1 ab. Der Angriffspunkt von #7 war falsch: <b>Tippe bei #7 auf + in der Spalte Ang.</b>',s:()=>({M:tutM(4),KM:1}),show:['.setsel','.kmhint','.mx'],cut:3,tap:'[data-i="1"][data-k=ang][data-v="0"]'},
+  {c:E,t:'Korrektur beenden',x:'Wert und Stand sind korrigiert. Vergiss nicht, den Modus mit ✎ wieder auszuschalten. <b>Tippe auf ✎.</b>',s:()=>({M:tutM(5),KM:1}),show:['.setsel','.kmhint','.mx'],cut:3,tap:'[data-a=km]'},
+  {c:E,t:'Reihenfolge und Startsechs je Satz',x:'<b>⇅</b> öffnet die Liste: ★ setzt Startspieler, die Pfeile ändern die Reihenfolge. Das gilt ab dem gewählten Satz, die Statistikwerte bleiben gleich.',s:()=>({M:tutM(5),RM:1}),show:['.setsel','.kmhint','.rml'],cut:4,mark:'.rst,[data-a=rm]'},
+  {c:E,t:'Crunch Time',x:'Ab 20 Punkten eines Teams (Tiebreak ab 10) werden die Felder orange und violett. Diese Aktionen zählen normal und zusätzlich in einer eigenen Auswertung. Bei „Nur Statistik“ schaltest du das mit <b>CT</b> selbst ein.',s:()=>({M:tutM(5,tutCr())}),show:['.setsel','.mx'],cut:3,mark:'.crbadge'},
+  {c:W,t:'Tabelle lesen',x:'<b>Pkt</b> = Plus aus Angriff, Block und Service. <b>Fehler</b> = alle Minus. <b>Bilanz</b> = alle Plus minus alle Minus. Sonstiges und 0 zählen hier nicht mit. In der kleinen Zeile stehen die Werte als +/0/− bzw. +/−.',s:()=>({M:tutM(5),tab:'sum'}),show:['.ev'],cut:3,mark:'.evh'},
+  {c:W,t:'Nach Bilanz sortieren',x:'So siehst du sofort, wer dem Team am meisten bringt. <b>Tippe auf „Bilanz“.</b>',s:()=>({M:tutM(5),tab:'sum'}),show:['.ev'],cut:4,tap:'[data-a=srt][data-v=bil]'},
+  {c:W,t:'Angriffsquote',x:()=>{const r=vbAgg(tutM(5),'all').find(x=>x.pi===1).r.ang,q=atk(r);return `Die Zeile unter den Werten zeigt den Angriff. Beispiel #7: ${q.n} Angriffe, davon ${r[0]} Punkte und ${r[1]} Fehler. <b>Erfolg</b> = ${r[0]} ÷ ${q.n} = ${q.pc} %. <b>Effizienz</b> = (${r[0]} − ${r[1]}) ÷ ${q.n} = ${q.ef} %. Die Effizienz berücksichtigt auch die Fehler. Damit sie stimmt, auch neutrale Angriffe mit 0 erfassen.`},s:()=>({M:tutM(5),tab:'sum',srt:'bil'}),show:['.ev'],cut:3,mark:'.atk'},
+  {c:W,t:'Filtern',x:'Oben wählst du Gesamt, einen Satz oder <b>Crunch Time</b>, also nur die Aktionen in der Schlussphase der Sätze.',s:()=>({M:tutM(5,tutCr()),tab:'sum',fil:'cr',srt:'bil'}),show:['.chips','.ev'],cut:3,mark:'.crc'},
+  {c:B,t:'Exportieren und speichern',x:'Ganzes Spiel oder einen einzelnen Spieler wählen, dann WhatsApp, Bild, PDF oder CSV (Excel). Der gewählte Filter gilt für den Export des ganzen Spiels. Zum Schluss unten <b>Beenden → Speichern</b>.',s:()=>({M:tutM(5),tab:'sum'}),show:['.exbox'],mark:'.exbt'}]},
+
+ zsp:{t:'Zuspiel-Analyse',d:'Wen bevorzugt der Zuspieler je Rotation und Annahme?',tile:'t2',steps:[
+  {c:V,t:'Vorlage „Zuspieler“',x:'Coaching → <b>Zuspieler-Analyse</b> → Neue Analyse. Die Vorlage <b>Zuspieler</b> erfasst Annahme, Zuspielqualität und Ergebnis. Was du nicht brauchst, schaltest du ab. Das spart Tipps während des Spiels.',s:()=>({zs:tutZs('zsp')}),show:['§Was erfassen?'],mark:'[data-v=zsp]'},
+  {c:V,t:'Startaufstellung',x:'Rückennummer und Funktion je Position eintragen, Netz ist oben. <b>Genau ein Spieler ist Zuspiel (Z).</b> Den Libero nicht eintragen. Bei einem Team aus dem Kader wählst du die Spieler aus einer Liste.',s:()=>({zs:tutZs('zsp')}),show:['§Startaufstellung'],mark:'.zlu'},
+  {c:E,t:'1. Annahme bewerten',x:'<b>#</b> perfekt, alle Angreifer möglich. <b>+</b> gut, Mitte schwierig. <b>−</b> schlecht, der Z muss laufen. <b>Die Annahme ist gut: Tippe auf +.</b>',s:()=>({a:tutZ('zsp',1)}),show:['.zbar','.zq','.zcourt'],tap:'.zq .qg'},
+  {c:E,t:'2. Zuspiel bewerten (optional)',x:'<b>#</b> der Angreifer hat alle Möglichkeiten, <b>+</b> angreifbar, <b>−</b> nur Notangriff, <b>=</b> Zuspielfehler. <b>Tippe auf #.</b> Wenn es schnell gehen muss, lass diesen Schritt aus.',s:()=>({a:tutZ('zsp',1),q:'+'}),show:['.zq','.zzrow','.zcourt'],tap:'.zz0'},
+  {c:E,t:'3. Angreifer antippen',x:'Das Feld zeigt die Formation nach dem Positionswechsel. Der Ball geht nach außen: <b>Tippe auf #7.</b> Damit ist der Angriff gespeichert.',s:()=>({a:tutZ('zsp',1),...TUTZ}),show:['.zq','.zzrow','.zcourt'],tap:'.zp[data-v="1"]'},
+  {c:E,t:'4. Ergebnis (optional)',x:'Vorbelegt ist „im Spiel“. <b>#7 punktet: Tippe auf Punkt.</b>',s:()=>({a:tutZ('zsp',1,tutX(TUTZ))}),show:['.zcourt','.zres'],tap:'.xk'},
+  {c:E,t:'Rotation mitführen',x:'Rotiert das beobachtete Team, tippst du auf <b>↻</b>. Das ist wichtig, weil die Auswertung nach Rotation gliedert. <b>Tippe auf ↻.</b>',s:()=>({a:tutZ('zsp',1,tutX(TUTZ,{x:'k'}))}),show:['.zbar','.zcourt'],tap:'.zbar [data-v="1"]'},
+  {c:E,t:'Neue Rotation',x:'Der Zuspieler steht jetzt auf VI, das Feld hat sich angepasst. Hast du dich vertan, dreht <b>↺</b> zurück.',s:()=>({a:tutZ('zsp',6,tutX(TUTZ,{x:'k'}))}),show:['.zbar','.zcourt'],mark:'.zbar>b'},
+  {c:E,t:'Sonderfälle',x:'<b>=</b> Annahmefehler, wird sofort gespeichert, weil kein Angriff folgt. <b>Abw.</b> Angriff nach Abwehr oder Freeball. Tipp auf den <b>Z im Feld</b> = 2. Ball, der Zuspieler greift selbst an.',s:()=>({a:tutZ('zsp',4)}),show:['.zq','.zcourt'],mark:'.qe,.qt,.zp.z'},
+  {c:E,t:'Satz und Crunch Time',x:'<b>Satz</b> antippen = nächster Satz. <b>CT</b> schaltest du ab 20 Punkten (Tiebreak ab 10) ein und danach wieder aus. Auswechslungen gibst du über „⇄ Wechsel / Aufstellung“ ein.',s:()=>({a:tutZ('zsp',6)}),show:['.zbar'],mark:'.zbar .zs'},
+  {c:E,t:'Fehler ausbessern',x:'Unter „Letzte Eingaben“ löschst du einen Eintrag mit <b>×</b>, <b>↶ Rückgängig</b> nimmt den letzten Schritt zurück. Alles wird laufend zwischengespeichert.',s:()=>({a:tutZ('zsp',1,tutX(TUTZ,{x:'k'}))}),show:['§Letzte Eingaben'],mark:'.zlog button'},
+  {c:W,t:'Verteilung nach Rotation',x:'Jede Zeile ergibt rund 100 %: So oft ging der Ball an diese Angriffsart, dunkler = häufiger. Darunter steht die häufigste Rückennummer. „Z I“ heißt: Der Zuspieler steht auf Position I.',s:()=>({a:tutZ('zsp',1,[],1),tab:'sum'}),show:['§Verteilung gesamt','§Nach Rotation'],mark:'.zmh'},
+  {c:W,t:'Nach Annahmequalität',x:'Vergleiche <b>#</b> mit <b>−</b>. Im Beispiel geht nach schlechter Annahme fast alles nach außen oder ins Hinterfeld. Dann kann dein Block früher nach außen verschieben.',s:()=>({a:tutZ('zsp',1,[],1),tab:'sum'}),show:['§Nach Annahmequalität'],mark:'.zmr:nth-child(4)'},
+  {c:W,t:'Angreifer',x:'<b>Anteil</b> = Anteil an allen Angriffen. <b>Eff.</b> = (Punkte − Fehler) ÷ Angriffe. Viel Anteil und hohe Effizienz: Auf diesen Angreifer stellst du Block und Abwehr zuerst ein.',s:()=>({a:tutZ('zsp',1,[],1),tab:'sum'}),show:['§Angreifer'],mark:'.zplh'},
+  {c:W,t:'Zuspielqualität',x:'Wie genau spielt der Z, abhängig von Annahme, Angriffsart und Rotation? Beim eigenen Zuspieler siehst du hier, woran ihr im Training arbeiten könnt.',s:()=>({a:tutZ('zsp',1,[],1),tab:'sum'}),show:['§Zuspielqualität'],first:'.zm',mark:'.zmh'},
+  {c:B,t:'Filtern, exportieren, speichern',x:'Oben filterst du nach Satz oder Crunch Time, der Export übernimmt den Filter. Verlässlich wird es ab etwa 10 Angriffen je Zeile. Zum Schluss unten <b>Beenden → Speichern</b>.',s:()=>({a:tutZ('zsp',1,[],1),tab:'sum'}),show:['.chips','.exbox'],mark:'.exbt'}]},
+
+ ang:{t:'Angriffsanalyse',d:'Wohin und wie schlägt jeder Angreifer?',tile:'t1',steps:[
+  {c:V,t:'Vorlage „Angriff“',x:'Coaching → <b>Angriffsanalyse</b> → Neue Analyse. Die Vorlage <b>Angriff</b> erfasst Angriffsziel, Schlagart und Ergebnis. Annahme und Zuspiel sind aus, damit du mit wenigen Tipps auskommst.',s:()=>({zs:tutZs('ang')}),show:['§Was erfassen?'],mark:'[data-v=ang]'},
+  {c:V,t:'Aufstellung',x:'Rückennummer und Funktion je Position eintragen, genau ein Zuspieler. Wählst du beim Start ein <b>Team aus dem Kader</b>, kannst du später alle Analysen dieses Teams gemeinsam auswerten.',s:()=>({zs:tutZs('ang')}),show:['§Startaufstellung'],mark:'.zlu'},
+  {c:E,t:'1. Angreifer antippen',x:'<b>#7 greift über außen an: Tippe auf #7.</b>',s:()=>({a:tutZ('ang',1)}),show:['.zbar','.zcourt'],tap:'.zp[data-v="1"]'},
+  {c:E,t:'2. Ziel antippen',x:'Jetzt siehst du das Gegnerfeld, das Netz ist unten. Tippe dort, wo der Ball landet oder abgewehrt wird. Blasse Punkte sind frühere Ziele dieses Angreifers. <b>Tippe auf den Ring.</b>',s:()=>({a:tutZ('ang',1,tutX({k:'h'})),g:1}),show:['.zview','.zgt'],tap:'.zgt',dot:TUTG.g},
+  {c:E,t:'3. Schlagart',x:'„Hart“ ist vorbelegt. Umtippen musst du nur bei <b>Lob/Finte</b> oder <b>Blockout</b>. Die Richtung (Linie, Diagonal, Kurz) und die Zone berechnet die App. <b>Es war ein Blockout: Tippe darauf.</b>',s:()=>({a:tutZ('ang',1,tutX(TUTG))}),show:['.zres'],tap:'.zkrow [data-v=b]'},
+  {c:E,t:'4. Ergebnis',x:'Vorbelegt ist „im Spiel“. „Fehler/Block“ gilt für Aus, Netz und einen direkt geblockten Ball. <b>Tippe auf Punkt.</b>',s:()=>({a:tutZ('ang',1,tutX(TUTG,{k:'b'}))}),show:['.zres'],tap:'.xk'},
+  {c:E,t:'Ziel nicht gesehen?',x:'<b>ohne Ziel</b> überspringt das Gegnerfeld, der Angriff zählt trotzdem. Danach kannst du es bei „Letzter“ mit <b>Ziel nachtragen</b> ergänzen, solange kein neuer Angriff erfasst ist.',s:()=>({a:tutZ('ang',1,tutX({k:'h'})),g:1}),show:['.zview','.zgt'],mark:'.zview button'},
+  {c:E,t:'Rotation mitführen',x:'Auch hier bei jeder Rotation <b>↻</b> tippen. Nur dann stimmt, wer vorne steht und was als Hinterfeldangriff zählt. Satz, CT und Wechsel funktionieren wie bei der Zuspiel-Analyse.',s:()=>({a:tutZ('ang',2)}),show:['.zbar','.zcourt'],mark:'.zbar [data-v="1"]'},
+  {c:W,t:'Shot-Chart lesen',x:'Jede Linie führt von der Angriffsposition zum Ziel. Farbe = Ergebnis, Form = Schlagart. Die Prozentwerte zeigen den Anteil je Zone, dunkler = häufiger.',s:()=>({a:tutZ('ang',1,[],1),tab:'sum'}),show:['.zsc','.zleg'],mark:'.zleg'},
+  {c:W,t:'Einzelnen Angreifer wählen',x:'Alle Ziele zusammen sagen wenig aus, interessant ist das Profil des Einzelnen. <b>Tippe auf #7.</b>',s:()=>({a:tutZ('ang',1,[],1),tab:'sum'}),show:['.chips.hs','.zsc','.zleg'],tap:'.chips.hs [data-v="7"]'},
+  {c:W,t:'Profil von #7',x:()=>{const G=zaGS(TUTA.filter(x=>x.n==='7')),k=Object.keys(G.d).sort((p,q)=>G.d[q]-G.d[p])[0];return `Von ${G.n} Angriffen gehen ${pct(G.d[k],G.n)} % <b>${ZADL[k].toLowerCase()==='kurz'?'kurz':ZADL[k]}</b>. <b>Linie</b> = gerade vor dem Angreifer, <b>Diagonal</b> = schräg, <b>Kurz</b> = innerhalb der 3-m-Linie. Daraus leitest du ab, was der Block zustellt und wo die Abwehr steht.`},s:()=>({a:tutZ('ang',1,[],1),tab:'sum',p:'7'}),show:['.chips.hs','.zsc','.zm:not(.zsum>.sec~.sec .zm)'],mark:'.zmh'},
+  {c:W,t:'Effizienz',x:()=>{const e=tutAng();return `<b>Eff.</b> = (Punkte − Fehler) ÷ Angriffe. Bei #7: (${e.k} − ${e.e}) ÷ ${e.n} = ${e.eff} %. Häufige Richtung mit hoher Effizienz zuerst wegnehmen. Aussagekräftig ab etwa 10 Zielen je Angreifer.`},s:()=>({a:tutZ('ang',1,[],1),tab:'sum'}),show:['§Angreifer'],mark:'.zplh'},
+  {c:B,t:'Gegnerprofil und Export',x:'Bei einem Team aus dem Kader erscheint ab der zweiten Analyse die Auswahl <b>Alle Analysen</b>: So entsteht ein Profil über mehrere Spiele. Export als WhatsApp-Text, Bild, PDF oder CSV. Zum Schluss unten <b>Beenden → Speichern</b>.',s:()=>({a:tutZ('ang',1,[],1),tab:'sum'}),show:['.exbox'],mark:'.exbt'}]}};
+const TUTK=['score','stat','zsp','ang'];
+let TUTN=null,TUTI=0,TUTB='tuts',TUTD=LS.get('vbc.tut',null);if(!TUTD||typeof TUTD!=='object')TUTD={};
+const tutOpen=(k,from,ch)=>{TUTN=k;TUTB=from;TUTI=Math.max(0,ch?TUT[k].steps.findIndex(s=>s.c===ch):0);go('tut')};
+const tutZk=a=>a&&a.m.g&&!a.m.q?'ang':'zsp';
+/* Beispiel zeichnen: echte Ansicht → nur die Ausschnitte, alle Aktionen, IDs, Links und Eingaben entfernt */
+function tutDemo(p){const s=p.s(),html=tutWith(s,()=>s.sv?viewSetupVB():s.zs?viewZAS():s.a?viewZAP():viewVB());
+  const t=document.createElement('template');t.innerHTML=html;const R=t.content,out=document.createElement('div');
+  const secs=[...R.querySelectorAll('.sec')],pick=new Set();
+  p.show.forEach(q=>{if(q[0]==='§'){const e=secs.find(x=>{const h=x.querySelector('h2');return h&&h.textContent.startsWith(q.slice(1))});if(e)pick.add(e)}else{const e=R.querySelector(q);if(e)pick.add(e)}});
+  const zsum=s.a&&s.tab==='sum';
+  [...R.querySelectorAll('*')].filter(e=>pick.has(e)).forEach(e=>out.appendChild(e));if(zsum)out.className='zsum';
+  if(p.cut)['.mxr','.rmr','.evr'].forEach(q=>[...out.querySelectorAll(q)].slice(p.cut).forEach(e=>e.remove()));
+  out.querySelectorAll('.mxsep').forEach(e=>{if(!e.nextElementSibling||e.nextElementSibling.matches('.mxsep'))e.remove()});
+  if(p.first){const k=out.querySelector(p.first);if(k)while(k.nextSibling)k.nextSibling.remove()}
+  out.querySelectorAll('.hint').forEach(e=>e.remove());
+  const T=p.tap?[...out.querySelectorAll(p.tap)].slice(0,1):[],K=p.mark?[...out.querySelectorAll(p.mark)]:[];
+  if(p.dot&&T[0]){const n=document.createElementNS('http://www.w3.org/2000/svg','circle');n.setAttribute('class','tdot');n.setAttribute('cx',zgX(p.dot[0]));n.setAttribute('cy',zgY(p.dot[1]));n.setAttribute('r','4');T[0].appendChild(n)}
+  out.querySelectorAll('*').forEach(e=>{e.removeAttribute('data-a');e.removeAttribute('id');e.removeAttribute('href');e.removeAttribute('target');
+    if(e.matches('button,input,select,a')&&!T.includes(e)){e.setAttribute('tabindex','-1');if(e.matches('input,select')){e.setAttribute('disabled','');[...e.attributes].filter(x=>x.name.startsWith('data-')).forEach(x=>e.removeAttribute(x.name))}}});
+  T.forEach(e=>{e.setAttribute('data-a','tutn');e.classList.add('tgt')});K.forEach(e=>e.classList.add('tmk'));
+  return out.outerHTML}
+function viewTuts(){return `<p class="hint" style="margin-top:12px">Schritt für Schritt mit Beispieldaten. Du tippst selbst mit, deine eigenen Spiele und Analysen bleiben unverändert.</p>
+  <div class="hub">${TUTK.map(k=>{const t=TUT[k];return `<button class="tile ${t.tile}" data-a="tut" data-v="${k}">${k==='zsp'?IC.coach:k==='ang'?IC.score:k==='stat'?IC.stat:IC.both}<b>${esc(t.t)}</b>${esc(t.d)} · ${t.steps.length} Schritte${TUTD[k]?' · ✓ erledigt':''}</button>`}).join('')}</div>`}
+function viewTut(){const t=TUT[TUTN];if(!t){view='tuts';return viewTuts()}const n=t.steps.length,i=TUTI=Math.min(n-1,Math.max(0,TUTI)),p=t.steps[i],ch=[...new Set(t.steps.map(s=>s.c))];
+  return `<div class="pnav">${ch.map(c=>`<button class="${p.c===c?'on':''}" data-a="tutc" data-v="${esc(c)}" aria-pressed="${p.c===c}">${esc(c)}</button>`).join('')}</div>
+  <div class="tprog" role="progressbar" aria-valuemin="1" aria-valuemax="${n}" aria-valuenow="${i+1}" aria-label="Schritt"><i style="width:${Math.round(100*(i+1)/n)}%"></i></div>
+  <div class="ttx" aria-live="polite"><small>${esc(t.t)} · Schritt ${i+1} von ${n}</small><h2>${esc(p.t)}</h2><p>${typeof p.x==='function'?p.x():p.x}</p></div>
+  <div class="tdemo" data-a="tutx"><small class="tlb">Beispiel</small>${tutDemo(p)}</div>`}
+const tutBar=()=>{const n=TUT[TUTN].steps.length;return `<button data-a="tutp" ${TUTI?'':'disabled'}>‹ Zurück</button><button data-a="tutn" ${TUT[TUTN].steps[TUTI].tap?'':'style="background:var(--acc);color:var(--acc-ink)"'}>${TUTI<n-1?'Weiter ›':'Fertig ✓'}</button>`};
+/* Rückgabe true = neu zeichnen */
+function tutAct(a,v){
+  if(a==='tuts'){go('tuts');return true}
+  if(a==='tut'){if(!TUT[v])return false;const ch=view==='play'&&vt==='stat'&&v==='stat'?(tab==='sum'?W:E):view==='play'&&v==='score'?E:view==='zap'?(ZAtab==='sum'?W:E):'';tutOpen(v,['play','zap','za'].includes(view)?view:'tuts',ch);return true}
+  const t=TUT[TUTN];if(view!=='tut'||!t)return false;const p=t.steps[TUTI];
+  if(a==='tutx'){if(p.tap)toast('Tippe auf das markierte Feld');return false}
+  if(a==='tutc'){const i=t.steps.findIndex(s=>s.c===v);if(i<0)return false;TUTI=i}
+  else if(a==='tutp')TUTI=Math.max(0,TUTI-1);
+  else if(a==='tutn'){if(TUTI<t.steps.length-1)TUTI++;else{TUTD[TUTN]=1;LS.set('vbc.tut',TUTD);goBack();toast('Tutorial „'+t.t+'“ abgeschlossen');return true}}
+  window.scrollTo(0,0);return true}
+
 /* ---------- Anleitung (Menüpunkt). REGEL: bei jedem Release mit neuer VERSION diesen Text prüfen und „Neu in dieser Version“ ersetzen. ---------- */
-const HELP_NEW=['Ganze App etwas kleiner und einheitlicher skaliert: Schriften folgen einer gemeinsamen Größenstufung, große Kacheln und Buttons sind niedriger, Tipp-Flächen bleiben mindestens 40 px (3.11.2)',
+const HELP_NEW=['Offline-Funktion der installierten App wiederhergestellt: In 3.11.2 fehlte der Inhalt des Service Workers (3.12.0)',
+ 'Tutorials zum Mittippen für Spielstand, Statistik, Zuspiel-Analyse und Angriffsanalyse: am Dashboard unter „Tutorials“ und direkt in jeder Sektion über den Menüpunkt „Tutorial“. Sie arbeiten mit Beispieldaten, eigene Daten bleiben unverändert (3.12.0)',
+ 'Ganze App etwas kleiner und einheitlicher skaliert: Schriften folgen einer gemeinsamen Größenstufung, große Kacheln und Buttons sind niedriger, Tipp-Flächen bleiben mindestens 40 px (3.11.2)',
  'Auswertung der Zuspieler- und Angriffsanalyse kompakter: kleinere Schrift, Tabellen und Shot-Chart, damit mehr auf den Handybildschirm passt (3.11.1)',
  'Neu: Kader aus der Spielerliste des Verbands (PDF) importieren: Kader → Importieren → Datei wählen. Übernommen werden nur Vor- und Nachname; Rückennummern über den Namen aus einem bestehenden Team oder in der Vorschau eintragen (3.11.0)',
  'Angriffsanalyse (Coaching → Angriffsanalyse): vor dem Start wählen, was erfasst wird (Vorlagen Zuspieler, Angriff, Kompakt oder eigene Auswahl). Nach dem Angreifer das Ziel im Gegnerfeld antippen, Schlagart hart/Lob/Blockout. Auswertung mit Shot-Chart, Zonen, Linie/Diagonal/Kurz und Profil je Angreifer, auch über mehrere Analysen eines Teams (3.10.0)',
@@ -1728,6 +1879,8 @@ const HELP=[
   <li><b>Neues Spiel</b> → wählen: Nur Scoren, Scoren + Statistik oder Nur Statistik. Modus (Best of 3/5, Beach, 1 Satz, eigener) und Punkte einstellen.</li>
   <li>Team aus dem Kader wählen, Startspieler mit ★ markieren, <b>Spiel starten</b>.</li>
   <li>Laufendes Spiel jederzeit über die Karte am Dashboard <b>Fortsetzen</b> oder dort gleich <b>Beenden</b> (Speichern oder Verwerfen). Ein gespeichertes Spiel nimmt „Schließen“ von der Karte, es bleibt im Verlauf.</li><li>Am Spielende (oder mit <b>Beenden</b> unten) fragt die App: <b>Speichern</b> (in den Verlauf) oder <b>Verwerfen</b> (mit Sicherheitsabfrage, Daten gehen verloren).</li></ol>`],
+ ['Tutorials',`<ul><li>Dashboard → <b>Tutorials</b>: Spielstand, Statistik, Zuspiel-Analyse und Angriffsanalyse Schritt für Schritt. Orange markierte Felder tippst du selbst an oder gehst mit „Weiter“ vor.</li>
+  <li>In der Erfassung und Auswertung führt <b>Tutorial</b> in der oberen Leiste direkt zum passenden Kapitel. „Zurück“ bringt dich wieder zum laufenden Spiel bzw. zur Analyse.</li></ul>`],
  ['Spielstand (Scoren)',`<ul><li>Auf die Teamhälfte tippen = Punkt. − nimmt einen Punkt zurück, „Rückgängig“ die letzte Eingabe.</li>
   <li>Satz- und Matchball werden angezeigt, Satzgewinn immer mit 2 Punkten Vorsprung.</li>
   <li>Oben wechselst du zwischen <b>Spielstand | Erfassen | Auswertung</b>.</li></ul>`],
@@ -1778,7 +1931,7 @@ function viewHome(){let h='';
   <button class="tile t4" data-a="rules">${IC.rules}<b>Regelkunde</b>Halle, Beach, Änderungen</button>
   <button class="tile t5" data-a="off">${IC.off}<b>Offizielle</b>Aufgaben, Zeitplan vor dem Spiel</button>
 </div>
-  <div class="foot"><button data-a="hist">Verlauf<small>${HIST.length}/${HMAX} Spiele</small></button><button data-a="teams">Kader<small>${TEAMS.length} Team${TEAMS.length===1?'':'s'}</small></button><button data-a="info">Info<small>Backup, Quellen</small></button><button data-a="help">Anleitung<small>So geht's</small></button></div>
+  <div class="foot"><button data-a="hist">Verlauf<small>${HIST.length}/${HMAX} Spiele</small></button><button data-a="teams">Kader<small>${TEAMS.length} Team${TEAMS.length===1?'':'s'}</small></button><button data-a="info">Info<small>Backup, Quellen</small></button><button data-a="help">Anleitung<small>So geht's</small></button><button class="fw" data-a="tuts">Tutorials<small>Spielstand, Statistik, Zuspiel- und Angriffsanalyse zum Mittippen</small></button></div>
   ${NATIVE?'<button style="width:100%;margin-top:8px" data-a="shapp">App an Freunde weitergeben</button>':''}`;
   return h}
 function chips(key,obj,cur){return `<div class="chips">${Object.entries(obj).map(([k,o])=>`<button class="chip ${cur===k?'on':''}" data-a="${key}" data-v="${k}">${esc(o.l)}${o.d?`<small>${esc(o.d)}</small>`:''}</button>`).join('')}</div>`}
@@ -1797,9 +1950,9 @@ function viewSetupVB(){const k=sv.kind;
   return h+`<button class="cta" data-a="startvb">Spiel starten</button>`}
 
 /* ---------- Navigation: jede Ansicht hat genau einen Elternknoten (Header-Zurück = Android-Zurück) ---------- */
-const parentOf=v=>({svb:'home',play:'home',hist:'home',old:'hist',teams:teamsFrom,team:'teams',timp:TIMPfrom,coachhub:'home',coach:'coachhub',tp:'coachhub',tplib:TPK||SELU?'tpu':'tp',tpu:'tp',tpex:exFrom==='tpex'?'tp':exFrom,rules:'home',off:'home',info:'home',help:'home',za:'coachhub',zas:'za',zap:'za'})[v]||'home';
-const TITLE={info:'Info & Backup',help:'Anleitung',svb:'Neues Spiel',hist:'Verlauf',old:'Gespeichertes Spiel',teams:'Kader',team:'Team bearbeiten',timp:'Kader importieren',coachhub:'Coaching',coach:'Taktikboard',tp:'Training',tplib:'Übungen',tpu:'Einheit',tpex:'Eigene Übung',rules:'Regelkunde',off:'Offizielle',za:'Analysen',zas:'Neue Analyse',zap:'Analyse'};
-const BACKL={home:'Dashboard',team:'Team',tp:'Training',tplib:'Übungen',tpu:'Einheit',svb:'Spiel',hist:'Verlauf',teams:'Kader',coachhub:'Coaching',za:'Analysen'};
+const parentOf=v=>({svb:'home',play:'home',hist:'home',old:'hist',teams:teamsFrom,team:'teams',timp:TIMPfrom,coachhub:'home',coach:'coachhub',tp:'coachhub',tplib:TPK||SELU?'tpu':'tp',tpu:'tp',tpex:exFrom==='tpex'?'tp':exFrom,rules:'home',off:'home',info:'home',help:'home',za:'coachhub',zas:'za',zap:'za',tuts:'home',tut:TUTB})[v]||'home';
+const TITLE={info:'Info & Backup',help:'Anleitung',svb:'Neues Spiel',hist:'Verlauf',old:'Gespeichertes Spiel',teams:'Kader',team:'Team bearbeiten',timp:'Kader importieren',coachhub:'Coaching',coach:'Taktikboard',tp:'Training',tplib:'Übungen',tpu:'Einheit',tpex:'Eigene Übung',rules:'Regelkunde',off:'Offizielle',za:'Analysen',zas:'Neue Analyse',zap:'Analyse',tuts:'Tutorials',tut:'Tutorial'};
+const BACKL={home:'Dashboard',team:'Team',tp:'Training',tplib:'Übungen',tpu:'Einheit',svb:'Spiel',hist:'Verlauf',teams:'Kader',coachhub:'Coaching',za:'Analysen',tuts:'Tutorials',play:'Spiel',zap:'Analyse'};
 function goBack(){const up=parentOf(view);if(view==='old')RO=null;if(view==='tplib'){if(TPK)TU=TPK.u;TPK=null;if(SELU)TU=SELU;SELU=null;SEL=[]}if(view==='tp')TPL=false;if(view==='tpex')TX=null;if(view==='tp'){profEdit=false;profDraft=null}if(view==='teams')teamsFrom='home';if(view==='zap')ZAsw=false;if(view==='timp')TIMP=null;go(up)}
 function header(){const home=view==='home',up=parentOf(view);
   document.getElementById('ttl').innerHTML=home?'Volleyball Coaching':`<small>Volleyball Coaching</small>${esc(view==='play'&&M?KL[M.kind]||'Spiel':TITLE[view]||'')}`;
@@ -1814,13 +1967,13 @@ function render(){let h='';
   else if(view==='coachhub')h=viewHub();else if(view==='coach')h=viewCoach();
   else if(view==='tp')h=viewTP();else if(view==='tplib')h=viewLib();else if(view==='tpu')h=viewUnit();else if(view==='tpex')h=viewExEd();else if(view==='rules')h=viewRules();
   else if(view==='za')h=viewZA();else if(view==='zas')h=viewZAS();else if(view==='zap')h=viewZAP();
-  else if(view==='help')h=viewHelp();else if(view==='off')h=viewOff();else if(view==='info')h=viewInfo();else if(view==='old'&&RO)h=viewOld();
+  else if(view==='tuts')h=viewTuts();else if(view==='tut')h=viewTut();else if(view==='help')h=viewHelp();else if(view==='off')h=viewOff();else if(view==='info')h=viewInfo();else if(view==='old'&&RO)h=viewOld();
   else if(M)h=viewVB();else{view='home';h=viewHome()}
-  document.body.classList.toggle('cmp',view==='play'||view==='zap');app.innerHTML=h;app.classList.toggle('wide',view==='coach');header();
+  document.body.classList.toggle('cmp',view==='play'||view==='zap'||view==='tut');app.innerHTML=h;app.classList.toggle('wide',view==='coach');header();
   {const tb=document.querySelector('.top');if(tb)document.documentElement.style.setProperty('--hh',tb.offsetHeight+'px')}
   if(view==='play'&&M&&M.ann){const n=M.ann;app.insertAdjacentHTML('beforeend',`<div class="ov" role="dialog" aria-modal="true"><div class="${n.t?'B':'A'}"><h2>${esc(n.h)}</h2><div class="sc">${esc(n.sc)}</div><p>${esc(n.p)}</p><button data-a="ack">${esc(n.b)}</button></div></div>`)}
   if(hit){const el=document.getElementById(hit);if(el){el.classList.remove('hit');void el.offsetWidth;el.classList.add('hit')}hit=null}
-  bar.hidden=view!=='play'&&view!=='zap';
+  bar.hidden=view!=='play'&&view!=='zap'&&view!=='tut';if(view==='tut')bar.innerHTML=tutBar();
   if(view==='zap')bar.innerHTML=`<button data-a="zaundo" ${ZAH.length?'':'disabled'}>↶ Rückgängig</button><button data-a="zafin">Beenden</button><button data-a="zatab" data-v="${ZAtab==='rec'?'sum':'rec'}">${ZAtab==='rec'?'Auswertung':'Erfassen'}</button>`;
   selBar();
   if(view==='play')bar.innerHTML=`<button data-a="undo" ${H.length?'':'disabled'}>↶ Rückgängig</button><button data-a="fin">${M&&isSaved(M)?'✓ Gespeichert':'Beenden'}</button><button data-a="new">Neues Spiel</button>`;
@@ -1836,6 +1989,7 @@ function selBar(){if(view!=='tplib'||TPK||!SEL.length){if(view==='tplib')bar.hid
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const a=b.dataset.a,v=b.dataset.v,t=+b.dataset.t;
   if(view==='old'&&!['back','home','hist','fil','srt','ex'].includes(a))return;
   if((a.startsWith('tp')&&a!=='tpadd'&&a!=='tpdel')||a.startsWith('tx')){if(tpAction(a,v,b))return}
+  if(a.startsWith('tut')){if(tutAct(a,v))render();return}
   if(a.startsWith('za')){zaAction(a,v,e,b);return}
   switch(a){
   case'home':RO=null;teamsFrom='home';go('home');break;

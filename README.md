@@ -21,6 +21,7 @@ Volleyball-App für Trainer: Punkte zählen, Spielerstatistik, Kader, Regelkunde
 | **Zuspieler-Analyse** | Setter Distribution für Gegner oder eigenes Team, im Match oder Training · Pro Aktion 2 Taps: Annahme (# + − = Abwehr) und Angreifer · Feld in Angriffsformation nach dem Positionswechsel, umschaltbar auf Grundaufstellung · Rotation, Wechsel, Satz, Crunch Time (CT-Button) · Auswertung nach Rotation und Annahmequalität, Angreifer mit Punkt/Fehler/Effizienz · Export WhatsApp, Bild, PDF, CSV |
 | **Angriffsanalyse** | Vor dem Start wählen, was erfasst wird (Vorlagen Zuspieler, Angriff, Kompakt oder eigene Bausteine), Erfassung und Auswertung zeigen nur das Gewählte · Ziel im Gegnerfeld antippen, Schlagart hart/Lob/Blockout · Shot-Chart mit Zonen, Linie/Diagonal/Kurz mit Effizienz, Profil je Angreifer, auch über alle Analysen eines Teams · Export WhatsApp, Bild, PDF, CSV |
 | **Anleitung** | Menüpunkt am Dashboard: Beschreibung aller Bereiche und „Neu in dieser Version“ |
+| **Tutorials** | Schritt für Schritt zum Mittippen mit Beispieldaten: Spielstand, Statistik, Zuspiel-Analyse, Angriffsanalyse · Menüpunkt am Dashboard und „Tutorial“ direkt in jeder Sektion (öffnet das passende Kapitel) · eigene Daten bleiben unverändert |
 | **Abschluss** | Nach Spielende bzw. „Beenden“ (Spiel und Zuspieler-Analyse, laufendes Spiel auch direkt auf der Dashboard-Karte): Speichern oder Verwerfen, Verwerfen mit Sicherheitsabfrage |
 | **Backup** | Alle Daten als JSON-Datei sichern und auf einem anderen Gerät einspielen, mit Prüfung und Bestätigung |
 
